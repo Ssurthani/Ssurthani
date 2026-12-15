@@ -1,0 +1,8 @@
+supplier,invoice,invoice_amount,disputed_amount,reason,expected_save
+SUP-1001,INV-8001,50000.00,5000.00,Short delivery of 100 cartons,accept
+SUP-1002,INV-8002,2400.00,180.00,Duplicate handling fee,accept
+SUP-1003,INV-8003,50.00,50.01,Amount exceeds invoice,reject
+SUP-1004,INV-8004,50.00,50.00,Entire shipment returned,accept
+SUP-1005,INV-8005,50.00,0.00,Zero amount,reject
+SUP-1006,INV-8006,1.00,0.01,Rounding discrepancy,accept
+SUP-1007,INV-8007,100.00,10.00,,reject
