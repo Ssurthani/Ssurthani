@@ -1,6 +1,6 @@
 <h1 align="center">Hi, I’m Sai Vignesh Surthani 👋</h1>
 
-<h3 align="center">SAP × AI &nbsp; • &nbsp; Software Engineering &nbsp; • &nbsp; Technology Consulting</h3>
+<h3 align="center">SAP × AI &nbsp; • &nbsp; Software Engineering &nbsp; • &nbsp; Consulting</h3>
 
 <p align="center"><em>I’m interested in how technology shapes business strategy and changes the way people work.</em></p>
 
