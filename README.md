@@ -11,31 +11,42 @@
 ## 👨‍💻 About Me
 
 - 🎓 **UNC Charlotte** · B.S. in **Computer Science** with a concentration in **Artificial Intelligence & Robotics** · GPA **3.79/4.0**
-- 💻 I build **SAP Fiori and SAPUI5 applications** and connect S/4HANA finance data to cloud services through OData and SAP Gateway.
-- 🧠 I’m especially interested in **human oversight of AI**. When should a system recommend an action, and when should it ask for more evidence?
-- 🤝 At **180 Degrees Consulting**, I helped a nonprofit explore how changes in grant funding could affect staffing.
-- 💬 I’m open to collaborating on applied AI, SAP extensions and business process improvement. [Connect on LinkedIn](https://www.linkedin.com/in/saivigneshsurthani).
+- 💡 I approach **technology consulting** by asking what a team needs to decide, what gets in the way, and how we’ll know a solution worked.
+- 💻 I build **enterprise applications and AI assistants**, from SAP Fiori and SAPUI5 interfaces to cloud services that connect SAP S/4HANA with generative AI.
+- 🧠 In **AI and robotics**, I’m drawn to how multimodal models and autonomous agents combine language, vision, and sensor data to plan and adapt.
+- 🧭 I care about **human oversight of AI**. People should be able to trace a recommendation to its sources, challenge its assumptions, and override it when the evidence conflicts.
+- 🤝 As an officer at **180 Degrees Consulting**, I worked with nonprofit leaders to define priorities, scope projects, and weigh strategic options through financial modeling and scenario analysis.
+- 🌎 As **Treasurer of the Telugu Student Association**, I worked with the executive board to balance funding priorities, plan events, and keep members informed.
+- 💬 I’m open to collaborating on **applied AI, enterprise software, and business transformation**. [Connect on LinkedIn](https://www.linkedin.com/in/saivigneshsurthani).
 
 ## 🎯 Skills & Focus Areas
 
-**Business analysis · Technology consulting · Applied AI · Enterprise systems · Software development · Project management**
+**Business strategy · Applied AI & robotics · SAP architecture · Cloud engineering · Technology consulting**
+
+These are the tools and ideas I work with in projects or explore through coursework and independent study.
 
 ### 🔷 SAP & enterprise applications
 
 <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sap-s-4hana.svg" alt="SAP S/4HANA" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sap-btp.svg" alt="SAP BTP" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sap-fiori.svg" alt="SAP Fiori" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sapui5.svg" alt="SAPUI5" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sap-cap.svg" alt="SAP CAP" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/abap-rap.svg" alt="ABAP RAP" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sap-ai-core.svg" alt="SAP AI Core" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sap-joule.svg" alt="SAP Joule" height="32">
 
-- **Application development** · SAP S/4HANA, Fiori elements, SAPUI5, ABAP RAP, SAP CAP, CDS views and annotations
-- **Integration & extensibility** · SAP BTP, Integration Suite, OData, SAP Gateway, destinations and clean core architecture
-- **User experience** · Business Application Studio, SAP Fiori tools, Launchpad spaces and pages, role-based access and responsive design
+- **Enterprise architecture** · SAP S/4HANA, clean core, ABAP Cloud, released APIs and BAdIs, on-stack and side-by-side extensions on SAP BTP
+- **Fiori & user experience** · SAPUI5, Fiori elements, local OData annotations, SAP Business Application Studio, Fiori tools, Launchpad spaces, pages, role-based access, and responsive design
+- **ABAP RAP & CDS** · Managed and unmanaged business objects, draft handling, behavior definitions, validations, determinations, actions, EML, CDS views, and access controls
+- **SAP CAP & data services** · Node.js, CDS domain modeling, OData V4, custom service handlers, transaction boundaries, and SAP HANA Cloud
+- **Enterprise integration** · SAP Gateway, BTP destinations, SAP Integration Suite, Cloud Integration, API Management, Event Mesh, IDocs, and asynchronous messaging
+- **Embedded AI & automation** · SAP AI Core, generative AI hub orchestration, SAP HANA Cloud vector engine, SAP Joule, Joule Studio, and SAP Build Process Automation
 
 ### 🧠 AI, machine learning & data
 
 <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/genai-hub.svg" alt="GenAI Hub" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/vertex-ai.svg" alt="Vertex AI" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/gemini.svg" alt="Gemini" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/rag.svg" alt="RAG" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/nlp.svg" alt="NLP" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/computer-vision.svg" alt="Computer vision" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/pandas.svg" alt="pandas" height="32"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/sql.svg" alt="SQL" height="32">
 
-- **Generative AI** · SAP AI Core, generative AI hub, SAP Joule, Gemini on Vertex AI, prompt engineering and AI agents
-- **Retrieval & evaluation** · Retrieval-augmented generation (RAG), embeddings, semantic search, citation checks and model evaluation
-- **Machine learning** · Predictive modeling, classification, natural language processing, computer vision, robotics and optimization
-- **Data & analytics** · SQL, pandas, ETL pipelines, data quality, SAP BW, BEx, Analysis for Office and dashboard design
+- **Generative AI** · Natural language processing, transformer attention, multimodal models, prompt engineering, parameter-efficient fine-tuning with LoRA, model distillation, and Gemini on Vertex AI
+- **Retrieval-augmented generation (RAG)** · Vector embeddings, hybrid keyword and semantic search, reranking, context selection, and citation verification
+- **AI agents** · Tool calling, structured outputs, planning, multi-agent coordination, state management, and human approval checkpoints
+- **AI evaluation & oversight** · Groundedness, retrieval recall, confidence calibration, abstention, adversarial testing, and review of model decisions
+- **Machine learning & optimization** · Classification, forecasting, time-based validation, model interpretability, constrained optimization, and decision analysis
+- **Robotics & perception** · Computer vision, sensor fusion, simultaneous localization and mapping (SLAM), motion planning, and reinforcement learning
+- **MLOps & analytics** · Model versioning, drift monitoring, experiment tracking, Python, SQL, pandas, ETL pipelines, data quality, SAP BW, BEx, Analysis for Office, and dashboard design
 
 ### 💻 Software engineering & cloud
 
@@ -61,8 +72,9 @@
 | **Business strategy** | Problem framing, hypothesis testing, market and competitive analysis, business cases and growth opportunities |
 | **Financial analysis** | Cash-flow forecasting, scenario and sensitivity analysis, cost-benefit analysis, ROI and KPI design |
 | **Technology consulting** | Digital transformation, technology assessments, solution selection, AI use case prioritization and implementation roadmaps |
-| **SAP business processes** | Order-to-cash, procure-to-pay, credit management, accounts payable, master data and integration across FI, SD and MM |
-| **Process improvement** | SAP Activate, fit-to-standard workshops, SAP Signavio, current and future process mapping, gap analysis and root cause analysis |
+| **SAP business processes** | Order-to-cash, procure-to-pay, record-to-report, credit management, accounts payable, master data, and integration across FI, SD, and MM |
+| **S/4HANA transformation** | Greenfield implementation, system conversion, simplification item assessment, custom code analysis, data migration, cutover, and reconciliation |
+| **Process improvement** | SAP Activate, fit-to-standard workshops, process mining in SAP Signavio, current and future state mapping, gap analysis, and root cause analysis |
 | **Project delivery** | Requirements gathering, user stories, Agile planning, risk management, UAT, regression testing and go-live support |
 | **Client engagement** | Stakeholder interviews, project scoping, workshop facilitation, executive communication, change management and user training |
 
@@ -126,12 +138,24 @@ For one freight invoice, three of four eligible postings point to the same accou
 
 ## 🏅 Certifications & Training
 
-| Provider | Certifications and training |
-| --- | --- |
-| SAP | SAP Fiori Application Developer · SAP Integration Developer · SAP Generative AI Developer · SAP Joule Studio Developer |
-| Amazon Web Services | AWS Certified Solutions Architect – Associate · AWS Certified AI Practitioner · AWS Certified Cloud Practitioner |
-| Google Cloud | Associate Cloud Engineer |
-| Microsoft | Microsoft Excel |
+### 🔷 SAP
+
+- **Application development** · SAP Fiori Application Developer · SAP Integration Developer
+- **AI & automation** · SAP Generative AI Developer · SAP Joule Studio Developer
+
+### ☁️ Cloud
+
+- **AWS** · AWS Certified Solutions Architect – Associate · AWS Certified AI Practitioner · AWS Certified Cloud Practitioner
+- **Microsoft Azure** · Training topics include cloud architecture, identity and access management, data services, and AI workloads.
+- **Google Cloud (GCP)** · Associate Cloud Engineer
+
+### 📊 Microsoft · Training topics
+
+- **Microsoft Excel Expert topics** · Advanced formulas, XLOOKUP, PivotTables, Power Query, Power Pivot, and financial modeling
+- **Office & project planning** · Word, PowerPoint, Access, Visio, and Microsoft Project
+- **Collaboration** · Teams, Outlook, SharePoint, OneDrive, OneNote, Planner, Forms, and Microsoft Lists
+- **Power Platform & AI** · Power BI, DAX, Power Apps, Power Automate, and Microsoft 365 Copilot
+- **Data & integration** · SQL Server, SQL Server Management Studio (SSMS), and SQL Server Integration Services (SSIS)
 
 ## 🛠️ More Code
 
