@@ -11,10 +11,10 @@
 ## 👨‍💻 About Me
 
 - 🎓 **UNC Charlotte** · B.S. in **Computer Science** with a concentration in **Artificial Intelligence & Robotics** · GPA **3.79/4.0**
-- 💡 I approach **technology consulting** by asking what a team needs to decide, what gets in the way, and how we’ll know a solution worked.
+- 💡 I approach consulting from both the **functional and technical sides**. I want to be just as good at helping clients rethink how they work as I am at designing and building the systems they use.
 - 💻 I build **enterprise applications and AI assistants**, from SAP Fiori and SAPUI5 interfaces to cloud services that connect SAP S/4HANA with generative AI.
 - 🧠 In **AI and robotics**, I’m drawn to how multimodal models and autonomous agents combine language, vision, and sensor data to plan and adapt.
-- 🧭 I care about **human oversight of AI**. People should be able to trace a recommendation to its sources, challenge its assumptions, and override it when the evidence conflicts.
+- 🤖 If a task starts in an email, moves to a spreadsheet, and ends in a business app, I’m already thinking about how I’d build an **AI agent** to handle the steps in between.
 - 🤝 As an officer at **180 Degrees Consulting**, I worked with nonprofit leaders to define priorities, scope projects, and weigh strategic options through financial modeling and scenario analysis.
 - 🌎 As **Treasurer of the Telugu Student Association**, I worked with the executive board to balance funding priorities, plan events, and keep members informed.
 - 💬 I’m open to collaborating on **applied AI, enterprise software, and business transformation**. [Connect on LinkedIn](https://www.linkedin.com/in/saivigneshsurthani).
