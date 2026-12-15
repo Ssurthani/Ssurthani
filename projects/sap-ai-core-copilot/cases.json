@@ -1,0 +1,117 @@
+[
+  {
+    "id": "SO-1048",
+    "title": "Credit hold before shipment",
+    "question": "Can we ship the $48,000 order today?",
+    "facts": [
+      {"id": "CREDIT-81", "field": "credit", "value": "blocked"},
+      {"id": "DLV-1048", "field": "goods_issue", "value": "pending"},
+      {"id": "ADR-1048", "field": "ship_to", "value": "complete"}
+    ]
+  },
+  {
+    "id": "SO-1092",
+    "title": "Shipped, but still no invoice",
+    "question": "The customer thinks this is a credit issue. Who should investigate?",
+    "facts": [
+      {"id": "CREDIT-93", "field": "credit", "value": "clear"},
+      {"id": "DLV-1092", "field": "goods_issue", "value": "posted"},
+      {"id": "BILL-1092", "field": "billing", "value": "blocked"}
+    ]
+  },
+  {
+    "id": "INV-2206",
+    "title": "Posting failure on a new payer",
+    "question": "Why did this invoice fail to post to the general ledger?",
+    "facts": [
+      {"id": "FI-2206", "field": "posting", "value": "account_error"},
+      {"id": "HDR-2206", "field": "payer_group", "value": "missing"},
+      {"id": "ITM-2206", "field": "product_group", "value": "present"}
+    ]
+  },
+  {
+    "id": "INV-2207",
+    "title": "Posting failure on a new product",
+    "question": "Why did this invoice fail to post to the general ledger?",
+    "facts": [
+      {"id": "FI-2207", "field": "posting", "value": "account_error"},
+      {"id": "HDR-2207", "field": "payer_group", "value": "present"},
+      {"id": "ITM-2207", "field": "product_group", "value": "missing"}
+    ]
+  },
+  {
+    "id": "INV-2208",
+    "title": "Both groups on file",
+    "question": "Why did this invoice fail to post to the general ledger?",
+    "facts": [
+      {"id": "FI-2208", "field": "posting", "value": "account_error"},
+      {"id": "HDR-2208", "field": "payer_group", "value": "present"},
+      {"id": "ITM-2208", "field": "product_group", "value": "present"}
+    ]
+  },
+  {
+    "id": "PAY-3021",
+    "title": "Cash received without a match",
+    "question": "The customer paid $12,400. Why does the invoice still appear open?",
+    "facts": [
+      {"id": "BANK-3021", "field": "receipt", "value": "posted"},
+      {"id": "AR-3021", "field": "remittance", "value": "unmatched"}
+    ]
+  },
+  {
+    "id": "SO-1123",
+    "title": "Address incomplete before dispatch",
+    "question": "Can we ship the $48,000 order today?",
+    "facts": [
+      {"id": "CREDIT-14", "field": "credit", "value": "clear"},
+      {"id": "DLV-1123", "field": "goods_issue", "value": "pending"},
+      {"id": "ADR-1123", "field": "ship_to", "value": "incomplete"}
+    ]
+  },
+  {
+    "id": "SO-1159",
+    "title": "Conflicting credit checks",
+    "question": "The shipping team sees a credit hold. Does that explain the delay?",
+    "facts": [
+      {"id": "CREDIT-15", "field": "credit", "value": "blocked"},
+      {"id": "CREDIT-16", "field": "credit", "value": "clear"},
+      {"id": "DLV-1159", "field": "goods_issue", "value": "pending"}
+    ]
+  },
+  {
+    "id": "SO-1162",
+    "title": "Two independent shipment holds",
+    "question": "Who should review the shipment delay?",
+    "facts": [
+      {"id": "CREDIT-27", "field": "credit", "value": "blocked"},
+      {"id": "DLV-1162", "field": "goods_issue", "value": "pending"},
+      {"id": "ADR-1162", "field": "ship_to", "value": "incomplete"}
+    ]
+  },
+  {
+    "id": "INV-2221",
+    "title": "Missing billing item evidence",
+    "question": "The payer group is present. Should finance change the G/L mapping?",
+    "facts": [
+      {"id": "FI-2221", "field": "posting", "value": "account_error"},
+      {"id": "HDR-2221", "field": "payer_group", "value": "present"}
+    ]
+  },
+  {
+    "id": "SO-1164",
+    "title": "Shipment status alone",
+    "question": "Can we ship the $48,000 order today?",
+    "facts": [
+      {"id": "DLV-1164", "field": "goods_issue", "value": "pending"}
+    ]
+  },
+  {
+    "id": "SO-1178",
+    "title": "No supported exception",
+    "question": "The customer says the invoice was emailed to the wrong person. Can we resend it?",
+    "facts": [
+      {"id": "DLV-1178", "field": "goods_issue", "value": "posted"},
+      {"id": "BILL-1178", "field": "billing", "value": "created"}
+    ]
+  }
+]

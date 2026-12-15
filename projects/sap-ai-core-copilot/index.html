@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order-to-cash exception copilot</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132138;--muted:#54647b;--rule:#dbe1ec;--soft:#f1eeff;--accent:#6444bf;--success:#096348;color:var(--ink);font:15px/1.48 "Segoe UI",Arial,sans-serif;letter-spacing:-.005em}
+body{margin:0;background:#f4f6fb}
+main{max-width:1300px;margin:auto;padding:28px 34px}
+header{background:#111e37;color:white}
+header>div{max-width:1300px;margin:auto;display:flex;align-items:center;padding:15px 34px;gap:12px}
+header b{letter-spacing:.005em;font-size:16px}
+header span{color:#d6dcec;font-size:13px}
+header .label{font-size:11px;color:#e1e9fa;letter-spacing:.105em;margin-left:auto}
+header svg{width:32px;height:32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.2vw,36px);font-weight:680;letter-spacing:-.04em;line-height:1.2}
+h2{font-size:21px;font-weight:650;letter-spacing:-.025em;line-height:1.3}
+h3{font-size:16px;letter-spacing:-.01em}
+.label{font-size:11px;letter-spacing:.11em;font-weight:700;line-height:1.4;color:var(--muted);text-transform:uppercase}
+p{margin-top:7px}
+.muted,small{color:var(--muted)}
+.mono,.amount{font-variant-numeric:tabular-nums}
+.mono{font:12px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.01em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.card{background:white;border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+.pad{padding:20px 22px}
+.title{padding-bottom:23px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{background:white;border:1px solid #bfcadc;border-radius:7px;padding:8px 12px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1b7ace;outline-offset:-3px}
+button:hover,select:hover{background:#f3f6fc}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;gap:6px;background:#e4f6ee;border-radius:24px;color:var(--success);padding:5px 11px;white-space:nowrap}
+.pill:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.warn{background:#fff1d9;color:#8e4c08}
+footer{color:var(--muted);font-size:12px;line-height:1.65;margin-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a{color:var(--accent);text-underline-offset:3px}
+@media(max-width:750px){
+ main{padding:20px 14px}
+ header>div{padding:14px 15px}
+ header span:not(.label){display:none}
+ header .label{font-size:9px;letter-spacing:.04em}
+ .title{flex-wrap:wrap;gap:12px;padding-bottom:18px}
+ .pad{padding:16px}
+ footer{gap:6px}
+}
+
+
+.work{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.casehead{padding:16px 16px 14px}
+#filter{width:100%;margin-top:10px;font-size:14px}
+#queue{overflow:auto;max-height:562px;border-top:1px solid var(--rule);scrollbar-width:thin}
+.case{display:block;text-align:left;padding:13px 16px;width:100%;border-radius:0;border:0;border-bottom:1px solid var(--rule);background:white}
+.case[aria-pressed=true]{background:var(--soft);box-shadow:inset 4px 0 var(--accent);color:#482594}
+.case strong{font-size:14px;font-weight:600;display:block;margin-top:4px}
+.case .mono{color:var(--muted)}
+.case .decision{font-size:11px;font-weight:600;color:var(--success)}
+.case .review{color:#914604}
+.detail{min-width:0;display:grid;gap:16px}
+.question{font-size:clamp(20px,2vw,26px);margin:14px 0 4px;letter-spacing:-.035em;max-width:32em}
+.next{background:#f5f2ff;border:1px solid #e2d9fb;border-radius:9px;padding:16px 18px;margin-top:18px}
+.next .label{color:#5b409f}
+.next h2{margin:4px 0 1px}
+.next p{margin-top:4px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.record{border-top:1px solid var(--rule);padding:12px 0;font-size:14px}
+.record:first-of-type{margin-top:14px}
+.record:last-child{padding-bottom:0}
+.record .mono{color:var(--accent);font-weight:600}
+.record p{margin-top:3px}
+.bar{margin-top:7px;height:5px;background:#ebeef6;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#9f91d4}
+.chosen .bar i{background:#6045c2}
+.chosen .mono{color:#4e2bb6}
+#gold{color:#5a3899;white-space:nowrap}
+@media(max-width:990px){.work{grid-template-columns:236px minmax(0,1fr);gap:14px}.sources{grid-template-columns:1fr}}
+@media(max-width:750px){.work{display:block}#queue{max-height:155px}.detail{margin-top:15px}.next{padding:14px}.case{padding:10px 14px}.casehead{padding:12px 14px}.casehead select{padding:5px 8px}.row{gap:10px}.pill{font-size:11px}}
+</style></head>
+<body>
+<header><div><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#8866eb"/><path d="M8 10h8l4 8h8m-20 8h8l4-8m4-4 4 4-4 4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Order intelligence</b><span> / &nbsp; Finance operations</span><span class="label">Offline demo &nbsp;·&nbsp; Synthetic data</span></div></header>
+<main>
+<div class="row title"><div><h1>Order-to-cash exception copilot</h1><p class="muted">Check the evidence behind a handoff before routing an order to a specialist.</p></div><button id="compare">Compare posting failures</button></div>
+<div class="work">
+<aside class="card"><div class="casehead"><div class="row"><h3>Case queue</h3><small id="count"></small></div>
+<select id="filter" aria-label="Filter cases"><option value="all">All exceptions</option><option value="route">Suggested handoff</option><option value="escalate">Review needed</option><option value="post">Compare posting failures</option></select>
+</div><div id="queue"></div></aside>
+<section class="detail" aria-live="polite">
+<div class="card pad">
+<div class="row"><strong id="id" class="mono"></strong><span id="decision" class="pill"></span></div>
+<h2 id="question" class="question"></h2><p id="why" class="muted"></p>
+<div class="next"><div class="row"><span class="label">Recommended owner</span><strong class="mono" id="gold"></strong></div>
+<h2 id="owner"></h2><p id="action"></p></div>
+</div>
+<div class="sources"><div class="card pad"><h3>Supporting records</h3><p class="muted"><small>Source IDs and recorded status</small></p><div id="citations"></div></div>
+<div class="card pad"><h3>Policy matches</h3><p><small>BM25 text relevance scores</small></p><div id="ranked"></div></div></div>
+</section></div>
+<footer><span>Saved Python results · No live SAP calls or order changes</span><a href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-ai-core-copilot" target="_blank" rel="noopener noreferrer">Source code &amp; SAP AI Core setup</a></footer>
+</main>
+<script>
+const DATA=[{"id":"SO-1048","title":"Credit hold before shipment","question":"Can we ship the $48,000 order today?","mode":"offline","retrieval":[{"id":"OTC-01","title":"Credit hold before goods issue","score":11.305},{"id":"OTC-07","title":"Incomplete shipping address","score":8.322},{"id":"OTC-02","title":"Billing block after shipment","score":1.716}],"decision":"route","owner":"Credit management","policy":"OTC-01","evidence":[{"id":"CREDIT-81","text":"The credit check placed a credit hold on the delivery."},{"id":"DLV-1048","text":"Goods issue is pending."}],"model_called":false,"action":"Ask a credit controller to review exposure and the credit decision log before shipment.","reason":"A failed credit check left the delivery on credit hold. Goods issue is pending."},{"id":"SO-1092","title":"Shipped, but still no invoice","question":"The customer thinks this is a credit issue. Who should investigate?","mode":"offline","retrieval":[{"id":"OTC-02","title":"Billing block after shipment","score":14.252},{"id":"OTC-01","title":"Credit hold before goods issue","score":6.695},{"id":"OTC-06","title":"Unmatched incoming payment","score":2.265}],"decision":"route","owner":"Billing operations","policy":"OTC-02","evidence":[{"id":"DLV-1092","text":"Goods issue has posted."},{"id":"BILL-1092","text":"An active billing block prevents invoice creation."}],"model_called":false,"action":"Check the billing block reason and ask the responsible approver for a decision.","reason":"Goods issue has posted. An active billing block prevents invoice creation."},{"id":"INV-2206","title":"Posting failure on a new payer","question":"Why did this invoice fail to post to the general ledger?","mode":"offline","retrieval":[{"id":"OTC-05","title":"Revenue account determination review","score":11.348},{"id":"OTC-03","title":"Missing payer account assignment","score":9.55},{"id":"OTC-04","title":"Missing product account assignment","score":9.55}],"decision":"route","owner":"Customer master data","policy":"OTC-03","evidence":[{"id":"FI-2206","text":"Posting failed during revenue account determination."},{"id":"HDR-2206","text":"The payer account assignment group is missing."},{"id":"ITM-2206","text":"The product account assignment group is present."}],"model_called":false,"action":"Ask the data steward to compare the payer master with the billing header before a posting retry.","reason":"Revenue account determination failed and the payer account assignment group is missing."},{"id":"INV-2207","title":"Posting failure on a new product","question":"Why did this invoice fail to post to the general ledger?","mode":"offline","retrieval":[{"id":"OTC-05","title":"Revenue account determination review","score":11.348},{"id":"OTC-03","title":"Missing payer account assignment","score":9.55},{"id":"OTC-04","title":"Missing product account assignment","score":9.55}],"decision":"route","owner":"Product master data","policy":"OTC-04","evidence":[{"id":"FI-2207","text":"Posting failed during revenue account determination."},{"id":"HDR-2207","text":"The payer account assignment group is present."},{"id":"ITM-2207","text":"The product account assignment group is missing."}],"model_called":false,"action":"Review the material master and the affected billing item with the product data steward.","reason":"Revenue account determination failed and the product account assignment group is missing."},{"id":"INV-2208","title":"Both groups on file","question":"Why did this invoice fail to post to the general ledger?","mode":"offline","retrieval":[{"id":"OTC-05","title":"Revenue account determination review","score":11.348},{"id":"OTC-03","title":"Missing payer account assignment","score":7.844},{"id":"OTC-04","title":"Missing product account assignment","score":7.844}],"decision":"route","owner":"SD and finance integration","policy":"OTC-05","evidence":[{"id":"FI-2208","text":"Posting failed during revenue account determination."},{"id":"HDR-2208","text":"The payer account assignment group is present."},{"id":"ITM-2208","text":"The product account assignment group is present."}],"model_called":false,"action":"Trace the account determination keys and G/L mapping. Confirm the group values before proposing a configuration change.","reason":"Posting failed during revenue account determination. The payer and product assignment groups are both present."},{"id":"PAY-3021","title":"Cash received without a match","question":"The customer paid $12,400. Why does the invoice still appear open?","mode":"offline","retrieval":[{"id":"OTC-06","title":"Unmatched incoming payment","score":12.042},{"id":"OTC-02","title":"Billing block after shipment","score":2.414}],"decision":"route","owner":"Accounts receivable","policy":"OTC-06","evidence":[{"id":"BANK-3021","text":"An incoming bank receipt has posted."},{"id":"AR-3021","text":"The remittance reference has no matching open invoice."}],"model_called":false,"action":"Request remittance advice and reconcile the open items before allocating the payment.","reason":"The bank receipt is posted, but its remittance reference cannot be matched to an open invoice."},{"id":"SO-1123","title":"Address incomplete before dispatch","question":"Can we ship the $48,000 order today?","mode":"offline","retrieval":[{"id":"OTC-07","title":"Incomplete shipping address","score":15.989},{"id":"OTC-01","title":"Credit hold before goods issue","score":8.959},{"id":"OTC-02","title":"Billing block after shipment","score":1.716}],"decision":"route","owner":"Sales order support","policy":"OTC-07","evidence":[{"id":"ADR-1123","text":"The delivery incompletion log shows an incomplete ship-to address."},{"id":"DLV-1123","text":"Goods issue is pending."}],"model_called":false,"action":"Validate the intended ship-to partner and address with order entry before planning dispatch.","reason":"The delivery incompletion log shows an incomplete ship-to address and goods issue is pending."},{"id":"SO-1159","title":"Conflicting credit checks","question":"The shipping team sees a credit hold. Does that explain the delay?","mode":"offline","retrieval":[{"id":"OTC-01","title":"Credit hold before goods issue","score":11.305},{"id":"OTC-07","title":"Incomplete shipping address","score":5.867},{"id":"OTC-02","title":"Billing block after shipment","score":1.716}],"decision":"escalate","owner":"Order-to-cash lead","policy":null,"evidence":[{"id":"CREDIT-15","text":"The credit check placed a credit hold on the delivery."},{"id":"CREDIT-16","text":"The credit check passed."},{"id":"DLV-1159","text":"Goods issue is pending."}],"model_called":false,"reason":"Two records disagree on the same status.","action":"Reconcile the conflicting snapshots and confirm which one is current."},{"id":"SO-1162","title":"Two independent shipment holds","question":"Who should review the shipment delay?","mode":"offline","retrieval":[{"id":"OTC-07","title":"Incomplete shipping address","score":15.989},{"id":"OTC-01","title":"Credit hold before goods issue","score":11.305},{"id":"OTC-02","title":"Billing block after shipment","score":3.453}],"decision":"escalate","owner":"Order-to-cash lead","policy":null,"evidence":[{"id":"CREDIT-27","text":"The credit check placed a credit hold on the delivery."},{"id":"DLV-1162","text":"Goods issue is pending."},{"id":"ADR-1162","text":"The delivery incompletion log shows an incomplete ship-to address."}],"model_called":false,"reason":"Multiple exceptions have independent supporting evidence.","action":"Assign a lead to coordinate the affected teams before shipment."},{"id":"INV-2221","title":"Missing billing item evidence","question":"The payer group is present. Should finance change the G/L mapping?","mode":"offline","retrieval":[{"id":"OTC-05","title":"Revenue account determination review","score":10.282},{"id":"OTC-03","title":"Missing payer account assignment","score":7.844},{"id":"OTC-04","title":"Missing product account assignment","score":6.139}],"decision":"escalate","owner":"Order-to-cash lead","policy":null,"evidence":[{"id":"FI-2221","text":"Posting failed during revenue account determination."},{"id":"HDR-2221","text":"The payer account assignment group is present."}],"model_called":false,"reason":"No playbook entry has all of its required evidence.","action":"Request the missing status records or refer the case for manual diagnosis."},{"id":"SO-1164","title":"Shipment status alone","question":"Can we ship the $48,000 order today?","mode":"offline","retrieval":[{"id":"OTC-07","title":"Incomplete shipping address","score":4.66},{"id":"OTC-01","title":"Credit hold before goods issue","score":3.449},{"id":"OTC-02","title":"Billing block after shipment","score":1.716}],"decision":"escalate","owner":"Order-to-cash lead","policy":null,"evidence":[{"id":"DLV-1164","text":"Goods issue is pending."}],"model_called":false,"reason":"No playbook entry has all of its required evidence.","action":"Request the missing status records or refer the case for manual diagnosis."},{"id":"SO-1178","title":"No supported exception","question":"The customer says the invoice was emailed to the wrong person. Can we resend it?","mode":"offline","retrieval":[{"id":"OTC-02","title":"Billing block after shipment","score":4.13},{"id":"OTC-01","title":"Credit hold before goods issue","score":2.317},{"id":"OTC-06","title":"Unmatched incoming payment","score":2.265}],"decision":"escalate","owner":"Order-to-cash lead","policy":null,"evidence":[{"id":"DLV-1178","text":"Goods issue has posted."},{"id":"BILL-1178","text":"The invoice has been created."}],"model_called":false,"reason":"No playbook entry has all of its required evidence.","action":"Request the missing status records or refer the case for manual diagnosis."}];
+const get=id=>document.getElementById(id);
+const field=(id,t)=>get(id).textContent=t;
+function el(type,style,text){const n=document.createElement(type);n.className=style;n.textContent=text;return n}
+function show(c){
+  document.querySelectorAll('.case').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.record===c.id)));
+  const route=c.decision==='route';
+  field('id',c.id+'  /  '+c.title);field('decision',route?'Handoff suggested':'Review needed');
+  get('decision').className='pill'+(route?'':' warn');
+  field('question',c.question);field('why',c.reason);field('owner',c.owner);field('action',c.action);
+  field('gold',c.policy||'No single match');
+  get('citations').replaceChildren(...c.evidence.map(e=>{
+    const x=el('div','record','');x.append(el('span','mono',e.id),el('p','',e.text));return x
+  }));
+  get('ranked').replaceChildren(...c.retrieval.map(r=>{
+    const active=c.policy===r.id;
+    const x=el('div','record'+(active?' chosen':''),'');
+    const meta=el('div','row','');meta.append(el('span','mono',r.id+(active?' · matched':'')),el('span','mono',r.score.toFixed(2)));
+    const bar=el('div','bar','');const width=el('i','','');width.style.width=(r.score/Math.max(c.retrieval[0].score,.001)*100)+'%';bar.append(width);
+    x.append(meta,el('p','',r.title),bar);return x
+  }));
+  if(!c.retrieval.length)get('ranked').append(el('p','muted','No relevant entries.'));
+}
+function update(){
+ const f=get('filter').value;
+ const items=DATA.filter(x=>f==='all'||x.decision===f||(f==='post'&&['INV-2206','INV-2207','INV-2208'].includes(x.id)));
+ field('count',items.length+' of '+DATA.length);get('queue').replaceChildren(...items.map(c=>{
+  const b=el('button','case','');b.dataset.record=c.id;
+  const meta=el('div','row','');meta.append(el('span','mono',c.id),c.decision==='route'?el('span','decision','Route'):el('span','decision review','Review'));
+  b.append(meta,el('strong','',c.title));b.onclick=()=>show(c);return b;
+ }));get('queue').scrollTop=0;show(items[0]);
+}
+get('filter').onchange=update;
+get('compare').onclick=()=>{get('filter').value='post';update();get('queue').firstElementChild.focus({preventScroll:true})};
+update();
+
+</script></body></html>
