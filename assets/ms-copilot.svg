@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="32" viewBox="0 0 103 32" role="img" aria-label="Copilot">
+<title>Copilot</title>
+<rect width="103" height="32" rx="1" fill="#672e97"/>
+<g transform="translate(9 8) scale(.9)" fill="none" stroke="#fff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3l1.5 4.5L13 9l-4.5 1.5L7 15l-1.5-4.5L1 9l4.5-1.5zM14 1v5m-2.5-2.5h5M14 12v5m-2.5-2.5h5"/></g>
+<text x="32" y="20" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="12" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#fff">COPILOT</text></svg>
