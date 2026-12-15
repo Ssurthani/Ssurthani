@@ -1,0 +1,7 @@
+company,category,glAccount,costCenter,profitCenter,label,enabled
+US01,Freight,610100,LOG-10,PC-EAST,Inbound freight,true
+US01,Freight,610200,LOG-20,PC-WEST,Outbound freight,true
+US01,Freight,610000,LOG-00,PC-OLD,Retired freight mapping,false
+US01,Software,620100,IT-30,PC-HQ,Software subscriptions,true
+US02,Freight,610300,LOG-50,PC-SOUTH,Regional freight,true
+US01,Packaging,630100,OPS-40,PC-EAST,Packaging materials,true
