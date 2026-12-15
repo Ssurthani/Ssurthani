@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledger • Invoice coding</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#a0f0d5"/><path d="M8 7v14h13M13 7v9m5-9v5" fill="none" stroke="#103c3a" stroke-width="3"/></svg> Ledger</div><span>Accounts payable</span><small>Demo data</small></div></header>
+<main class="wrap">
+<h1>Invoice coding</h1>
+<p>Check an invoice against approved postings and active account combinations.</p>
+<div class="examples" aria-label="Sample invoices"><span>Try a case</span><button data-case="0">Freight</button><button data-case="1">Split history</button><button data-case="2">High value</button><button data-case="3">New supplier</button></div>
+<div class="grid">
+<form id="invoice">
+<h2>Invoice details</h2>
+<label for="supplier">Supplier</label>
+<input id="supplier" name="supplier" required maxlength="40" list="vendors" value="Northline Cargo">
+<datalist id="vendors"><option>Northline Cargo</option><option>Fairway Transport</option><option>Lumen Works</option><option>Oak Yard</option></datalist>
+<div class="pair">
+<div><label for="company">Company code</label><select id="company" name="company"><option>US01</option><option>US02</option></select></div>
+<div><label for="category">Expense</label><select id="category" name="category"><option>Freight</option><option>Software</option><option>Packaging</option></select></div>
+</div>
+<label for="amount">Amount (USD)</label>
+<input id="amount" type="number" name="amount" min="0.01" max="9999999999.99" step="0.01" required value="1480.00">
+<button id="submit" type="submit">Check coding <span aria-hidden="true">→</span></button>
+</form>
+<section aria-live="polite" id="output">
+<div class="bar"><h2>Recommendation</h2><small id="badge">Ready</small></div>
+<h3 id="headline">Waiting for details</h3>
+<p id="reason">Select a sample invoice or enter your own.</p>
+<div id="details" hidden>
+<div id="codes" class="codes">
+<div>G/L account<strong id="gl"></strong></div>
+<div>Cost center<strong id="cc"></strong></div>
+<div>Profit center<strong id="pc"></strong></div>
+</div>
+<div class="bar"><b id="count"></b><span id="excluded"></span></div>
+<progress id="progress" max="1" value="0" aria-label="Share of eligible postings with the most frequent combination"></progress>
+<p id="evidence"></p><p id="explanation" hidden></p>
+</div>
+</section>
+</div>
+<footer>Review every suggestion before use. No invoice is posted. <a href="/odata/v4/coding/Postings">View sample postings</a></footer>
+</main>
+</body>
+</html>
