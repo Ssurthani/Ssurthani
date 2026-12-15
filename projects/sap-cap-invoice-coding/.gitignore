@@ -1,0 +1,10 @@
+node_modules/
+*.sqlite
+*.db
+.env
+.env.*
+*.log
+gen/
+default-env.json
+.cdsrc-private.json
+.DS_Store
