@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="32" viewBox="0 0 175 32" role="img" aria-label="Computer vision">
+<title>Computer vision</title>
+<rect width="175" height="32" rx="1" fill="#813891"/>
+<g transform="translate(9 8) scale(.9)" fill="none" stroke="#ffffff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="9" r="2.5"/><circle cx="3" cy="4" r="2"/><circle cx="15" cy="2.5" r="1.5"/><circle cx="14.5" cy="15" r="2"/><circle cx="2.5" cy="14" r="1.5"/><path d="M5 5l2 2m4 0l3-3m-3 7l2 2m-6-2l-3 2"/></g>
+<text x="32" y="20" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="12" textLength="132" lengthAdjust="spacingAndGlyphs" fill="#ffffff">COMPUTER VISION</text></svg>
