@@ -1,0 +1,4 @@
+@EndUserText.label: 'Vendor invoice dispute review'
+define service ZUI_IVD_DISPUTES {
+  expose ZC_IVD_Dispute as Disputes;
+}
