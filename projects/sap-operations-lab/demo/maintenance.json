@@ -1,0 +1,392 @@
+{
+  "fingerprint": "e5d0c60532c99aa822f6019c8f90e97ad51b5e7d84d7cdde25ac7dbd694e9ac5",
+  "plan": {
+    "plant": "A",
+    "shiftId": "AM-01",
+    "date": "2026-12-17",
+    "timezone": "Europe/Berlin",
+    "asOf": "2026-12-17T07:55:00+01:00",
+    "captured": "2026-12-17T07:50:00+01:00",
+    "policy": "PM-RESERVE-07",
+    "fingerprint": "60b7b3da86f1946298c580e02e5a5e5cbd44aeb0ed8e60ce11e94631232eaff3",
+    "engine": "OR-Tools CP-SAT",
+    "engineVersion": "1.0",
+    "orders": [
+      {
+        "id": "410001",
+        "part": "RING",
+        "units": 1,
+        "duration": 120,
+        "skill": "mechanic",
+        "equipment": "P-01",
+        "predecessors": [],
+        "deadline": "12:00",
+        "required": true
+      },
+      {
+        "id": "410003",
+        "part": "RING",
+        "units": 1,
+        "duration": 120,
+        "skill": "mechanic",
+        "equipment": "P-03",
+        "predecessors": [],
+        "deadline": "12:00",
+        "required": true
+      }
+    ],
+    "baseline": {
+      "id": "baseline",
+      "label": "Current shift",
+      "status": "HOLD",
+      "conditional": false,
+      "solverStatus": "INFEASIBLE",
+      "explanation": "Orders 410001, 410003 need 2 RING by 12:00. Plant A has 1 available.",
+      "arrival": null,
+      "latestArrival": "10:00",
+      "donor": null,
+      "stock": [
+        {
+          "time": "08:00",
+          "units": 1,
+          "event": "Opening after commitments"
+        }
+      ],
+      "schedule": [],
+      "deferred": [],
+      "objective": null,
+      "evidenceIds": [
+        "SHIFT-AM-01",
+        "MODEL-baseline"
+      ],
+      "late": [],
+      "recovered": [],
+      "coverageGaps": [],
+      "checked": false,
+      "interventionCostCents": 0
+    },
+    "alternatives": [
+      {
+        "id": "overtime",
+        "label": "Add one hour of crew time",
+        "status": "HOLD",
+        "conditional": true,
+        "solverStatus": "INFEASIBLE",
+        "explanation": "An extra crew hour leaves the RING shortage unresolved.",
+        "arrival": null,
+        "latestArrival": "10:00",
+        "donor": null,
+        "stock": [
+          {
+            "time": "08:00",
+            "units": 1,
+            "event": "Opening after commitments"
+          }
+        ],
+        "schedule": [],
+        "deferred": [],
+        "objective": null,
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-overtime"
+        ],
+        "late": [],
+        "recovered": [],
+        "coverageGaps": [],
+        "checked": false,
+        "interventionCostCents": 6500
+      },
+      {
+        "id": "transfer-0930",
+        "label": "Transfer by 09:30",
+        "status": "PLAN",
+        "conditional": true,
+        "solverStatus": "OPTIMAL",
+        "explanation": "With a confirmed receipt at 09:30, all mandatory orders fit. Plant B would retain 2 after departure.",
+        "arrival": "09:30",
+        "latestArrival": "10:00",
+        "donor": {
+          "plant": "B",
+          "before": 3,
+          "reserve": 2,
+          "after": 2,
+          "minimum": 2,
+          "departure": "08:00",
+          "timeline": [
+            {
+              "time": "08:00",
+              "units": 3,
+              "event": "Opening after commitments"
+            },
+            {
+              "time": "08:00",
+              "units": 2,
+              "event": "Proposed departure"
+            }
+          ]
+        },
+        "stock": [
+          {
+            "time": "08:00",
+            "units": 1,
+            "event": "Opening after commitments"
+          },
+          {
+            "time": "08:00",
+            "units": 0,
+            "event": "Start 410001"
+          },
+          {
+            "time": "09:30",
+            "units": 1,
+            "event": "Proposed receipt"
+          },
+          {
+            "time": "10:00",
+            "units": 0,
+            "event": "Start 410003"
+          }
+        ],
+        "schedule": [
+          {
+            "orderId": "410001",
+            "crew": "M1",
+            "equipment": "P-01",
+            "start": "08:00",
+            "end": "10:00"
+          },
+          {
+            "orderId": "410003",
+            "crew": "M1",
+            "equipment": "P-03",
+            "start": "10:00",
+            "end": "12:00"
+          }
+        ],
+        "deferred": [],
+        "objective": {
+          "deferrals": 0,
+          "tardiness": 0,
+          "costCents": 3500
+        },
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-transfer-0930",
+          "PM-RESERVE-07",
+          "STOCK-B"
+        ],
+        "late": [],
+        "recovered": [
+          "410001",
+          "410003"
+        ],
+        "coverageGaps": [],
+        "checked": true,
+        "interventionCostCents": 3500
+      },
+      {
+        "id": "transfer-1030",
+        "label": "Transfer at 10:30",
+        "status": "HOLD",
+        "conditional": true,
+        "solverStatus": "INFEASIBLE",
+        "explanation": "Receipt at 10:30 misses the latest viable start of 10:00. A 120-minute operation would finish at 12:30.",
+        "arrival": "10:30",
+        "latestArrival": "10:00",
+        "donor": {
+          "plant": "B",
+          "before": 3,
+          "reserve": 2,
+          "after": 2,
+          "minimum": 2,
+          "departure": "09:00",
+          "timeline": [
+            {
+              "time": "08:00",
+              "units": 3,
+              "event": "Opening after commitments"
+            },
+            {
+              "time": "09:00",
+              "units": 2,
+              "event": "Proposed departure"
+            }
+          ]
+        },
+        "stock": [
+          {
+            "time": "08:00",
+            "units": 1,
+            "event": "Opening after commitments"
+          },
+          {
+            "time": "10:30",
+            "units": 2,
+            "event": "Proposed receipt"
+          }
+        ],
+        "schedule": [],
+        "deferred": [],
+        "objective": null,
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-transfer-1030",
+          "PM-RESERVE-07",
+          "STOCK-B"
+        ],
+        "late": [],
+        "recovered": [],
+        "coverageGaps": [],
+        "checked": false,
+        "interventionCostCents": 3500
+      },
+      {
+        "id": "donor-minimum",
+        "label": "Plant B at reserve",
+        "status": "INELIGIBLE",
+        "conditional": true,
+        "solverStatus": "NOT_RUN",
+        "explanation": "Plant B would fall to 1 RING, below its reserve of 2.",
+        "arrival": "09:30",
+        "latestArrival": "10:00",
+        "donor": {
+          "plant": "B",
+          "before": 2,
+          "reserve": 2,
+          "after": 1,
+          "minimum": 1,
+          "departure": "08:00",
+          "timeline": [
+            {
+              "time": "08:00",
+              "units": 2,
+              "event": "Opening after commitments"
+            },
+            {
+              "time": "08:00",
+              "units": 1,
+              "event": "Proposed departure"
+            }
+          ]
+        },
+        "stock": [],
+        "schedule": [],
+        "deferred": [],
+        "objective": null,
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-donor-minimum",
+          "PM-RESERVE-07",
+          "STOCK-B"
+        ],
+        "late": [],
+        "recovered": [],
+        "coverageGaps": [],
+        "checked": false,
+        "interventionCostCents": 3500
+      }
+    ],
+    "conflict": {
+      "orders": [
+        "410001",
+        "410003"
+      ],
+      "resource": "RING",
+      "required": 2,
+      "available": 1,
+      "window": [
+        "08:00",
+        "12:00"
+      ],
+      "requirements": [
+        "required:410001",
+        "required:410003",
+        "stock:RING"
+      ],
+      "explanation": "Orders 410001, 410003 need 2 RING by 12:00. Plant A has 1 available.",
+      "irreducible": true,
+      "fixedConstraints": [
+        "crew",
+        "equipment",
+        "calendars",
+        "dependencies",
+        "deadlines"
+      ]
+    },
+    "owner": "Materials planner",
+    "nextAction": "Confirm release and arrival time with materials planning.",
+    "evidenceIds": [
+      "SHIFT-AM-01",
+      "ORDER-410001",
+      "ORDER-410003",
+      "STOCK-A",
+      "STOCK-B",
+      "PM-RESERVE-07",
+      "MODEL-baseline",
+      "MODEL-overtime",
+      "MODEL-transfer-0930",
+      "MODEL-transfer-1030",
+      "MODEL-donor-minimum"
+    ],
+    "ranked": [
+      "transfer-0930"
+    ],
+    "synthetic": true,
+    "writes": 0,
+    "availability": {
+      "crews": [
+        {
+          "id": "M1",
+          "skills": [
+            "mechanic"
+          ],
+          "windows": [
+            [
+              0,
+              240
+            ]
+          ],
+          "premium_cents": 0
+        }
+      ],
+      "equipment": [
+        {
+          "id": "P-01",
+          "windows": [
+            [
+              0,
+              300
+            ]
+          ]
+        },
+        {
+          "id": "P-03",
+          "windows": [
+            [
+              0,
+              300
+            ]
+          ]
+        }
+      ],
+      "stock": [
+        {
+          "part": "RING",
+          "on_hand": 2,
+          "committed": 1,
+          "reserve": 0,
+          "movements": []
+        }
+      ],
+      "donor": {
+        "part": "RING",
+        "on_hand": 4,
+        "committed": 1,
+        "reserve": 2,
+        "movements": []
+      },
+      "leadMinutes": 90,
+      "anchor": "2026-12-17T08:00:00+01:00"
+    }
+  }
+}

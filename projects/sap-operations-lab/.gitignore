@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite*
+.env
+.env.*
+*.pem
+*.key
+default-env.json
+.cdsrc-private.json
+*.zip

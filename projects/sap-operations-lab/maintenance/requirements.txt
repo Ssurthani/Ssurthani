@@ -1,0 +1,2 @@
+# Optional CP-SAT engine. The small-fixture enumeration engine needs only Python.
+ortools==9.15.6755

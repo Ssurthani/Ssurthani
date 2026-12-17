@@ -1,0 +1,17 @@
+'use strict';
+const {execFileSync}=require('node:child_process');
+const {writeFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {hash}=require('./snapshot.cjs');
+const python=process.env.PM_PYTHON||(process.platform==='win32'?'python':'python3');
+const plan=JSON.parse(execFileSync(python,['-B',join(__dirname,'maintenance','solver.py'),'--json'],{encoding:'utf8',windowsHide:true,timeout:90000}));
+if(plan.baseline.status!=='HOLD'||plan.alternatives.length!==4||!plan.alternatives.some(s=>s.id==='transfer-0930'&&s.status==='PLAN')) throw Error('Unexpected demo results.');
+const save=(name,record)=>writeFileSync(join(__dirname,'demo',name+'.json'),JSON.stringify(record,null,2)+'\n');
+save('maintenance',{fingerprint:hash(plan),plan});
+delete process.env.PM_PYTHON;
+const {investigate,askFI,askPM}=require('./agent.cjs');
+const {analyze}=require('./cutover-agent/engine.cjs');
+const {makeFixtures}=require('./cutover-agent/fixtures.cjs');
+save('finance',analyze(makeFixtures()[0]));
+save('walkthroughs',[['finance','FI-401',[askFI,'Trace F2 to the source document.','What should we do next?']],['maintenance','AM-01',[askPM,'Show the conditional schedule.','What if it arrives at 10:30?']]].map(([domain,id,questions])=>({domain,id,mode:'Scripted local replay',turns:questions.map(question=>({question,...investigate(domain,id,question)}))})));
+console.log('Recorded both demo cases and walkthroughs. Solver:',plan.engine);

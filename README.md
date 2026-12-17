@@ -80,15 +80,52 @@ These are the tools and ideas I work with in projects or explore through coursew
 
 ## 🚀 Featured Projects
 
-These independent projects use synthetic business data. Each of the first two projects includes an interactive HTML demo you can run without an SAP account.
+These independent projects use synthetic business data. The first four include interactive HTML demos that run without an SAP account.
 
 | Project | Business problem | Technology | Link |
 | --- | --- | --- | --- |
+| **SAP S/4HANA Cutover Reconciliation Agent** | Trace a $1,250 allocation error to one posting even when both trial balances agree. | SAP CAP, Fiori elements, Node.js, MCP | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/cutover-agent) |
+| **SAP Intelligent Maintenance Recovery Agent** | Test whether overtime or a spare-part transfer can finish two orders by noon while protecting the donor plant’s stock. | Python, OR-Tools CP-SAT, SAP CAP, MCP | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/maintenance) |
 | **Order-to-Cash Exception Copilot** | Trace a blocked order to the relevant policy and evidence. Escalate cases that lack support. | Python, BM25 retrieval, optional SAP AI Core generative AI hub | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-ai-core-copilot) |
 | **Supply Chain Risk Optimizer** | Predict late deliveries and choose which orders to expedite within a fixed freight budget. | Python, logistic regression, constrained optimization | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/supply-risk-forecast) |
 | **Invoice Coding Assistant** | Suggest G/L accounts from approved postings and flag conflicting evidence for review. | SAP CAP, CDS, OData V4, Node.js | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-cap-invoice-coding) |
 | **Vendor Invoice Disputes** | Validate claims and control approvals in a draft-enabled ABAP prototype. SAP activation pending. | ABAP RAP, CDS, Fiori elements | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-rap-invoice-disputes) |
 | **Purchase Approvals** | Simulate a two-stage manager and finance review that blocks self-approval. | SAPUI5, JavaScript | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/ui5-purchase-approvals) |
+
+[Download the guided dashboard for both SAP agents](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html) · [Setup and test results](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab)
+
+Save the HTML file and open it in a browser. The tour starts with cutover reconciliation and then compares maintenance options. Both agents are read-only local prototypes.
+
+<details>
+<summary><strong>Explore cutover reconciliation</strong></summary>
+
+ECC and S/4HANA each show $20,000 in debits. Why hold the batch? I replayed two mapping versions against the same source lines.
+
+| G/L account | Approved v7 | S/4HANA | Difference |
+| --- | ---: | ---: | ---: |
+| 61001000 | $13,500 | $12,250 | −$1,250 |
+| 62001000 | $6,500 | $7,750 | +$1,250 |
+
+Both differences trace to posting **F2**. The target matches rehearsal, but the finance lead still needs the transformation log to confirm which mapping ran.
+
+[Follow F2 through rule MAP-17](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/cutover-agent)
+
+</details>
+
+<details>
+<summary><strong>Explore maintenance recovery</strong></summary>
+
+Two mandatory orders need one RING each. The plant has one. I tested the alternatives with a constraint solver and checked the resulting schedules independently.
+
+| Change | Can both orders finish by noon? |
+| --- | --- |
+| One extra mechanic hour | No. The second RING is still missing. |
+| A RING arrives at 09:30 | Yes, if the transfer is confirmed and the donor retains its two-unit reserve. |
+| A RING arrives at 10:30 | No. The last operation would finish at 12:30. |
+
+[Inspect the schedule and donor policy](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/maintenance)
+
+</details>
 
 <details>
 <summary><strong>Explore the order-to-cash copilot</strong></summary>

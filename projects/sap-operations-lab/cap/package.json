@@ -1,0 +1,28 @@
+{
+  "name": "local-case-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only local SAP CAP and Fiori elements review of synthetic migration batches and maintenance shifts",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test test/service.test.js"
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "3.1.3",
+    "@sap/cds": "10.2.3"
+  },
+  "cds": {
+    "requires": {
+      "db": { "kind": "sqlite", "credentials": { "url": ":memory:" } },
+      "auth": {
+        "kind": "basic",
+        "users": {
+          "controller": { "password": "demo-fi", "roles": ["FinanceReviewer"] },
+          "planner": { "password": "demo-pm", "roles": ["MaintenanceReviewer"] },
+          "*": false
+        }
+      }
+    }
+  }
+}
