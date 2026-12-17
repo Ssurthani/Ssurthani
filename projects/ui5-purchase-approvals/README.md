@@ -1,5 +1,7 @@
 # Purchase approvals in SAPUI5
 
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/purchase-approvals/) · Try the SAPUI5 workflow with fictional requests and switch reviewer roles. Refresh to reset.
+
 Explore a two-stage purchase requisition review in a browser. A department manager checks the business need, then a different finance reviewer signs off. Either reviewer can reject a request with a written reason.
 
 **Portfolio simulation** · SAPUI5 with the Horizon theme · Plain JavaScript · Node.js test runner

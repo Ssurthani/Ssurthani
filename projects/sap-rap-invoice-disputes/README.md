@@ -1,5 +1,7 @@
 # Vendor invoice disputes
 
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/invoice-disputes/) · Simulate draft validation, submission and reviewer decisions in the browser. The live demo runs independently of an ABAP system.
+
 An accounts payable analyst receives a $50,000 invoice for a shipment worth $45,000. The analyst needs to flag the $5,000 difference, explain the short delivery, and send a claim for review. This ABAP Cloud portfolio project models that decision in a draft-enabled RAP business object.
 
 **Status** · Source and test cases are available for review. Activation, ABAP Unit execution, and SAP Fiori elements preview still require an SAP development system. All examples use fictional data.

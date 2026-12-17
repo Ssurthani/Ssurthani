@@ -6,7 +6,9 @@ All three tickets ask the same question. The first invoice lacks a payer account
 
 **Status** · The local path runs in Python with synthetic S/4HANA-style snapshots. The optional SAP AI Core adapter requests a second opinion through the generative AI hub. Its request and response handling have been tested with a simulated client. Live inference and S/4HANA connectivity have not been exercised. The tool has no posting or release capability.
 
-[**Open the interactive demo locally**](index.html) · Download the HTML file using GitHub’s download button and open it in a browser. It works offline. Select **Compare posting failures** to compare three invoices, then filter for cases that need review. The dashboard replays [saved Python results](demo.json).
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/order-to-cash/) · [Offline HTML](index.html)
+
+Select **Compare posting failures** to compare three invoices, then filter for cases that need review. The dashboard replays [saved Python results](demo.json).
 
 ![Case queue, suggested handoff, supporting records and policy scores](preview.png)
 

@@ -2,7 +2,9 @@
 
 Two local, read-only SAP workflow prototypes for finance controllers and plant planners. The examples use synthetic data. No SAP account is required.
 
-**[Download the guided dashboard](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html)** and open the saved HTML in Edge or Chrome. This single file runs offline. Start with **Compare accounts** and follow the nine steps. To explore on your own, select **Exit tour**. The **Start tour** button brings you back.
+[**Try cutover reconciliation**](https://ssurthani.github.io/Ssurthani/operations/#cutover) · [**Try maintenance recovery**](https://ssurthani.github.io/Ssurthani/operations/#maintenance) · [Offline HTML](Operations%20Lab.html)
+
+Start with **Compare accounts** for the nine-step tour, or open the five-step maintenance tour directly. Choose **Exit tour** to explore the data. No installation or login is required.
 
 | Agent | What you can investigate |
 | --- | --- |

@@ -4,9 +4,9 @@
 
 I built this demo to show how a finance controller can trace an allocation error back to the source transaction. In batch **FI-401**, one $1,250 posting is in the wrong G/L account under the approved mapping. The two account differences cancel out in the trial balance.
 
-[Download the dashboard HTML](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html) · [View the FI-401 evidence](../demo/finance.json)
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/operations/#cutover) · [Offline HTML](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html) · [View the FI-401 evidence](../demo/finance.json)
 
-Save the HTML file locally and open it in Edge or Chrome. The dashboard uses synthetic data, runs the calculations in the browser and needs no SAP tenant.
+The dashboard uses synthetic data, runs the calculations in the browser and needs no SAP tenant.
 
 ## Walk through FI-401
 

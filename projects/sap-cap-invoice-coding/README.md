@@ -1,5 +1,7 @@
 # Ledger · SAP CAP invoice coding
 
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/invoice-coding/) · Try the recommendation rules on sample postings in your browser. The hosted example runs without a CAP server.
+
 Ledger helps an accounts payable analyst decide which G/L account, cost center and profit center belong on a supplier invoice. It checks approved postings against active combinations, shows the records behind each suggestion and flags ambiguous cases for human review.
 
 **SAP Cloud Application Programming Model · Node.js · CDS · OData V4 · SQLite**

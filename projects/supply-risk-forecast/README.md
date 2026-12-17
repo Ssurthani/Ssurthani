@@ -6,7 +6,9 @@ A servo drive has a 42.81% chance of arriving late. A bearing kit has a 92.75% c
 
 This Python project combines a late-delivery classifier with an exact budget optimizer for an SAP S/4HANA-style purchasing workflow. All orders, suppliers, costs and outcomes are **synthetic**. It runs locally and makes no changes to an ERP system.
 
-[**Open the interactive demo locally**](index.html) · Download the HTML file using GitHub’s download button and open it in a browser. It works offline. Adjust the budget or the share of loss avoided. The dashboard recomputes the optimal plan in your browser using forecasts from the saved Python run. Select any order to see its cost and risk drivers.
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/supply-risk/) · [Offline HTML](index.html)
+
+Adjust the budget or the share of loss avoided. The dashboard recomputes the optimal plan in your browser using forecasts from the saved Python run. Select any order to see its cost and risk drivers.
 
 ![The freight planner with a 1,200 dollar budget and a projected benefit of 2,670.42 dollars](preview.png)
 

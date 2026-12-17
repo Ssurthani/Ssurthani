@@ -80,21 +80,19 @@ These are the tools and ideas I work with in projects or explore through coursew
 
 ## 🚀 Featured Projects
 
-These independent projects use synthetic business data. The first four include interactive HTML demos that run without an SAP account.
+[**Explore all nine live demos →**](https://ssurthani.github.io/Ssurthani/)
 
-| Project | Business problem | Technology | Link |
+Try each project in your browser with sample data. No sign-in, installation or SAP account is required. The demos use local calculations, recorded results or simulated workflows.
+
+| Project | Business problem | Technology | Links |
 | --- | --- | --- | --- |
-| **SAP S/4HANA Cutover Reconciliation Agent** | Trace a $1,250 allocation error to one posting even when both trial balances agree. | SAP CAP, Fiori elements, Node.js, MCP | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/cutover-agent) |
-| **SAP Intelligent Maintenance Recovery Agent** | Test whether overtime or a spare-part transfer can finish two orders by noon while protecting the donor plant’s stock. | Python, OR-Tools CP-SAT, SAP CAP, MCP | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/maintenance) |
-| **Order-to-Cash Exception Copilot** | Trace a blocked order to the relevant policy and evidence. Escalate cases that lack support. | Python, BM25 retrieval, optional SAP AI Core generative AI hub | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-ai-core-copilot) |
-| **Supply Chain Risk Optimizer** | Predict late deliveries and choose which orders to expedite within a fixed freight budget. | Python, logistic regression, constrained optimization | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/supply-risk-forecast) |
-| **Invoice Coding Assistant** | Suggest G/L accounts from approved postings and flag conflicting evidence for review. | SAP CAP, CDS, OData V4, Node.js | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-cap-invoice-coding) |
-| **Vendor Invoice Disputes** | Validate claims and control approvals in a draft-enabled ABAP prototype. SAP activation pending. | ABAP RAP, CDS, Fiori elements | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-rap-invoice-disputes) |
-| **Purchase Approvals** | Simulate a two-stage manager and finance review that blocks self-approval. | SAPUI5, JavaScript | [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/ui5-purchase-approvals) |
-
-[Download the guided dashboard for both SAP agents](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html) · [Setup and test results](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab)
-
-Save the HTML file and open it in a browser. The tour starts with cutover reconciliation and then compares maintenance options. Both agents are read-only local prototypes.
+| **SAP S/4HANA Cutover Reconciliation Agent** | Trace a $1,250 allocation error to one posting even when both trial balances agree. | SAP CAP, Fiori elements, Node.js, MCP | [**Live demo**](https://ssurthani.github.io/Ssurthani/operations/#cutover) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/cutover-agent) |
+| **SAP Intelligent Maintenance Recovery Agent** | Test whether overtime or a spare-part transfer can finish two orders by noon while protecting the donor plant’s stock. | Python, OR-Tools CP-SAT, SAP CAP, MCP | [**Live demo**](https://ssurthani.github.io/Ssurthani/operations/#maintenance) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/maintenance) |
+| **Order-to-Cash Exception Copilot** | Trace a blocked order to the relevant policy and evidence. Escalate cases that lack support. | Python, BM25 retrieval, optional SAP AI Core generative AI hub | [**Live demo**](https://ssurthani.github.io/Ssurthani/order-to-cash/) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-ai-core-copilot) |
+| **Supply Chain Risk Optimizer** | Predict late deliveries and choose which orders to expedite within a fixed freight budget. | Python, logistic regression, constrained optimization | [**Live demo**](https://ssurthani.github.io/Ssurthani/supply-risk/) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/supply-risk-forecast) |
+| **Invoice Coding Assistant** | Suggest G/L accounts from approved postings and flag conflicting evidence for review. | SAP CAP, CDS, OData V4, Node.js | [**Live demo**](https://ssurthani.github.io/Ssurthani/invoice-coding/) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-cap-invoice-coding) |
+| **Vendor Invoice Disputes** | Validate claims and control approvals in a draft-enabled ABAP prototype. SAP activation pending. | ABAP RAP, CDS, Fiori elements | [**Live demo**](https://ssurthani.github.io/Ssurthani/invoice-disputes/) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-rap-invoice-disputes) |
+| **Purchase Approvals** | Simulate a two-stage manager and finance review that blocks self-approval. | SAPUI5, JavaScript | [**Live demo**](https://ssurthani.github.io/Ssurthani/purchase-approvals/) · [Code](https://github.com/Ssurthani/Ssurthani/tree/main/projects/ui5-purchase-approvals) |
 
 <details>
 <summary><strong>Explore cutover reconciliation</strong></summary>
@@ -196,8 +194,8 @@ For one freight invoice, three of four eligible postings point to the same accou
 
 ## 🛠️ More Code
 
-- [Simple Task Manager](https://github.com/Ssurthani/simple-task-manager) pairs a React task list with an Express API and MongoDB.
-- [Sandwich Maker API](https://github.com/Ssurthani/fastapi-sandwich-crud) uses FastAPI, Pydantic and SQLAlchemy to create, read, update and delete recipes in SQLite.
+- [Simple Task Manager](https://github.com/Ssurthani/simple-task-manager) pairs a React task list with an Express API and MongoDB. [**Live demo**](https://ssurthani.github.io/Ssurthani/tasks/)
+- [Sandwich Maker API](https://github.com/Ssurthani/fastapi-sandwich-crud) uses FastAPI, Pydantic and SQLAlchemy to create, read, update and delete recipes in SQLite. [**Live demo**](https://ssurthani.github.io/Ssurthani/sandwich/)
 
 ---
 

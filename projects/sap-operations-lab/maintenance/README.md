@@ -4,9 +4,9 @@
 
 I built this demo to compare overtime with a spare-part transfer. Both orders need a RING, and Plant A has only one available after commitments. **The second RING must arrive by 10:00.** A proposed 09:30 delivery would let the crew finish on time while keeping Plant B at its reserve of two.
 
-[Download the dashboard HTML](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html) · [View the solver evidence](../demo/maintenance.json)
+[**Live demo →**](https://ssurthani.github.io/Ssurthani/operations/#maintenance) · [Offline HTML](https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/projects/sap-operations-lab/Operations%20Lab.html) · [View the solver evidence](../demo/maintenance.json)
 
-Save the HTML file locally, open it in Edge or Chrome and select **Maintenance**. The dashboard replays a recorded OR-Tools run on synthetic data. No SAP tenant is required.
+The dashboard replays a recorded OR-Tools run on synthetic data. No SAP tenant is required.
 
 ## Walk through shift AM-01
 

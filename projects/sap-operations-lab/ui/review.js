@@ -24,7 +24,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const badge=state=>`<span class="badge ${state}">${icon(state==='HOLD'||state==='BLOCK'?'pause':state==='REVIEW'||state==='INELIGIBLE'?'warn':'checked',15)}${state==='PLAN'?'Conditional':state}</span>`;
 let finance=true,batch=batches[0],r,choice=scenarios[2],turns=[],expanded=null;
 // Guided mode drives the same case, replay and evidence controls as free exploration.
-const tour=[
+const fullTour=[
   ['FI-401','Why hold a balanced batch?','Start with the two $20,000 debit totals. The difference is zero. Now compare the blue approved amounts with the green S/4HANA amounts for each account.','Compare accounts'],
   ['FI-401','Two differences point to one transfer','Account 61001000 is $1,250 short. Account 62001000 is $1,250 over. The same posting explains both differences, so the amount at issue is $1,250.','Trace F2','How did account 62001000 differ?'],
   ['FI-401','Follow F2 back to the original posting','Look at ECC line 002 below. MAP-17 moved it to 61001000 in v7, but T2 still shows 62001000. The FI lead must check the transformation log to confirm which version ran.','Try $20 million','Trace F2 to its source document.'],
@@ -35,7 +35,18 @@ const tour=[
   ['donor-minimum','Can the donor spare a unit?','If plant B starts with two units, releasing one would leave just one. The reserve policy requires two, so even an early transfer is ineligible in this scenario.','See a feasible plan','What if B has only two units?'],
   ['transfer-0930','A conditional plan gets both orders done','With three units at B, one can arrive at A by 09:30. Crew M1 finishes both orders by noon and B keeps two units. The baseline stays on HOLD until planning confirms release and timing. No stock was reserved.','Explore dashboard','Show the conditional schedule.']
 ];
-let step=0;
+// A direct maintenance link shows the proposed schedule alongside the baseline
+// immediately. The comparison steps reuse the same solver results as the full tour.
+const maintenanceTour=[
+  ['transfer-0930','Can two urgent repairs finish by noon?','Each job needs one RING. Plant A has only one available, so the baseline is on HOLD. The schedule below shows what a 09:30 transfer could change. First, try adding an hour of crew time.','Test overtime','Show the conditional schedule.'],
+  ...fullTour.filter(([caseId])=>!caseId.startsWith('FI-'))
+];
+let tour=fullTour,step=0;
+function openDemo(hash){
+  if(modal.open)modal.close();
+  tour=hash==='#maintenance'?maintenanceTour:fullTour;
+  visit(0);
+}
 function tourPanel(){
   const [,title,detail,next]=tour[step];
   return `<section class="tour" aria-label="Guided tour" aria-live="polite">
@@ -50,7 +61,7 @@ function visit(index){
   finance=caseId.startsWith('FI-');
   if(finance)batch=batches.find(b=>b.id===caseId);
   else choice=scenarios.find(s=>s.id===caseId);
-  r=analyze(batch);turns=[];expanded=step===2?r.groups[0].id:null;
+  r=analyze(batch);turns=[];expanded=finance&&step===2?r.groups[0].id:null;
   ask(question||(finance?promptFor(batch):askPM));paint();window.scrollTo?.(0,0);
 }
 const id=()=>finance?batch.id:plan.shiftId;
@@ -70,6 +81,7 @@ function reset(){
 }
 function paint(){
   const title=finance?'Cutover reconciliation':'Maintenance recovery';
+  document.title=title+' · Operations Lab';
   const subtitle=finance?'Company 1000 &nbsp; / &nbsp; Ledger 0L &nbsp; / &nbsp; Period 012/2026 &nbsp; / &nbsp; USD':
     'Plant A &nbsp; / &nbsp; Shift AM-01 &nbsp; / &nbsp; 17 Dec 2026 &nbsp; / &nbsp; 08:00–12:00 CET';
   app.innerHTML=`<header><div class="shell top"><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5de2ce" d="m2 10 15-8 16 8-16 8Z"/><path fill="#8cafff" d="m2 17 5-2.5 10 5 11-5 5 2.5-16 8Z"/><path fill="white" d="m2 24 5-2.5 10 5 11-5 5 2.5-16 8Z"/></svg>Operations Lab</div>
@@ -199,8 +211,13 @@ document.addEventListener('click',e=>{
   if(name==='stepNext')return visit(step+1);
   if(name==='stepBack')return visit(step-1);
   if(name==='leaveTour')return visit(-1);
-  if(['finance','maintenance','scenario'].includes(name)||(!finance&&name==='evidence'))step=-1;
-  if(name==='finance'||name==='maintenance'){finance=name==='finance';choice=scenarios[2];reset();}
+  if(name==='finance'||name==='maintenance'){
+    const hash=name==='finance'?'#cutover':'#maintenance';
+    if(window.location&&window.location.hash!==hash)window.location.hash=hash;
+    else openDemo(hash);
+    return;
+  }
+  if(name==='scenario'||(!finance&&name==='evidence'))step=-1;
   if(name==='reset'){turns=[];ask(finance?promptFor(batch):askPM);chat();}
   if(name==='scenario'){choice=scenarios.find(s=>s.id===v);paint();}
   if(name==='toggle'||name==='expand'){expanded=name==='expand'?(expanded==='all'?null:'all'):(v===expanded?null:v);paint();}
@@ -213,4 +230,5 @@ document.addEventListener('click',e=>{
   if(name==='close')modal.close();
   if(name==='export')download();
 });
-reset();
+window.addEventListener?.('hashchange',()=>openDemo(window.location.hash));
+openDemo(window.location?.hash);
