@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Invoice coding assistant · Accounts payable</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e48;--sub:#536982;--line:#dbe4ed;--blue:#135daa;--deep:#112b46;--teal:#08765f;--bg:#f4f7fa}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{font-weight:650}h1{font-size:clamp(26px,3vw,35px);line-height:1.2;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:24px;letter-spacing:-.6px;line-height:1.35;margin:20px 0 3px}p{margin-top:7px;color:var(--sub)}
+svg{display:block;flex:none}small{font-size:13px;color:var(--sub)}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.bar,.brand,.inline,.actions,footer,nav,.examples{display:flex;align-items:center;gap:12px}
+.bar,footer{justify-content:space-between}
+header{background:var(--deep);color:white}
+header .bar{min-height:66px}
+header a{color:#eef4ff;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.brand{font-size:20px;letter-spacing:-.4px;font-weight:650}
+.brand span{color:#c6d5e6;letter-spacing:0;font-size:14px;border-left:1px solid #ffffff45;padding-left:15px;font-weight:400}
+nav{gap:26px}
+main{padding-block:32px}
+.intro{margin-bottom:22px}
+.intro p{max-width:65ch}
+button,select,input{font:inherit;color:inherit;min-width:0;background:white;padding:10px 13px;border:1px solid #c1d0df;border-radius:8px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;transition:background .12s,color .12s}
+button:disabled{opacity:.47;cursor:default}
+button:hover:enabled{background:#eef6fd;border-color:#95b6d9;color:var(--blue)}
+button.primary{background:#135daa;border-color:#135daa;color:white}
+button.primary:hover:enabled{background:#0e4d90;border-color:#0e4d90;color:white}
+button.reject{color:#a33324;border-color:#edb2a8}
+button.reject:hover:enabled{background:#fff3ef;border-color:#d08076;color:#992913}
+:focus-visible{outline:3px solid #3688da;outline-offset:2px}
+.reset{flex:none;color:#264868}
+.examples{flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:18px}
+.examples>span{margin-right:5px;font-weight:600;color:var(--sub)}
+.examples button{padding:7px 13px;border-color:#d3dee8;font-weight:500}
+.examples button[aria-pressed=true]{background:#e6f2ff;border-color:#97bbe4;color:#0c549f;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:24px 26px;min-width:0;box-shadow:0 2px 5px #122c4505}
+label{display:block;margin:15px 0 5px;font-size:13px;font-weight:600}
+input,select{width:100%}
+input[readonly]{background:#f5f8fb;color:#36516c;border-color:#e1e9f1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair>div{min-width:0}
+.tag{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-size:12px;padding:5px 10px;border-radius:6px;background:#dcf5ec;font-weight:650;white-space:nowrap}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.review,.tag.REVIEW,.review .tag{color:#885308;background:#fff1d2}
+.tag.open,.tag.OPEN{color:#16599e;background:#e7f2ff}
+.tag.draft{color:#536982;background:#eef3f7}
+.tag.REJECTED{color:#af3526;background:#ffebe7}
+.card.list{margin-top:20px;padding:0;overflow:hidden}
+.card.list>.bar{padding:17px 25px;flex-wrap:wrap}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}
+td,th{border-top:1px solid #e3eaf1;padding:12px 10px}
+td:first-child,th:first-child{padding-left:25px}
+td:last-child,th:last-child{padding-right:25px}
+th{background:#f7f9fc;font-weight:600;font-size:12px;color:var(--sub)}
+td:first-child{font-weight:600}
+.mono{font:600 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.message{padding:15px 16px;background:#eff6fd;color:#29547c;border-radius:9px;font-size:14px}
+.message strong{display:block;margin-bottom:3px}
+footer{margin-top:20px;font-size:13px;color:var(--sub);flex-wrap:wrap;align-items:flex-start}
+footer span{display:flex;align-items:flex-start;gap:7px}
+footer svg{margin-top:2px}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.brand span{display:none}.wrap{width:93%}.card{padding:20px}.intro{align-items:flex-start}main{padding-block:24px}.grid{gap:15px}.card.list{margin-top:15px}}
+@media(max-width:530px){header .bar{min-height:57px}.brand{font-size:17px;gap:8px}.brand svg{width:24px}nav{gap:13px}nav a{font-size:13px}.intro{flex-wrap:wrap;gap:9px}.intro>div{display:contents}.intro h1{font-size:24px;flex:1;min-width:165px}.intro p{order:3;margin:0;font-size:14px}.reset{padding:7px 9px}.pair{gap:8px}.pair input,.pair select{padding-inline:8px;font-size:14px}.examples>span{width:100%}.examples button{font-size:13px;padding:6px 9px}.card{padding:17px}.card.list>.bar{padding:15px 17px}td:first-child,th:first-child{padding-left:17px}td:last-child,th:last-child{padding-right:17px}.actions{gap:7px}h2{font-size:17px}h3{font-size:22px}footer{font-size:12px}nav a:last-child svg{display:none}}
+
+#submit{margin-top:20px;width:100%;padding:13px 16px;display:flex;justify-content:space-between;color:white;background:var(--blue);border-color:var(--blue)}
+#submit:hover{background:var(--deep)}
+#output{border-top:4px solid #108572;padding-top:21px}
+#output.review{border-top-color:#cf8421}
+#output.changed{border-top-color:#aac2d9}
+#output.changed .tag{background:#eff4f9;color:#455f79}
+.codes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px 17px;border-radius:10px;background:#eff8f5;font-size:13px;color:#4a6663;margin:20px 0}
+.codes strong{display:block;color:#144e45;font:650 18px/1.7 ui-monospace,Consolas,monospace}
+#details{margin-top:18px;font-size:14px}
+#excluded,#evidence{font-size:13px;color:var(--sub)}
+progress{display:block;margin:10px 0 8px;width:100%;height:9px;border:none;border-radius:10px;background:#e6edf2;overflow:hidden;accent-color:#108572}
+progress::-webkit-progress-bar{background:#e6edf2}
+progress::-webkit-progress-value{background:#108572}
+.review progress{accent-color:#c67820}
+.review progress::-webkit-progress-value{background:#c67820}
+#output .message{margin-top:20px;font-size:13px}
+#scope{max-width:100%;overflow-wrap:anywhere}
+#output:focus{outline:none}
+#history td:last-child{font-size:13px}
+.trusted{color:#08765f;font-weight:600}
+.muted td{color:#6c7686}
+.muted td:last-child{color:#875313}
+@media(max-width:530px){.codes{padding:13px 10px;gap:9px;font-size:12px}.codes strong{font-size:15px}#details .bar{flex-wrap:wrap;gap:2px}#excluded{font-size:12px}#output{padding-top:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#91ead8"/><path d="M8 7v14h13M13 7v9m5-9v5" fill="none" stroke="#103c3a" stroke-width="3"/></svg>Ledger<span>Accounts payable</span></div>
+<nav><a href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-9-7-7 7 7 7"/></svg> All demos</a><a href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-cap-invoice-coding">Source <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></header>
+<main class="wrap">
+<div class="bar intro"><div><h1>Invoice coding assistant</h1><p>Check a synthetic invoice against approved postings and active account combinations.</p></div><button class="reset" id="reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg> Reset demo</button></div>
+<div class="examples" aria-label="Sample invoices"><span>Try a case</span><button data-case="0">Freight</button><button data-case="1">Split history</button><button data-case="2">High value</button><button data-case="3">New supplier</button><button data-case="4">Single match</button></div>
+<div class="grid">
+<form id="invoice" class="card" autocomplete="off">
+<h2>Invoice details</h2>
+<label for="supplier">Supplier</label>
+<input id="supplier" name="supplier" required maxlength="40" list="vendors" value="Northline Cargo">
+<datalist id="vendors"><option>Northline Cargo</option><option>Fairway Transport</option><option>Lumen Works</option><option>Oak Yard</option></datalist>
+<div class="pair">
+<div><label for="company">Company code</label><select id="company" name="company"><option>US01</option><option>US02</option></select></div>
+<div><label for="category">Expense</label><select id="category" name="category"><option>Freight</option><option>Software</option><option>Packaging</option></select></div>
+</div>
+<label for="amount">Amount (USD)</label>
+<input id="amount" type="number" name="amount" min="0.01" max="9999999999.99" step="0.01" required value="1480.00">
+<button id="submit" type="submit">Check coding <span aria-hidden="true">→</span></button>
+</form>
+<section class="card" aria-live="polite" id="output" tabindex="-1">
+<div class="bar"><h2>Recommendation</h2><small class="tag" id="badge">Ready</small></div>
+<h3 id="headline">Waiting for details</h3>
+<p id="reason">Select a sample invoice or enter your own.</p>
+<div id="details" hidden>
+<div id="codes" class="codes">
+<div>G/L account<strong id="gl"></strong></div>
+<div>Cost center<strong id="cc"></strong></div>
+<div>Profit center<strong id="pc"></strong></div>
+</div>
+<div class="bar"><b id="count"></b><span id="excluded"></span></div>
+<progress id="progress" max="1" value="0" aria-label="Share of eligible postings with the most frequent combination"></progress>
+<p id="evidence"></p><p id="explanation" hidden></p>
+</div>
+<div class="message"><strong>Approval policy</strong>At least two eligible postings must exist and a single combination must win more than half the votes. Invoices over $10,000 require manager review.</div></section>
+</div>
+<section id="history" class="card list">
+<div class="bar"><h2>Posting history</h2><small id="scope"></small></div>
+<div class="scroll"><table><thead><tr><th>Posting</th><th>G/L account</th><th>Cost center</th><th>Profit center</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Browser-only demo · Synthetic data · No SAP writes</span><a href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-cap-invoice-coding/domain/rules.js">Inspect the coding rules ↗</a></footer>
+</main>
+<script>
+'use strict';
+
+const key = r => JSON.stringify([r.glAccount, r.costCenter, r.profitCenter]);
+const sameSegment = (a, b) => a.company === b.company && a.category === b.category;
+const reasons = {
+  NO_HISTORY: 'No eligible history for this supplier and expense category.',
+  LIMITED: 'At least two eligible postings are required.',
+  SPLIT: 'No account combination has a strict majority.',
+  VALUE: 'Amounts over USD 10,000 require manager review.',
+  MATCH: 'A majority of eligible postings supports this combination.'
+};
+
+function validate(input) {
+  for (const [field, size] of [['company',4], ['supplier',40], ['category',32]]) {
+    if (typeof input[field] !== 'string' || !input[field].trim() || input[field].length > size)
+      throw new RangeError('Enter a valid ' + field + '.');
+  }
+  if (!/^\d{1,10}(?:\.\d{1,2})?$/.test(String(input.amount)) || Number(input.amount) <= 0)
+    throw new RangeError('Enter a positive USD amount with at most two decimal places.');
+}
+
+function recommend(input, postings, combinations) {
+  validate(input);
+  const allowed = new Map(combinations.filter(c => sameSegment(c, input) && c.enabled)
+    .map(c => [key(c), c]));
+  const rows = postings.filter(p => sameSegment(p, input) && p.supplier === input.supplier);
+  const groups = new Map();
+  let eligible = 0;
+  for (const p of rows) {
+    const id = key(p);
+    if (!p.approved || !allowed.has(id)) continue;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(p.ID);
+    eligible++;
+  }
+  const [winner, ids = []] = [...groups].sort((a,b) => b[1].length - a[1].length)[0] || [];
+  const code = !eligible ? 'NO_HISTORY' : eligible < 2 ? 'LIMITED' :
+    ids.length * 2 <= eligible ? 'SPLIT' : Number(input.amount) > 10000 ? 'VALUE' : 'MATCH';
+  // Withhold account fields whenever the policy requires manual review.
+  const choice = code === 'MATCH' ? allowed.get(winner) : null;
+  return {
+    decision: choice ? 'SUGGEST' : 'REVIEW', reason: reasons[code],
+    glAccount: choice?.glAccount ?? null, costCenter: choice?.costCenter ?? null,
+    profitCenter: choice?.profitCenter ?? null, label: choice?.label ?? null,
+    matching: ids.length, eligible, excluded: rows.length - eligible,
+    evidence: choice ? ids.slice().sort().join(', ') : '',
+    source: 'Policy rules', explanation: ''
+  };
+}
+
+
+// The same fixtures as the CAP service. Only this in-browser client reads them.
+const combinations=[{"company":"US01","category":"Freight","glAccount":"610100","costCenter":"LOG-10","profitCenter":"PC-EAST","label":"Inbound freight","enabled":true},{"company":"US01","category":"Freight","glAccount":"610200","costCenter":"LOG-20","profitCenter":"PC-WEST","label":"Outbound freight","enabled":true},{"company":"US01","category":"Freight","glAccount":"610000","costCenter":"LOG-00","profitCenter":"PC-OLD","label":"Retired freight mapping","enabled":false},{"company":"US01","category":"Software","glAccount":"620100","costCenter":"IT-30","profitCenter":"PC-HQ","label":"Software subscriptions","enabled":true},{"company":"US02","category":"Freight","glAccount":"610300","costCenter":"LOG-50","profitCenter":"PC-SOUTH","label":"Regional freight","enabled":true},{"company":"US01","category":"Packaging","glAccount":"630100","costCenter":"OPS-40","profitCenter":"PC-EAST","label":"Packaging materials","enabled":true}];
+const postings=[{"ID":"AP-001","company":"US01","supplier":"Northline Cargo","category":"Freight","glAccount":"610100","costCenter":"LOG-10","profitCenter":"PC-EAST","approved":true},{"ID":"AP-002","company":"US01","supplier":"Northline Cargo","category":"Freight","glAccount":"610100","costCenter":"LOG-10","profitCenter":"PC-EAST","approved":true},{"ID":"AP-003","company":"US01","supplier":"Northline Cargo","category":"Freight","glAccount":"610100","costCenter":"LOG-10","profitCenter":"PC-EAST","approved":true},{"ID":"AP-004","company":"US01","supplier":"Northline Cargo","category":"Freight","glAccount":"610200","costCenter":"LOG-20","profitCenter":"PC-WEST","approved":true},{"ID":"AP-005","company":"US01","supplier":"Northline Cargo","category":"Freight","glAccount":"610000","costCenter":"LOG-00","profitCenter":"PC-OLD","approved":true},{"ID":"AP-006","company":"US01","supplier":"Northline Cargo","category":"Freight","glAccount":"610200","costCenter":"LOG-20","profitCenter":"PC-WEST","approved":false},{"ID":"AP-007","company":"US02","supplier":"Northline Cargo","category":"Freight","glAccount":"610300","costCenter":"LOG-50","profitCenter":"PC-SOUTH","approved":true},{"ID":"AP-008","company":"US02","supplier":"Northline Cargo","category":"Freight","glAccount":"610300","costCenter":"LOG-50","profitCenter":"PC-SOUTH","approved":true},{"ID":"AP-009","company":"US01","supplier":"Lumen Works","category":"Software","glAccount":"620100","costCenter":"IT-30","profitCenter":"PC-HQ","approved":true},{"ID":"AP-010","company":"US01","supplier":"Lumen Works","category":"Software","glAccount":"620100","costCenter":"IT-30","profitCenter":"PC-HQ","approved":true},{"ID":"AP-011","company":"US01","supplier":"Lumen Works","category":"Software","glAccount":"620100","costCenter":"IT-30","profitCenter":"PC-HQ","approved":true},{"ID":"AP-012","company":"US01","supplier":"Fairway Transport","category":"Freight","glAccount":"610100","costCenter":"LOG-10","profitCenter":"PC-EAST","approved":true},{"ID":"AP-013","company":"US01","supplier":"Fairway Transport","category":"Freight","glAccount":"610200","costCenter":"LOG-20","profitCenter":"PC-WEST","approved":true},{"ID":"AP-014","company":"US01","supplier":"Oak Yard","category":"Packaging","glAccount":"630100","costCenter":"OPS-40","profitCenter":"PC-EAST","approved":true}];
+const el = id => document.getElementById(id);
+const cases = [
+  ['Northline Cargo', 'Freight', '1480.00'],
+  ['Fairway Transport', 'Freight', '3200.00'],
+  ['Lumen Works', 'Software', '18500.00'],
+  ['New Vendor', 'Packaging', '190.50'],
+  ['Oak Yard', 'Packaging', '368.00']
+];
+
+
+function message(title, status, detail, review = false) {
+  el('output').classList.toggle('review', review);
+  el('headline').textContent = title;
+  el('badge').textContent = status;
+  el('reason').textContent = detail;
+  el('details').hidden = true;
+}
+
+function render(result) {
+  const suggest = result.decision === 'SUGGEST';
+  message(result.label || 'Check manually', suggest ? 'Suggested' : 'Review',
+    result.reason, !suggest);
+  el('codes').hidden = !suggest;
+  el('gl').textContent = result.glAccount;
+  el('cc').textContent = result.costCenter;
+  el('pc').textContent = result.profitCenter;
+  el('count').textContent = result.matching + ' of ' + result.eligible + ' eligible postings match';
+  el('excluded').textContent = result.excluded + ' excluded';
+  el('progress').max = result.eligible || 1;
+  el('progress').value = result.matching;
+  el('evidence').textContent = result.evidence ? 'Supporting entries • ' + result.evidence : '';
+  el('explanation').hidden = !result.explanation;
+  el('explanation').textContent = result.source + ' • ' + result.explanation;
+  el('details').hidden = false;
+}
+
+
+function historyTable(input,result) {
+  const rows=postings.filter(p=>sameSegment(p,input)&&p.supplier===input.supplier);
+  const rules=combinations.filter(c=>sameSegment(c,input)&&c.enabled);
+  const match=new Set(result.evidence.split(', '));
+  el('history').hidden=false;
+  el('scope').textContent=[input.company,input.supplier,input.category].join(' · ');
+  const tb=el('rows');tb.replaceChildren();
+  for(const p of rows){
+    const valid=p.approved&&rules.some(c=>key(c)===key(p));
+    const agrees=match.has(p.ID);
+    const reason=!p.approved?'Excluded · Unapproved':!valid?'Excluded · Retired mapping':agrees?'Supports suggestion':result.evidence?'Eligible · Other combination':'Eligible';
+    const row=tb.insertRow();
+    if(!valid)row.className='muted';
+    const fields=result.decision==='SUGGEST'?[p.glAccount,p.costCenter,p.profitCenter]:['—','—','—'];
+    [p.ID,...fields,reason].forEach((v,i)=>{const td=row.insertCell();td.textContent=v;if(i===4&&agrees)td.className='trusted';});
+  }
+  if(!rows.length||!result.evidence){
+    const td=tb.insertRow().insertCell();
+    td.colSpan=5; td.textContent=rows.length?'Account assignments are withheld during manual review.':'No postings match this company, supplier and expense category.';
+  }
+}
+function check(){
+  el('output').classList.remove('changed');
+  const input=Object.fromEntries(new FormData(el('invoice')));
+  input.supplier=input.supplier.trim();
+  try{
+    const result=recommend(input,postings,combinations);
+    render(result);
+    historyTable(input,result);
+    if(!result.eligible)el('count').textContent='No eligible postings';
+    else if(result.decision==='REVIEW')el('count').textContent=result.matching+' of '+result.eligible+' votes for the leading combination';
+  }catch(e){
+    message('Check invoice details','Review',e.message,true);el('history').hidden=true;
+  }
+}
+function changeCase(index){
+  const [vendor,category,amount]=cases[index];
+  el('company').value='US01';el('supplier').value=vendor;
+  el('category').value=category;el('amount').value=amount;
+  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.case===index)));
+  check();
+}
+el('invoice').addEventListener('input',()=>{
+  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  el('output').classList.add('changed');el('history').hidden=true;
+  message('Details changed','Ready','Choose Check coding to evaluate this invoice.');
+});
+el('invoice').addEventListener('submit',e=>{e.preventDefault();check();if(innerWidth<=850)el('output').focus();});
+document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>changeCase(+b.dataset.case)));
+el('reset').addEventListener('click',()=>changeCase(0));
+changeCase(0);
+</script>
+</body>
+</html>

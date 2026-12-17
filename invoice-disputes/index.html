@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Vendor invoice disputes · Accounts payable</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e48;--sub:#536982;--line:#dbe4ed;--blue:#135daa;--deep:#112b46;--teal:#08765f;--bg:#f4f7fa}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{font-weight:650}h1{font-size:clamp(26px,3vw,35px);line-height:1.2;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:24px;letter-spacing:-.6px;line-height:1.35;margin:20px 0 3px}p{margin-top:7px;color:var(--sub)}
+svg{display:block;flex:none}small{font-size:13px;color:var(--sub)}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.bar,.brand,.inline,.actions,footer,nav,.examples{display:flex;align-items:center;gap:12px}
+.bar,footer{justify-content:space-between}
+header{background:var(--deep);color:white}
+header .bar{min-height:66px}
+header a{color:#eef4ff;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.brand{font-size:20px;letter-spacing:-.4px;font-weight:650}
+.brand span{color:#c6d5e6;letter-spacing:0;font-size:14px;border-left:1px solid #ffffff45;padding-left:15px;font-weight:400}
+nav{gap:26px}
+main{padding-block:32px}
+.intro{margin-bottom:22px}
+.intro p{max-width:65ch}
+button,select,input{font:inherit;color:inherit;min-width:0;background:white;padding:10px 13px;border:1px solid #c1d0df;border-radius:8px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;transition:background .12s,color .12s}
+button:disabled{opacity:.47;cursor:default}
+button:hover:enabled{background:#eef6fd;border-color:#95b6d9;color:var(--blue)}
+button.primary{background:#135daa;border-color:#135daa;color:white}
+button.primary:hover:enabled{background:#0e4d90;border-color:#0e4d90;color:white}
+button.reject{color:#a33324;border-color:#edb2a8}
+button.reject:hover:enabled{background:#fff3ef;border-color:#d08076;color:#992913}
+:focus-visible{outline:3px solid #3688da;outline-offset:2px}
+.reset{flex:none;color:#264868}
+.examples{flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:18px}
+.examples>span{margin-right:5px;font-weight:600;color:var(--sub)}
+.examples button{padding:7px 13px;border-color:#d3dee8;font-weight:500}
+.examples button[aria-pressed=true]{background:#e6f2ff;border-color:#97bbe4;color:#0c549f;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:24px 26px;min-width:0;box-shadow:0 2px 5px #122c4505}
+label{display:block;margin:15px 0 5px;font-size:13px;font-weight:600}
+input,select{width:100%}
+input[readonly]{background:#f5f8fb;color:#36516c;border-color:#e1e9f1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair>div{min-width:0}
+.tag{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-size:12px;padding:5px 10px;border-radius:6px;background:#dcf5ec;font-weight:650;white-space:nowrap}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.review,.tag.REVIEW,.review .tag{color:#885308;background:#fff1d2}
+.tag.open,.tag.OPEN{color:#16599e;background:#e7f2ff}
+.tag.draft{color:#536982;background:#eef3f7}
+.tag.REJECTED{color:#af3526;background:#ffebe7}
+.card.list{margin-top:20px;padding:0;overflow:hidden}
+.card.list>.bar{padding:17px 25px;flex-wrap:wrap}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}
+td,th{border-top:1px solid #e3eaf1;padding:12px 10px}
+td:first-child,th:first-child{padding-left:25px}
+td:last-child,th:last-child{padding-right:25px}
+th{background:#f7f9fc;font-weight:600;font-size:12px;color:var(--sub)}
+td:first-child{font-weight:600}
+.mono{font:600 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.message{padding:15px 16px;background:#eff6fd;color:#29547c;border-radius:9px;font-size:14px}
+.message strong{display:block;margin-bottom:3px}
+footer{margin-top:20px;font-size:13px;color:var(--sub);flex-wrap:wrap;align-items:flex-start}
+footer span{display:flex;align-items:flex-start;gap:7px}
+footer svg{margin-top:2px}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.brand span{display:none}.wrap{width:93%}.card{padding:20px}.intro{align-items:flex-start}main{padding-block:24px}.grid{gap:15px}.card.list{margin-top:15px}}
+@media(max-width:530px){header .bar{min-height:57px}.brand{font-size:17px;gap:8px}.brand svg{width:24px}nav{gap:13px}nav a{font-size:13px}.intro{flex-wrap:wrap;gap:9px}.intro>div{display:contents}.intro h1{font-size:24px;flex:1;min-width:165px}.intro p{order:3;margin:0;font-size:14px}.reset{padding:7px 9px}.pair{gap:8px}.pair input,.pair select{padding-inline:8px;font-size:14px}.examples>span{width:100%}.examples button{font-size:13px;padding:6px 9px}.card{padding:17px}.card.list>.bar{padding:15px 17px}td:first-child,th:first-child{padding-left:17px}td:last-child,th:last-child{padding-right:17px}.actions{gap:7px}h2{font-size:17px}h3{font-size:22px}footer{font-size:12px}nav a:last-child svg{display:none}}
+
+.grid{grid-template-columns:1fr 1.03fr}
+.actions{margin-top:20px;flex-wrap:wrap;gap:9px}
+.actions button{flex:auto}
+#savedActions:not([hidden]){margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+[aria-invalid=true]{border-color:#c04531;background:#fff8f6}
+#errors{font-size:14px;margin-top:12px;padding:11px 14px;border-radius:8px;background:#fff1ee;color:#942f1f}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0 20px;padding:0;list-style:none;gap:5px;font-size:13px;color:#607792}
+.steps li{border-top:5px solid #e4ebf2;padding-top:7px}
+.steps .current{font-weight:650;color:var(--blue);border-color:var(--blue)}
+.steps .complete{border-color:#0e917a;color:var(--teal)}
+.steps .declined{border-color:#bc4439;color:#aa362e}
+.amounts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amounts div:last-child{text-align:right}
+.amounts b{display:block;font-size:clamp(20px,2.2vw,25px);letter-spacing:-.6px;overflow-wrap:anywhere}
+.meter{height:9px;border-radius:7px;overflow:hidden;background:#e6edf4;margin:12px 0 17px}
+.meter i{height:100%;background:#3781c4;display:block;transition:width .16s}
+#tip{font-size:13.5px}
+#workflow button{padding:10px}
+#workflow .primary:disabled{background:#eff4f8;color:#6d7f91;border-color:#bac9d8;opacity:.8}
+#workflow button:disabled:not(.primary){opacity:.62}
+#count{font-size:16px;color:var(--sub);font-weight:500}
+#worklist .inline{gap:9px}
+#worklist input,#worklist select{font-size:13px;padding:8px 11px}
+#worklist input{width:205px}
+#worklist select{width:133px}
+.num{text-align:right}
+#rows button{background:transparent;color:var(--blue);padding:4px 0;border:none;font-size:13px}
+#rows tr[data-index]{cursor:pointer}
+#rows tr[data-index]:hover,#rows tr.current{background:#f1f7ff}
+td{padding-block:10px}
+td:nth-child(3){white-space:normal;min-width:165px;max-width:270px;overflow-wrap:anywhere}
+.caption{border-top:1px solid var(--line);padding:12px 25px;font-size:12px;color:var(--sub)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:530px){#worklist .inline{width:100%}#worklist input{width:58%}#worklist select{width:42%}.caption{padding:12px 17px}.steps{font-size:12px}#workflow button{font-size:13px;padding-inline:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#91ead8"/><path d="M8 7v14h13M13 7v9m5-9v5" fill="none" stroke="#103c3a" stroke-width="3"/></svg>Ledger<span>Accounts payable</span></div>
+<nav><a href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-9-7-7 7 7 7"/></svg> All demos</a><a href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-rap-invoice-disputes">Source <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></header>
+<main class="wrap">
+<div class="bar intro"><div><h1>Vendor invoice disputes</h1><p>Simulate the ABAP RAP workflow from a draft claim to a final decision. This browser demo uses fictional invoices.</p></div><button class="reset" id="reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg> Reset demo</button></div>
+<div class="examples">
+  <span>Try a draft</span>
+  <button data-template="0">Short delivery</button>
+  <button data-template="1">Duplicate fee</button>
+  <button data-template="2">Overclaim</button>
+  <button data-template="6">Missing reason</button>
+  <button data-template="5">One cent</button>
+  <button data-template="new">+ New claim</button>
+</div>
+<div class="grid">
+  <form class="card" id="claim" novalidate autocomplete="off">
+    <div class="bar"><h2>Claim details</h2><span id="badge" class="tag draft">Draft</span></div>
+    <div class="pair">
+      <div><label for="supplier">Supplier ID</label><input id="supplier" maxlength="10" placeholder="SUP-1001" required></div>
+      <div><label for="invoice">Invoice reference</label><input id="invoice" maxlength="24" placeholder="INV-8001" required></div>
+    </div>
+    <div class="pair">
+      <div><label for="invoice_amount">Invoice (USD)</label><input id="invoice_amount" inputmode="decimal" maxlength="16" placeholder="0.00" required></div>
+      <div><label for="disputed_amount">Disputed (USD)</label><input id="disputed_amount" inputmode="decimal" maxlength="16" placeholder="0.00" required></div>
+    </div>
+    <label for="reason">Dispute reason</label><input id="reason" maxlength="120" placeholder="Describe the disputed charge" required>
+    <div role="alert" id="errors" hidden></div>
+    <div class="actions" id="draftActions">
+      <button id="save" class="primary" type="submit">Save claim</button>
+      <button id="discard" type="button">Discard draft</button>
+    </div>
+    <div id="savedActions" hidden>
+      <small id="freeze"></small>
+      <button id="edit" type="button">Edit claim</button>
+    </div>
+  </form>
+  <section class="card" id="decision" aria-live="polite">
+    <div class="bar"><h2>Review workflow</h2><small>Simulation</small></div>
+    <ol class="steps" aria-label="Current stage">
+      <li>Draft</li><li>Open</li><li>Review</li><li>Decision</li>
+    </ol>
+    <div class="amounts">
+      <div><small>Disputed</small><b id="held"></b></div>
+      <div><small>Undisputed</small><b id="balance"></b></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="share"></i></div>
+    <div class="message" id="tip"></div>
+    <div class="actions" id="workflow">
+      <button class="primary" data-move="REVIEW">Submit for review</button>
+      <button data-move="APPROVED">Approve</button>
+      <button class="reject" data-move="REJECTED">Reject</button>
+    </div>
+  </section>
+</div>
+<section id="worklist" class="card list">
+  <div class="bar"><h2>Saved claims <span id="count"></span></h2>
+    <div class="inline">
+      <input id="search" type="search" aria-label="Search invoice or supplier" placeholder="Find invoice or supplier">
+      <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option value="OPEN">Open</option><option value="REVIEW">Review</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option></select>
+    </div>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Invoice</th><th>Supplier</th><th>Reason</th><th class="num">Invoice total</th><th class="num">Disputed</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="caption">Open a saved invoice to inspect its status. Choosing another case replaces any unsaved edits. Refreshing the page resets this session.</div>
+</section>
+<footer><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Browser-only demo · Synthetic data · No SAP writes</span><a href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-rap-invoice-disputes/src/zcl_ivd_rules.clas.abap">Inspect the ABAP rules ↗</a></footer>
+</main>
+<script>
+'use strict';
+// Browser simulation of ZCL_IVD_RULES and the draft-aware checks in the RAP handler.
+const samples=[{"supplier":"SUP-1001","invoice":"INV-8001","invoice_amount":"50000.00","disputed_amount":"5000.00","reason":"Short delivery of 100 cartons","expected_save":"accept"},{"supplier":"SUP-1002","invoice":"INV-8002","invoice_amount":"2400.00","disputed_amount":"180.00","reason":"Duplicate handling fee","expected_save":"accept"},{"supplier":"SUP-1003","invoice":"INV-8003","invoice_amount":"50.00","disputed_amount":"50.01","reason":"Amount exceeds invoice","expected_save":"reject"},{"supplier":"SUP-1004","invoice":"INV-8004","invoice_amount":"50.00","disputed_amount":"50.00","reason":"Entire shipment returned","expected_save":"accept"},{"supplier":"SUP-1005","invoice":"INV-8005","invoice_amount":"50.00","disputed_amount":"0.00","reason":"Zero amount","expected_save":"reject"},{"supplier":"SUP-1006","invoice":"INV-8006","invoice_amount":"1.00","disputed_amount":"0.01","reason":"Rounding discrepancy","expected_save":"accept"},{"supplier":"SUP-1007","invoice":"INV-8007","invoice_amount":"100.00","disputed_amount":"10.00","reason":"","expected_save":"reject"}];
+const fields=['supplier','invoice','invoice_amount','disputed_amount','reason'];
+const titles={draft:'Draft',OPEN:'Open',REVIEW:'Review',APPROVED:'Approved',REJECTED:'Rejected'};
+const el=id=>document.getElementById(id);
+const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const cents=v=>{
+  if(!/^-?\d{1,13}(?:\.\d{1,2})?$/.test(v))return null;
+  const [major,minor='']=v.replace('-','').split('.');
+  return (v.startsWith('-')?-1:1)*(Number(major)*100+Number(minor.padEnd(2,'0')));
+};
+const format=n=>n===null?'—':currency.format(n/100);
+function validateClaim(row){
+  const errors=[];
+  const required=['supplier','invoice','reason'].filter(k=>!row[k].trim());
+  if(required.length)errors.push([required,'Supply a supplier ID, invoice reference and reason.']);
+  const invoice=cents(row.invoice_amount),claim=cents(row.disputed_amount);
+  const invalid=['invoice_amount','disputed_amount'].filter(k=>cents(row[k])===null);
+  if(invalid.length)errors.push([invalid,'Enter USD amounts with up to 13 digits before the decimal point and two after it.']);
+  else if(invoice<=0)errors.push([['invoice_amount'],'Invoice amount must be greater than zero.']);
+  else if(claim<=0)errors.push([['disputed_amount'],'Enter a disputed amount greater than zero.']);
+  else if(claim>invoice)errors.push([['invoice_amount','disputed_amount'],'Disputed amount cannot exceed the invoice amount.']);
+  return errors;
+}
+function canMove(status,target,isDraft){
+  return !isDraft&&((status==='OPEN'&&target==='REVIEW')||
+    (status==='REVIEW'&&(target==='APPROVED'||target==='REJECTED')));
+}
+function readFields(){
+  return Object.fromEntries(fields.map(k=>[k,el(k).value.trim()]));
+}
+const headline={
+  draft:['Save to open a claim','Review the invoice and disputed amount, then save. Only a valid saved claim can enter review.'],
+  OPEN:['Ready to submit','The claim is saved in this tab. You can edit it or submit it for review. Submission locks the details.'],
+  REVIEW:['Awaiting a decision','The claim is locked. Approve or reject it to close this simulated review.'],
+  APPROVED:['Claim approved','This decision is final for the demo claim. No payment, credit memo or journal entry was issued.'],
+  REJECTED:['Claim rejected','This review is closed. You can still inspect the claim or start another example.']
+};
+let saved=[],active=null,draft=true;
+function clearErrors(){
+  el('errors').hidden=true;el('errors').textContent='';
+  fields.forEach(k=>el(k).removeAttribute('aria-invalid'));
+}
+function money(){
+  const invoice=cents(el('invoice_amount').value.trim()),claim=cents(el('disputed_amount').value.trim());
+  const within=invoice>0&&claim>0&&claim<=invoice;
+  el('held').textContent=format(claim);
+  el('balance').textContent=within?format(invoice-claim):'—';
+  el('share').style.width=within?(claim/invoice*100)+'%':'0%';
+}
+function render(row,editing=false,template=null){
+  draft=editing;
+  const stage=draft?'draft':row.status;
+  fields.forEach(k=>{el(k).value=row[k]||'';el(k).readOnly=!draft;});
+  clearErrors();money();
+  el('badge').className='tag '+stage; el('badge').textContent=draft&&active!==null?'Editing draft':titles[stage];
+  el('draftActions').hidden=!draft;el('savedActions').hidden=draft;
+  el('edit').hidden=stage!=='OPEN';
+  el('freeze').textContent=stage==='OPEN'?'Saved in this tab.':'Editing is locked after submission.';
+  document.querySelectorAll('[data-move]').forEach(b=>{
+    b.disabled=!canMove(row.status,b.dataset.move,draft);
+    if(b.dataset.move==='APPROVED')b.classList.toggle('primary',stage==='REVIEW');
+  });
+  const pos={draft:0,OPEN:1,REVIEW:2,APPROVED:3,REJECTED:3}[stage];
+  document.querySelectorAll('.steps li').forEach((li,i)=>{
+    li.className=i<pos?'complete':i===pos?(stage==='REJECTED'?'declined':stage==='APPROVED'?'complete':'current'):'';
+    li.textContent=i===3?(pos===3?titles[stage]:'Decision'):li.textContent;
+    if(i===pos)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+  });
+  const [title,note]=headline[stage],bold=document.createElement('strong');
+  bold.textContent=title;el('tip').replaceChildren(bold,note);
+  document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(template===b.dataset.template)));
+  list();
+}
+function selectSaved(index){
+  if(!saved[index])return;
+  active=index;render(saved[active]);
+}
+function start(template){
+  active=null;render(samples[Number(template)]||{},true,template);
+}
+function list(){
+  const search=el('search').value.toLowerCase().trim(),status=el('filter').value;
+  const tb=el('rows');tb.replaceChildren();
+  saved.forEach((item,index)=>{
+    if(status&&item.status!==status)return;
+    if(search&&![item.invoice,item.supplier].some(v=>v.toLowerCase().includes(search)))return;
+    const row=tb.insertRow();row.dataset.index=String(index);
+    if(active===index)row.className='current';
+    const open=document.createElement('button');open.textContent=item.invoice;open.type='button';
+    row.insertCell().append(open);row.insertCell().textContent=item.supplier;row.insertCell().textContent=item.reason;
+    for(const f of ['invoice_amount','disputed_amount']){
+      const td=row.insertCell();td.className='num';td.textContent=format(cents(item[f]));
+    }
+    const tag=document.createElement('span');tag.className='tag '+item.status;tag.textContent=titles[item.status];
+    row.insertCell().append(tag);
+    row.addEventListener('click',()=>{selectSaved(index);el('claim').scrollIntoView({block:'nearest'});});
+  });
+  el('count').textContent='('+tb.rows.length+')';
+  if(!tb.rows.length){const td=tb.insertRow().insertCell();td.colSpan=6;td.textContent=saved.length?'No claims match the current filters.':'Save a valid draft to add it here.';}
+}
+function clearFilter(){el('search').value='';el('filter').value='';}
+function save(){
+  if(!draft||active!==null&&saved[active].status!=='OPEN')return;
+  const row=readFields(),errors=validateClaim(row); clearErrors();
+  if(errors.length){
+    for(const [keys,message] of errors){
+      keys.forEach(k=>el(k).setAttribute('aria-invalid','true'));
+      const p=document.createElement('div');p.textContent=message;el('errors').append(p);
+    }
+    el('errors').hidden=false;el(errors[0][0][0]).focus();return;
+  }
+  const updated={...row,status:'OPEN'};
+  if(active===null){saved.unshift(updated);active=0;}else saved[active]=updated;
+  clearFilter();selectSaved(active);
+}
+function move(target){
+  const row=saved[active];
+  if(!row||!canMove(row.status,target,draft))return;
+  row.status=target;clearFilter();selectSaved(active);
+}
+function reset(){
+  saved=[{...samples[1],status:'OPEN'},{...samples[3],status:'REVIEW'}];
+  clearFilter();start('0');
+}
+el('claim').addEventListener('submit',e=>{e.preventDefault();save();});
+el('claim').addEventListener('input',()=>{clearErrors();money();});
+el('search').addEventListener('input',list);el('filter').addEventListener('change',list);
+el('edit').addEventListener('click',()=>{if(!draft&&saved[active]?.status==='OPEN')render(saved[active],true);});
+el('discard').addEventListener('click',()=>{if(active!==null)selectSaved(active);else if(saved.length)selectSaved(0);else start('new');});
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.move)));
+document.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.template)));
+el('reset').addEventListener('click',reset);
+reset();
+</script>
+</body>
+</html>

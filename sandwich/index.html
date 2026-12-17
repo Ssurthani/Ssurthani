@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Sandwich Maker API · Interactive demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102744;--text:#172f4c;--muted:#546980;--blue:#2356be;--teal:#118782;--line:#dce4ef;--tint:#f6f9fd;--danger:#b13027}
+body{margin:0;color:var(--text);background:#f3f6fb;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,ol,pre,dl,dd{margin:0}h1{letter-spacing:-.04em;font-size:clamp(29px,4vw,38px);line-height:1.15;font-weight:650}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.025em;font-weight:650}
+p,small{color:var(--muted)}small{font-size:13px}button,input,select,textarea{color:inherit;font:inherit}button,a,input,textarea,select,summary{touch-action:manipulation}
+button,a,.pair{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button,select,summary{cursor:pointer}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button{border:1px solid transparent;border-radius:8px;background:none;padding:8px 12px;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}
+button:hover{background:#eaf1ff;color:#204fac}
+.primary{color:white;background:var(--blue);min-height:44px;padding-inline:18px}
+.primary:hover{color:white;background:#194497}
+:focus-visible{outline:3px solid #4391e7;outline-offset:3px}
+label{display:grid;gap:7px;color:#334865;font-weight:600;font-size:13px;min-width:0}
+input,select,textarea{min-width:0;width:100%;background:white;height:44px;border:1px solid #bac9dd;padding:0 12px;border-radius:8px;font-size:15px;font-weight:400;color:var(--text)}
+input::placeholder{color:#697d96;opacity:1}
+.wrap{width:min(1090px,92%);margin:auto}
+header{background:var(--navy);color:white}.bar,.row,.intro{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar{height:64px;font-size:14px}.bar a{color:#e4edff;font-weight:500}.bar button{color:white;border-color:#ffffff52;font-size:13px}.bar button:hover{background:#ffffff18}
+.actions{gap:24px}svg{display:block;flex:none}
+.intro{margin:32px 0 24px;align-items:flex-start}.intro p{margin-top:9px}
+.mode{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#086662;background:#e0f5f1;white-space:nowrap;border-radius:99px;padding:6px 11px;font-weight:600}
+.mode:before{content:"";background:#108980;width:7px;height:7px;border-radius:99px}
+.card{min-width:0;background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 5px #11274a04}
+.pad{padding:21px 24px}
+.subtle{color:var(--blue);padding:6px 8px;font-size:13px}
+.count{display:inline-block;font-size:13px;background:#edf2fa;color:#4b5f77;vertical-align:middle;font-weight:600;padding:3px 9px;border-radius:7px;margin-left:5px}
+footer{padding:21px 0 30px;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.message{margin-top:12px;font-size:14px;color:#056e60}.message:empty{display:none}.message.bad{color:var(--danger)}
+@media(max-width:680px){
+ .bar{height:58px;font-size:13px;gap:8px}.actions{gap:12px}.bar button{font-size:12px;padding:7px 9px}.actions a{gap:5px}
+ .intro{margin:23px 0 17px;flex-direction:column-reverse;gap:12px}.intro p{font-size:14px}.mode{font-size:12px;padding:4px 9px}
+ .pad{padding:17px}.short{display:none}footer{font-size:12px}
+}
+.workspace{display:grid;grid-template-columns:minmax(274px,.8fr) minmax(0,1.6fr);align-items:start;gap:20px}
+.recipes{list-style:none;margin:15px 0 0;padding:0}
+.recipes li{border-top:1px solid var(--line)}
+.recipe{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border:0;border-radius:0;padding:16px 0;width:100%;text-align:left;white-space:normal;color:var(--text);overflow-wrap:anywhere}
+.recipe:hover,.recipe[aria-pressed=true]{background:var(--tint);color:var(--blue)}
+.recipe>span:nth-child(2){min-width:0;flex:1}
+.recipe small{display:block;font-weight:400;margin-top:4px}
+.recipe b{font-weight:650;font-size:15px}
+.recipe .num{font:600 12px/1.5 Consolas,monospace;color:#315496;border-radius:6px;padding:3px 7px;background:#eaf1ff;flex:none}
+.recipe svg{align-self:center;color:#58718e}
+.helper{font-size:13px}
+.menu .helper{margin-top:10px}
+.secondary{border:1px solid #c3d1e8;color:var(--blue);padding-inline:10px}
+.examples{margin-top:16px;background:#eaf1ff;padding:17px 19px;border-radius:13px;border:1px solid #d3e1fc}
+.examples h2{font-size:15px}.examples p{margin:5px 0 12px;color:#405574;font-size:13px}
+.examples button{font-size:13px;padding:7px 9px;background:white;border:1px solid #d1e1fc;color:#254b90}
+.examples button:hover{border-color:#7c9bd0}
+.example-actions{display:flex;gap:7px;flex-wrap:wrap}
+.console{min-width:0;display:grid;gap:16px}
+.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#edf2f8;border-radius:9px;padding:4px;margin:15px 0}
+.tabs button{flex:1;color:#425875;min-height:38px;padding:7px 10px;font-size:13px}
+.tabs button[aria-pressed=true]{background:white;color:#194bad;box-shadow:0 1px 4px #1c417924}
+.endpoint{background:var(--tint);border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 13px}
+.verb{display:inline-block;letter-spacing:.05em;font:700 12px/1.4 Consolas,monospace;border-radius:6px;padding:4px 9px}
+.POST{color:#076358;background:#d2f2ea}.GET{color:#1c4db0;background:#e0eaff}.PUT{color:#835000;background:#ffedc9}.DELETE{color:#a92b21;background:#ffe5de}
+code,pre,textarea{font:14px/1.6 Consolas,"Courier New",monospace}
+#url{overflow-wrap:anywhere;font-weight:600}
+#request .row{flex-wrap:wrap;gap:8px}
+#requestBody{min-height:104px;padding:11px 13px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+#requestId{max-width:170px}
+#idLabel,#bodyLabel{margin-top:13px}
+[hidden]{display:none!important}
+.submit{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+#send.danger{background:#b5312b}#send.danger:hover{background:#8f221e}
+#status{display:inline-flex;align-items:center;gap:6px;background:#d9f6eb;color:#09644d;font:600 12px/1.45 Consolas,monospace;padding:5px 10px;border-radius:6px}
+#status.error{color:#922c26;background:#ffeae7}
+.output{overflow:hidden}
+.output .row{padding:15px 23px;gap:10px;flex-wrap:wrap}
+.output .row div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.output .row code{font-size:13px;color:#48617f;overflow-wrap:anywhere}
+pre{background:#132c4a;color:#f7fbff;min-height:84px;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:17px 24px}
+.string{color:#acecde}.key{color:#adcaff}.number{color:#ffd491}
+.empty{font-size:14px;padding:14px 0;color:var(--muted)}
+@media(max-width:840px){.workspace{grid-template-columns:1fr}.menu-side{display:contents}.menu{order:2}.examples{order:3;margin:0}.console{order:1}.intro{margin-bottom:17px}}
+@media(max-width:550px){.tabs{gap:2px}.tabs button{font-size:12px;padding:6px 5px}.submit{align-items:stretch;flex-direction:column;gap:10px}.output .row{padding:15px 17px}.output .row div{display:grid;gap:4px}pre{font-size:13px;padding:16px}.endpoint{padding:10px}#url,textarea{font-size:13px}.secondary{font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap bar" aria-label="Demo navigation">
+<a href="../"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All demos</a>
+<div class="pair actions"><a href="https://github.com/Ssurthani/fastapi-sandwich-crud" target="_blank" rel="noopener noreferrer">Source<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<button type="button" id="reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 6M4 4v6h6"/></svg><span>Reset<span class="short"> demo</span></span></button></div>
+</nav></header>
+<main class="wrap">
+<div class="intro"><div><h1>Sandwich Maker API</h1><p>Try all five menu operations and inspect the simulated JSON responses.</p></div><span class="mode">Browser simulation</span></div>
+<div class="workspace">
+<div class="menu-side">
+<section class="card pad menu" aria-label="Current menu">
+<div class="row"><h2>Menu <span id="count" class="count"></span></h2>
+<button type="button" class="secondary" id="add">+ New recipe</button></div>
+<p class="helper">Select a recipe to read it by ID.</p>
+<ol id="menu" class="recipes"></ol>
+</section>
+<section class="examples">
+<h2>Try an error response</h2><p>Look up an unknown ID or omit the ingredients from a new recipe.</p>
+<div class="example-actions"><button type="button" id="missing">404 · Missing ID</button><button type="button" id="invalid">422 · Missing field</button></div>
+</section>
+</div>
+<div class="console">
+<form class="card pad" id="request" autocomplete="off">
+<div class="row"><h2>Request</h2><button type="button" class="subtle" id="sample">Load example</button></div>
+<div class="tabs" role="group" aria-label="Operation">
+<button type="button" data-mode="list">List menu</button><button type="button" data-mode="read">Read one</button>
+<button type="button" data-mode="create">Create</button><button type="button" data-mode="replace">Replace</button><button type="button" data-mode="remove">Delete</button>
+</div>
+<div class="endpoint"><span id="method" class="verb"></span><code id="url"></code></div>
+<label id="idLabel" hidden>Recipe ID<input type="text" id="requestId" inputmode="numeric" placeholder="1" maxlength="32"></label>
+<label id="bodyLabel" hidden>Request body · JSON<textarea rows="4" id="requestBody" spellcheck="false" autocapitalize="off"></textarea></label>
+<div class="submit"><p class="helper" id="hint"></p><button class="primary" id="send">Send request</button></div>
+</form>
+<section class="card output" aria-label="Latest simulated response">
+<div class="row"><div><h2>Last response</h2><code id="resultPath"></code></div><span id="status" role="status"></span></div>
+<pre tabindex="0" id="result" aria-label="JSON result"></pre>
+</section>
+</div>
+</div>
+<footer><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><span>Requests run in this tab only. No FastAPI server or database is connected. Reload to restore the sample menu.</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+// Mirror routers/sandwich.py, schemas.py and crud.py on local sample data.
+const methods={list:'GET',read:'GET',create:'POST',replace:'PUT',remove:'DELETE'};
+const hints={
+  list:'Retrieve every recipe in the menu.',
+  read:'Look up a single recipe using its integer ID.',
+  create:'Send a new name and ingredients as strings.',
+  replace:'Replace both fields on the selected recipe.',
+  remove:'Remove this recipe from the simulated menu.'
+};
+const samples=[
+  {name:'Caprese',ingredients:'basil, tomato, mozzarella'},
+  {name:'Garden club',ingredients:'avocado, cucumber, sprouts'},
+  {name:'Pesto melt',ingredients:'pesto, provolone, tomato'},
+  {name:'Egg salad',ingredients:'egg, dill, celery'}
+];
+const tabs=Array.from(document.querySelectorAll('[data-mode]'));
+let rows=[],mode='list',chosen=1;
+const requiresId=action=>['read','replace','remove'].includes(action);
+const requiresBody=action=>['create','replace'].includes(action);
+const pathFor=(action,id)=>'/sandwich/'+(requiresId(action)?(id||'{id}'):'');
+const format=data=>JSON.stringify(data,null,2);
+function request(action,rawId,rawBody){
+  const id=Number(rawId);
+  if(requiresId(action)&&(!/^[+-]?\d+$/.test(rawId)||!Number.isSafeInteger(id))){
+    return [422,{detail:[{loc:['path','sandwich_id'],msg:'Input should be a valid integer'}]}];
+  }
+  let values;
+  if(requiresBody(action)){
+    let data;
+    try{data=JSON.parse(rawBody);}
+    catch{return [422,{detail:[{loc:['body'],msg:'JSON decode error'}]}];}
+    if(data===null||typeof data!=='object'||Array.isArray(data)){
+      return [422,{detail:[{loc:['body'],msg:'Expected a JSON object'}]}];
+    }
+    const errors=[];
+    for(const field of ['name','ingredients']){
+      if(!Object.hasOwn(data,field))errors.push({loc:['body',field],msg:'Field required'});
+      else if(typeof data[field]!=='string')errors.push({loc:['body',field],msg:'Input should be a valid string'});
+    }
+    if(errors.length)return [422,{detail:errors}];
+    values={name:data.name,ingredients:data.ingredients};
+  }
+  if(action==='list')return [200,rows.slice()];
+  if(action==='create'){
+    const row={id:rows.reduce((max,r)=>Math.max(max,r.id),0)+1,...values};
+    rows.push(row);return [200,row];
+  }
+  const index=rows.findIndex(r=>r.id===id);
+  if(index<0)return [404,{detail:'Sandwich not found'}];
+  if(action==='remove')return [200,rows.splice(index,1)[0]];
+  if(action==='replace')rows[index]={id,...values};
+  return [200,rows[index]];
+}
+function renderMenu(){
+  el('count').textContent=rows.length;
+  el('menu').replaceChildren();
+  if(!rows.length){
+    const li=document.createElement('li');li.className='empty';li.textContent='Menu empty. Add a recipe to start again.';el('menu').append(li);
+  }
+  for(const row of rows){
+    const li=document.createElement('li'),button=document.createElement('button');
+    button.className='recipe';button.type='button';
+    button.setAttribute('aria-pressed',String(requiresId(mode)&&row.id===Number(el('requestId').value)));
+    button.innerHTML='<span class="num"></span><span><b></b><small></small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+    button.querySelector('.num').textContent='#'+row.id;
+    button.querySelector('b').textContent=row.name||'(empty name)';
+    button.querySelector('small').textContent=row.ingredients||'(empty ingredients)';
+    button.addEventListener('click',()=>{chosen=row.id;selectMode('read');run();focusRequest();});
+    li.append(button);el('menu').append(li);
+  }
+}
+function renderJSON(value){
+  const raw=format(value),result=el('result');result.replaceChildren();result.scrollTop=0;
+  let start=0;
+  for(const match of raw.matchAll(/"(?:\\.|[^"\\])*"|\b\d+\b/g)){
+    result.append(raw.slice(start,match.index));
+    const token=document.createElement('span');token.textContent=match[0];
+    start=match.index+match[0].length;
+    token.className=match[0].startsWith('"')?(raw[start]===':'?'key':'string'):'number';
+    result.append(token);
+  }
+  result.append(raw.slice(start));
+}
+function setPath(){
+  el('url').textContent=pathFor(mode,el('requestId').value.trim());
+}
+function selectMode(next){
+  mode=next;
+  const verb=methods[mode],idRoute=requiresId(mode),bodyRoute=requiresBody(mode);
+  for(const button of tabs)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  el('method').textContent=verb;el('method').className='verb '+verb;
+  el('hint').textContent=hints[mode];
+  el('idLabel').hidden=!idRoute;el('requestId').value=idRoute?chosen:'';
+  el('bodyLabel').hidden=!bodyRoute;el('sample').hidden=mode==='list';
+  el('send').classList.toggle('danger',mode==='remove');
+  el('send').textContent=mode==='remove'?'Delete recipe':'Send request';
+  if(mode==='create')el('requestBody').value=format(samples.find(s=>!rows.some(r=>r.name===s.name))||samples[0]);
+  if(mode==='replace')loadRecipe();
+  setPath();renderMenu();
+}
+function loadRecipe(){
+  const recipe=rows.find(r=>r.id===Number(el('requestId').value));
+  el('requestBody').value=format(recipe?{name:recipe.name,ingredients:recipe.ingredients}:samples[0]);
+}
+function focusRequest(){if(window.matchMedia('(max-width:840px)').matches)el('request').scrollIntoView({block:'start'});}
+function run(){
+  const id=el('requestId').value.trim();
+  const [code,data]=request(mode,id,el('requestBody').value);
+  el('resultPath').textContent=methods[mode]+' '+pathFor(mode,id);
+  el('status').textContent=({200:'200 OK',404:'404 Not Found',422:'422 Invalid input'})[code];
+  el('status').classList.toggle('error',code!==200);
+  if(code===200&&mode!=='list')chosen=mode==='remove'?(rows[0]?.id||1):data.id;
+  renderJSON(data);renderMenu();
+}
+function reset(){
+  rows=[{id:1,name:'BLT',ingredients:'bacon, lettuce, tomato'},{id:2,name:'Turkey club',ingredients:'turkey, bacon, avocado'}];
+  chosen=1;selectMode('list');run();
+}
+for(const tab of tabs)tab.addEventListener('click',()=>selectMode(tab.dataset.mode));
+el('request').addEventListener('submit',e=>{e.preventDefault();run();});
+el('requestId').addEventListener('input',()=>{
+  const id=Number(el('requestId').value);
+  if(rows.some(r=>r.id===id))chosen=id;
+  if(mode==='replace')loadRecipe();
+  setPath();renderMenu();
+});
+el('sample').addEventListener('click',()=>selectMode(mode));
+el('add').addEventListener('click',()=>{selectMode('create');focusRequest();el('requestBody').focus();});
+el('missing').addEventListener('click',()=>{
+  selectMode('read');el('requestId').value=Math.max(999,(rows.at(-1)?.id||0)+1);setPath();run();focusRequest();
+});
+el('invalid').addEventListener('click',()=>{
+  selectMode('create');el('requestBody').value=format({name:'Caprese'});run();focusRequest();
+});
+el('reset').addEventListener('click',reset);
+reset();
+</script>
+</body>
+</html>
