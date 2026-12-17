@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchase approvals · SAPUI5 demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script id="sap-ui-bootstrap" src="https://ui5.sap.com/1.136.0/resources/sap-ui-core.js"
+          data-sap-ui-theme="sap_horizon" data-sap-ui-libs="sap.m"
+          data-sap-ui-async="true" data-sap-ui-language="en"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="sapUiBody sapUiSizeCompact">
+<header><div class="wrap mast"><span>PROCUREMENT &nbsp; / &nbsp; SIMULATION</span><a class="demo" style="text-decoration:none" href="../">← All demos</a></div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Purchase requisitions</h1><p>Manager review → Finance review → Approved</p></div>
+    <div id="person"></div>
+  </div>
+  <div id="summary" aria-live="polite">Loading SAPUI5 from ui5.sap.com…</div>
+  <div class="layout">
+    <section aria-label="Requisition list"><div id="queue"></div></section>
+    <section aria-label="Request details" id="detail"></section>
+  </div>
+  <footer>Fictional data and simulated roles. Refreshing this page resets all decisions. <a href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/ui5-purchase-approvals">Source code</a></footer>
+</main>
+</body>
+</html>

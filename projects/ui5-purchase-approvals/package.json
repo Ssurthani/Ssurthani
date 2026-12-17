@@ -1,9 +1,0 @@
-{
-  "name": "ui5-purchase-approvals",
-  "version": "1.0.0",
-  "description": "Interactive SAPUI5 purchase requisition approval simulation with separation of duties.",
-  "private": true,
-  "type": "module",
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.js", "test": "node --test" }
-}

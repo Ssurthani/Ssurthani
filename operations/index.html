@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Operations Lab · SAP case review</title><style>*{box-sizing:border-box}
+.tour{display:grid;grid-template-columns:auto 1fr auto;gap:23px;align-items:center;padding:18px 22px;border-radius:14px;background:#fff;border:1px solid #c9dafa;margin-bottom:18px;box-shadow:inset 4px 0 #365fc6}
+.tourProgress{font-size:13px;color:#345688;text-align:center;min-width:131px}
+.tourProgress div{display:flex;gap:3px;margin:9px 0 6px}
+.tourProgress i{height:5px;background:#dfe7f4;flex:1;border-radius:3px}
+.tourProgress i.done{background:#0c9088}
+.lesson{border-left:1px solid #deebfb;padding-left:22px}
+.lesson>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson p{font-size:14px;line-height:1.5;margin-top:5px;max-width:92ch;color:#405773}
+.tourActions{display:grid;gap:9px;justify-items:center}
+.tourActions>div{display:flex;gap:18px}
+.nextStep{background:#2458c5;color:white;border-radius:8px;padding:10px 16px;font-weight:600;font-size:13px;min-width:158px}
+.tour .nextStep:hover{background:#1748ac;color:white}
+@media(max-width:930px){.tour{grid-template-columns:1fr auto;gap:12px}.tourProgress{grid-column:1/-1;display:flex;align-items:center;gap:14px}.tourProgress div{flex:1}.lesson{padding:0;border:none}}
+@media(max-width:660px){.tour{display:flex;flex-direction:column;align-items:stretch;padding:14px 18px}.tourProgress{font-size:12px}.tourActions{display:flex;justify-content:space-between;flex-wrap:wrap}.nextStep{padding:10px;min-width:100px}.lesson h2{font-size:16px}.tourActions>div{gap:12px}}
+:root{--ink:#14273f;--sub:#586b81;--muted:#6b7d92;--line:#e1e7ef;--blue:#2458c5;--teal:#0c9088;--navy:#10253f;--card:#fff;--tint:#f5f8fc}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong,p,small{margin:0}h1,h2,h3,b,strong{font-weight:600}
+h1{font-size:clamp(26px,2.3vw,34px);line-height:1.23;letter-spacing:-1px}
+h2{font-size:17px;line-height:1.35;letter-spacing:-.32px}
+h3{font-size:15px;margin:22px 0 8px}
+p{color:var(--sub)}small,.muted{font-size:12.5px;color:var(--sub)}small{display:block}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
+button{border:0;background:transparent;padding:0;display:inline-flex;gap:7px;align-items:center;justify-content:center}
+button,select{transition:background-color .14s,color .14s,border-color .14s}
+button:hover{color:var(--blue)}:focus-visible{outline:3px solid #5788ff;outline-offset:2px}
+svg{display:block;flex:none}i{display:inline-block}
+.shell{width:92%;max-width:1392px;margin:auto}
+header{background:var(--navy);color:#fff}
+.top,.brand,nav,.demo,.intro,.switch,.verdict,.sectionhead,.legend,.legend span,.assistanthead,.speaker,.refs,.trace,.parts,footer,footer>span,.checkrow,.lineitem,.empty{display:flex;align-items:center}
+.top{height:66px;gap:24px}
+.brand{font-size:18px;font-weight:600;gap:10px;letter-spacing:-.4px;white-space:nowrap}
+nav{height:100%;gap:8px;margin-left:20px}
+nav button{height:100%;position:relative;padding:0 19px;gap:10px;color:#bccbe0;font-weight:500}
+nav .active{color:white;background:#ffffff0d}
+nav .active:after{content:"";position:absolute;bottom:0;height:3px;width:100%;background:#60daca;border-radius:3px 3px 0 0}
+nav button:hover,.export:hover{background:#ffffff14;color:#fff}
+.spacer{flex:1}
+.demo{gap:8px;color:#cfdbeb;font-size:13px}.demo i{background:#57d8c8;width:7px;height:7px;border-radius:50%}
+.export,.secondary,.switch select{font-weight:500;border:1px solid #ffffff45;border-radius:8px;padding:8px 14px}
+.export{font-size:13px}.secondary,.switch select{border-color:#d2dbe7;background:white;padding:10px 15px;box-shadow:0 1px 2px #1b395506}
+.intro{justify-content:space-between;gap:15px;margin:29px 0 21px}
+.meta{color:var(--sub);margin-top:6px;font-size:13px}
+.switch{position:relative}.switch select{appearance:none;padding-right:40px;min-width:240px}.switch svg{position:absolute;right:14px;pointer-events:none}
+.switch select:hover,.secondary:hover{border-color:#8da8d5}
+.HOLD,.BLOCK{--tone:#b03927;--tint:#fff4f0;--edge:#f5d3c9;--tag:#ffe2d9}
+.READY,.PASS,.PLAN{--tone:#087260;--tint:#effbf7;--edge:#b4e6d7;--tag:#d8f4eb}
+.REVIEW,.INELIGIBLE{--tone:#8b570b;--tint:#fff9ec;--edge:#f2dca9;--tag:#feefc9}
+.verdict{gap:18px;padding:17px 22px;background:var(--tint);border:1px solid var(--edge);border-radius:13px;margin-bottom:20px}
+.verdict h2{font-size:16px;letter-spacing:-.2px}
+.verdict p{font-size:13.5px;margin-top:3px;color:#555f70}
+.see{color:var(--tone);white-space:nowrap;font-size:13px;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:17px;letter-spacing:.24px;font-weight:650;white-space:nowrap;border-radius:6px;padding:4px 8px;background:var(--tag);color:var(--tone)}
+.verdict .badge{font-size:13px;padding:7px 12px;letter-spacing:.55px}
+.layout{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(338px,1fr);gap:20px;align-items:start}
+.maincol{display:grid;gap:18px;min-width:0}
+.card,dialog{border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:0 2px 5px #0e315004,0 1px 2px #0e315003}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;padding:22px 0;border-bottom:1px solid var(--line)}
+.metrics>div{padding:0 clamp(15px,2.1vw,32px);border-right:1px solid var(--line)}
+.metrics>div:last-child{border:0}
+.metrics small{font-size:13px}
+.metrics strong{display:flex;align-items:center;gap:9px;font-size:clamp(22px,2vw,31px);font-weight:600;line-height:1.25;letter-spacing:-.75px;margin-top:5px}
+.green{color:#087968}
+.chart,.block{padding:20px 25px 23px}
+.sectionhead{gap:10px;justify-content:space-between}
+.legend{gap:16px;font-size:12px;color:var(--sub)}
+.legend span{gap:7px}.legend i{width:10px;height:10px;border-radius:3px}
+.current{background:#416dd7}.observed{background:var(--teal)}
+.bars{display:grid;width:100%;grid-template-columns:148px 1fr;gap:14px;text-align:left;line-height:1.3;margin-top:21px;border-radius:4px}
+.bars:hover .track i{filter:brightness(1.08)}
+.bars small{margin-top:4px}.tracks{display:grid;gap:8px;padding-right:88px}
+.track{display:flex;align-items:center;gap:10px}
+.track i{height:13px;border-radius:0 4px 4px 0;flex:none}
+.track b{font-size:12px;font-weight:600}
+.tablecard{overflow:hidden}.tablecard>.sectionhead{padding:17px 24px}
+.link,.trace{color:var(--blue);font-size:13px;font-weight:600}
+.link:hover,.see:hover{text-decoration:underline}
+.overflow{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13.5px;white-space:nowrap}
+th,td{padding:13px 12px;border-top:1px solid #e7ecf2}
+th{background:#f7f9fc;color:var(--sub);font-size:12px;line-height:18px;font-weight:500;padding-top:10px;padding-bottom:10px}
+th:first-child,td:first-child{text-align:left;padding-left:23px}
+th:last-child,td:last-child{padding-right:24px}
+.group{cursor:pointer}.group:hover,.open,.selected{background:#f2f7ff}.group:hover .cellbtn{color:var(--blue)}
+.cellbtn{font-weight:600;gap:7px}.cellbtn svg{color:#637a96}.cellbtn small{font-weight:500;color:#5b6d82;background:#ecf1f7;padding:0 5px;border-radius:4px;font-size:11px}
+.alert{font-weight:600;color:#b03b26}
+.expanded{white-space:normal;background:#f9fbff;padding:16px 20px}
+.evidence{font-size:13px}.evidence .sectionhead{margin-bottom:10px}
+.lineitem{padding:10px 0;border-top:1px solid var(--line);gap:20px;align-items:start}
+.lineitem>b{color:var(--blue)}.lineitem small{margin-top:3px}
+.empty{margin-top:20px;padding:18px 16px;background:#f5f7fb;gap:14px;border-radius:8px;color:var(--sub)}
+#assistant{display:flex;flex-direction:column;overflow:hidden;min-width:0;position:sticky;top:12px}
+.assistanthead{padding:16px 21px;gap:11px;border-bottom:1px solid var(--line)}
+.spark{border-radius:9px;padding:6px;color:#244fc6;background:#e8efff}
+.reset{color:#536a86;padding:5px}
+#history{overflow:auto;max-height:420px;scrollbar-width:thin;padding:21px 22px 0;overflow-wrap:anywhere}
+article+article{margin-top:28px}
+.bubble{background:#eef3fc;border-radius:13px 13px 2px 13px;color:#203957;width:fit-content;max-width:88%;margin-left:auto;padding:12px 15px;line-height:1.45}
+.speaker{margin:22px 0 8px;font-weight:600;font-size:13px;color:var(--blue);gap:7px}
+.answer{line-height:1.6;color:#263c56}
+.refs{gap:7px;flex-wrap:wrap;margin:13px 0 4px}
+.ref{border-radius:6px;padding:4px 8px;color:#2458b9;background:#f2f6ff;font-size:12px;font-weight:500}
+.ref:hover,.suggest:hover{background:#eaf2ff}
+.chatfoot{padding:0 22px 14px}
+.trace{font-size:12px;margin:13px 0 18px;color:var(--sub);font-weight:500}
+.suggestions{border-top:1px solid var(--line);padding:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.suggest{border:1px solid #dbe4f1;border-radius:17px;padding:6px 11px;text-align:left;font-size:12.5px;color:#2d5595}
+#chatbox{display:flex;gap:5px;align-items:center;border:1px solid #c3d1e4;padding:6px 7px 6px 14px;border-radius:10px}
+#chatbox:focus-within{border-color:#416dd7;box-shadow:0 0 0 2px #416dd71c}
+#chatbox input{border:none;outline:none;flex:1;min-width:0;background:transparent}
+#chatbox input::placeholder{color:#6a7e97}#chatbox button{border-radius:7px;background:var(--blue);color:white;padding:7px}
+.note{text-align:center;margin-top:10px;font-size:11.5px;color:var(--muted)}
+footer{justify-content:space-between;color:var(--muted);font-size:12px;margin:18px 0 25px}
+footer>span{gap:7px}footer .link{font-size:12px}
+.schedule>p{margin:9px 0 19px}
+.time{margin:12px 0 10px}.ticks{display:flex;color:var(--sub);font-size:12px;justify-content:space-between}
+.jobs{height:69px;position:relative;margin:7px 0}
+.job{color:white;border-radius:8px;position:absolute;top:0;padding:10px 14px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.job small{color:white;opacity:.9;margin-top:2px}
+.arrival{font-size:12px;color:#07706e;display:flex;gap:6px;align-items:center}
+.parts{gap:16px;justify-content:space-between;border-top:1px solid var(--line);margin:16px 0 12px;padding-top:14px}
+.parts b{font-size:13px}.parts small{margin-top:3px}
+.radio{height:14px;width:14px;border:1px solid #9baec1;border-radius:50%;margin-right:3px}
+.selected .radio{border:4px solid var(--blue)}
+.options td{padding-top:10px;padding-bottom:10px}.options .cellbtn{font-weight:500}
+dialog{padding:0;width:min(540px,92vw);max-height:85vh;color:var(--ink);box-shadow:0 25px 90px #0b213431}
+dialog::backdrop{background:#0c20395e;backdrop-filter:blur(2px)}
+dialog>.sectionhead{padding:19px 24px;border-bottom:1px solid var(--line);background:white;position:sticky;top:0}
+.inside{padding:18px 24px 24px;overflow-wrap:anywhere}
+.inside p+p{margin-top:9px}.inside p+small,.inside h3+small{margin-top:16px}
+.checkrow{padding:13px 0;gap:13px;border-bottom:1px solid var(--line);font-size:13px}
+.checkrow>div{flex:1}.checkrow>span:first-child{color:var(--sub)}.checkrow small{margin-top:3px}
+code{font-size:12px;display:block;margin-top:9px;color:var(--sub);overflow-wrap:anywhere}
+@media(min-width:1500px){.layout{gap:24px}.maincol{gap:22px}.chart,.block{padding:24px 30px 28px}.bars{margin-top:26px}.metrics{padding:25px 0}#history{padding:25px 26px 0}.chatfoot{padding:0 26px 18px}.answer,.bubble{font-size:15px}}
+@media(max-width:1160px){.shell{width:94%}.layout{grid-template-columns:minmax(0,1.9fr) minmax(315px,1fr);gap:15px}.metrics>div{padding:0 16px}.metrics strong{font-size:21px}.metrics small{font-size:12px}.bars{grid-template-columns:119px 1fr}.chart,.block{padding:18px}.top{gap:14px}nav{margin-left:7px}nav button{padding:0 13px}th,td{padding-left:7px;padding-right:7px}th:first-child,td:first-child{padding-left:15px}th:last-child,td:last-child{padding-right:15px}.tablecard>.sectionhead{padding:15px 17px}#history{padding:16px 17px 0}.chatfoot{padding:0 17px 13px}}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.shell{width:92%}.metrics>div{padding:0 23px}.metrics strong{font-size:24px}.demo{display:none}.top{gap:8px}.verdict{gap:14px}.intro{margin-top:22px}.switch select{min-width:0}.bars{grid-template-columns:140px 1fr}.brand{font-size:16px}.brand svg{width:28px}.export{font-size:12px;padding:7px 9px}.verdict p{font-size:13px}#assistant{position:static}}
+@media(max-width:740px){.shell{width:93%}.top{flex-wrap:wrap;height:auto;padding-top:11px;gap:4px 8px}.brand{flex:1}.top .spacer{display:none}nav{order:3;width:100%;height:44px;margin:0;gap:0}nav button{flex:1}.intro{align-items:flex-start;flex-direction:column;margin:18px 0 14px;gap:12px}.switch,.switch select{width:100%}.meta{font-size:12px}.verdict{padding:14px;display:grid;grid-template-columns:1fr auto;gap:11px}.verdict>div:not(.spacer){grid-row:2;grid-column:1/-1}.verdict .spacer{display:none}.verdict .badge{justify-self:start;padding:4px 7px}.metrics{padding:16px 0}.metrics>div{padding:0 11px}.metrics strong{font-size:clamp(14px,3.6vw,22px);gap:3px}.metrics small{font-size:11px;line-height:1.25}.metrics strong svg{width:14px}.legend{gap:9px;font-size:11px;flex-wrap:wrap}.chart .sectionhead{flex-wrap:wrap}.bars{grid-template-columns:98px 1fr;gap:10px}.bars small{font-size:11px}.track i{height:10px}.track b{font-size:11px}.track{gap:6px}.tracks{padding-right:68px}.bars{margin-top:17px}.chart,.block{padding:16px 14px}.job{font-size:12px;padding:9px}.parts{align-items:flex-start}.parts small{font-size:11px}.parts>div{flex:1}.sectionhead h2{font-size:16px}.tablecard .sectionhead small{font-size:11px}.arrival{font-size:11px}footer{gap:10px}.note{font-size:11px}footer>span{max-width:62%}.checkrow{gap:8px}.inside{padding:12px 17px 20px}.checkrow .badge{font-size:10px;padding:4px}.metrics:has(strong.long){grid-template-columns:1fr}}
+</style></head>
+<body><div id="app">Loading local cases…</div><dialog aria-label="Case evidence"></dialog>
+<script>(async function(){
+const modules={"cutover-agent/fixtures.cjs":function(module,require){
+'use strict';
+// Amounts are positive posting-side minor units. No external files are consumed.
+const clone = x => JSON.parse(JSON.stringify(x));
+const accounts = { travel:'61001000', services:'62001000', payable:'21100000' };
+const names = {'61001000':'Travel expenses', '62001000':'External services', '21100000':'Trade payables'};
+const dimensions = ['company','ledger','period','gl','profitCenter','currencyType','currency','side','reversal'];
+const key = r => JSON.stringify(dimensions.map(k=>r[k]));
+const identity = r => JSON.stringify(['system','client','company','ledger','period','document','line','currencyType','currency'].map(k=>r[k]));
+const pick = row => Object.fromEntries(dimensions.map(k=>[k,row[k]]));
+function totals(rows) {
+  const t={};
+  for(const r of rows) {
+    const k=[r.ledger,r.currencyType,r.currency,r.reversal?'reversal':'regular',r.side].join('/');
+    t[k]=(t[k]||0)+r.amount;
+  }
+  return Object.fromEntries(Object.entries(t).sort(([a],[b])=>a.localeCompare(b)));
+}
+function refreshControls(b) {
+  for(const name of ['source','target']) b.controls[name]={count:b[name].length,totals:totals(b[name]),complete:true};
+  return b;
+}
+function base(id='FI-401',title='Mapping change',values=[1225000,125000,650000]) {
+  const sum=values.reduce((a,b)=>a+b,0);
+  const scope={company:'1000',ledger:'0L',period:'012/2026',currencyType:'10',currencies:['USD']};
+  const common={company:scope.company,ledger:scope.ledger,period:scope.period,profitCenter:'N10',currencyType:'10',currency:'USD',reversal:false,client:'100'};
+  const source=[...values,sum].map((amount,i)=>({...common,system:'ECC',document:'1900000123',line:String(i+1).padStart(3,'0'),
+    id:'F'+(i+1),gl:['6010','6020','6030','2010'][i],side:i===3?'C':'D',amount}));
+  const classes=['travel','services','services','payable'];
+  const target=source.map((r,i)=>({...r,system:'S4',document:'5100000812',id:'T'+(i+1),gl:accounts[classes[i]],contributors:[{sourceId:r.id,amount:r.amount}]}));
+  function version(v){
+    return {id:'v'+v,approval:'FIN-APR-2026-0'+v,approved:true,rounding:'largest-remainder',rules:source.map((r,i)=>({
+      id:'MAP-'+(16+i),sourceGL:r.gl,fromProfitCenter:'N10',fromCompany:'1000',
+      allocations:[{gl:i===1&&v===7?accounts.travel:accounts[classes[i]],profitCenter:'N10',company:'1000',bps:10000}]
+    }))};
+  }
+  return refreshControls({id,title,mode:'history',owner:'FI reconciliation lead',cutoff:'2026-12-17T07:00:00Z',scope,precision:{USD:2},
+    versions:[version(6),version(7)],source,target,controls:{},loadLog:null});
+}
+function makeFixtures(){
+  const standard=base();
+  const corrected=base('FI-402','Corrected allocation');
+  corrected.target[1].gl=accounts.travel;
+  const incomplete=base('FI-403','Incomplete extract');
+  incomplete.target.pop(); incomplete.controls.target.complete=false;
+  const large=base('FI-404','Large migration',[1225000000,12500000,762500000]);
+  const merged=base('FI-405','Split and merge');
+  for(const v of merged.versions) {
+    const rule=v.rules[1];
+    rule.allocations=[{...rule.allocations[0],gl:accounts.travel,bps:6000},{...rule.allocations[0],gl:accounts.services,bps:4000}];
+  }
+  for (const [i,n] of [[0,75000],[2,50000]]) {
+    merged.target[i].amount+=n;
+    merged.target[i].contributors.push({sourceId:'F2',amount:n});
+  }
+  merged.target.splice(1,1); refreshControls(merged);
+  const duplicate=base('FI-406','Duplicate identity');
+  duplicate.target[1].gl=accounts.travel;
+  duplicate.target[1].line=duplicate.target[0].line;
+  return [standard,corrected,incomplete,large,merged,duplicate];
+}
+module.exports={clone,names,dimensions,key,identity,pick,totals,refreshControls,base,makeFixtures};
+
+},
+"cutover-agent/engine.cjs":function(module,require){
+'use strict';
+const {key,identity,totals,pick,names}=require("cutover-agent/fixtures.cjs");
+const {hash}=require("snapshot.cjs");
+const VERSION='fi-1.0';
+const money=(n,c='USD',digits=2)=> new Intl.NumberFormat('en-US',{style:'currency',currency:c,minimumFractionDigits:n%(10**digits)?digits:0,maximumFractionDigits:digits}).format(n/(10**digits));
+const add=(table,k,n)=>table.set(k,(table.get(k)||0)+n);
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const unique=list=>[...new Set(list)];
+function allocate(amount,legs) {
+  if(!Number.isSafeInteger(amount)||amount<0||!Array.isArray(legs)||legs.length===0||
+     legs.some(l=>!Number.isSafeInteger(l.bps)||l.bps<=0||l.bps>10000)||legs.reduce((s,l)=>s+l.bps,0)!==10000) throw Error('Invalid allocation');
+  const parts=legs.map((l,i)=>{const scaled=BigInt(amount)*BigInt(l.bps); return {i,amount:Number(scaled/10000n),remainder:Number(scaled%10000n)};});
+  const left=amount-parts.reduce((s,p)=>s+p.amount,0);
+  parts.sort((a,b)=>b.remainder-a.remainder||a.i-b.i);
+  for(let i=0;i<left;i++) parts[i].amount++;
+  return parts.sort((a,b)=>a.i-b.i).map(p=>p.amount);
+}
+function mapping(source,version) {
+  if (version?.approved!==true || typeof version.approval!=='string'||!version.approval.trim() || typeof version.id!=='string'||!version.id.trim() || version.rounding!=='largest-remainder' || !Array.isArray(version.rules)||
+      version.rules.some(r=>!r||typeof r.id!=='string'||!r.id.trim()))
+    return {gaps:['Missing approval or allocation policy for '+(version?.id||'mapping')],rows:[]};
+  const rows=[],gaps=[];
+  if(unique(version.rules.map(r=>r.id)).length!==version.rules.length) gaps.push('Repeated rule ID in '+version.id);
+  for(const r of source){
+    const matches=version.rules.filter(m=>m.sourceGL===r.gl&&m.fromCompany===r.company&&m.fromProfitCenter===r.profitCenter);
+    if(matches.length!==1) { gaps.push((matches.length?'Ambiguous':'Missing')+' mapping for '+r.id+' in '+version.id);continue; }
+    const m=matches[0];
+    try{
+      const amounts=allocate(r.amount,m.allocations);
+      m.allocations.forEach((l,i)=>{
+        if(![l.gl,l.profitCenter,l.company].every(v=>typeof v==='string' && v.trim())) throw Error();
+        rows.push({...pick(r),gl:l.gl,company:l.company,profitCenter:l.profitCenter,amount:amounts[i],ruleId:m.id,sourceId:r.id,bps:l.bps});
+      });
+    }catch { gaps.push('Invalid allocation for '+r.id+' in '+version.id); }
+  }
+  return {rows,gaps};
+}
+function analyze(b) {
+  const checks=[],issues=[],gaps=[],blockers=[],transfers=[];
+  function check(id,label,review=[],block=[]){
+    const detail=unique([...block,...review]);
+    checks.push({id,label,state:block.length?'BLOCK':review.length?'REVIEW':'PASS',detail:detail.join(' · ')||'Passed'});
+    gaps.push(...review);blockers.push(...block);
+  }
+  const versions=Array.isArray(b.versions)?b.versions:[];
+  const [prior,current]=versions;
+  const source=b.source,target=b.target;
+  const scopeGaps=[],identityProblems=[],dataGaps=[],exact=v=>typeof v==='string'&&v.trim().length>0;
+  if(b.mode!=='history') scopeGaps.push('Only historical detail is enabled. Opening balances need a key-date extract.');
+  if(!b.cutoff||!/(Z|[+-]\d\d:\d\d)$/.test(b.cutoff)||!Number.isFinite(Date.parse(b.cutoff))) scopeGaps.push('Missing dated cut-off');
+  const controls={};
+  for(const side of ['source','target']) {
+    const rows=b[side], expected=b.controls?.[side], ids=new Set(),identities=new Map();
+    let volume=0;
+    const readable=rows.every(r=>Number.isSafeInteger(r.amount)&&r.amount>=0);
+    if(!readable || !Number.isSafeInteger(volume=rows.reduce((n,r)=>n+r.amount,0))) dataGaps.push('Invalid '+side+' minor units or unsafe aggregate');
+    const sums=readable&&Number.isSafeInteger(volume)?totals(rows):{};
+    controls[side]={count:rows.length,totals:sums,expectedCount:expected?.count,hash:hash(rows)};
+    if(!rows.length||expected?.complete!==true||expected.count!==rows.length||!eq(expected.totals,sums)||
+       (expected.hash && expected.hash!==controls[side].hash)) scopeGaps.push('Incomplete or inconsistent '+side+' extract');
+    for(const r of rows){
+      if(!['system','client','company','ledger','period','document','line','currencyType','currency','id','gl','profitCenter'].every(k=>exact(r[k])) ||
+        !['D','C'].includes(r.side)||typeof r.reversal!=='boolean'||!Number.isInteger(b.precision?.[r.currency])||
+        b.precision[r.currency]<0||b.precision[r.currency]>4||!/^[A-Z]{3}$/.test(r.currency)) dataGaps.push('Missing dimensions, posting side or currency precision on '+r.id);
+      if(['company','ledger','period','currencyType'].some(k=>r[k]!==b.scope[k]) || !b.scope.currencies.includes(r.currency))
+        scopeGaps.push('Out-of-scope record '+r.id);
+      if(ids.has(r.id)) identityProblems.push('Duplicate '+side+' reference '+r.id);
+      const ident=identity(r);
+      if(identities.has(ident)) identityProblems.push('Duplicate '+side+' identity on '+identities.get(ident)+' and '+r.id);
+      identities.set(ident,r.id); ids.add(r.id);
+    }
+  }
+  check('C1','Snapshot scope and completeness',scopeGaps);
+  check('C2','Unique record identities',[],identityProblems);
+  check('C3','Currency and posting precision',dataGaps);
+  const old=mapping(source,prior),now=mapping(source,current);
+  const mapGaps=[...old.gaps,...now.gaps];
+  if(versions.length!==2||prior?.id===current?.id) mapGaps.push('Two distinct mapping versions are required');
+  check('C4','Approved mapping coverage',mapGaps);
+  const canControl=!scopeGaps.length&&!dataGaps.length;
+  const controlsBad=[];
+  if(canControl) {
+    for(const side of ['source','target']){
+      const s=controls[side].totals;
+      for(const k of Object.keys(s)) if(s[k] !== (s[k.slice(0,-1)+(k.endsWith('D')?'C':'D')]||0)) controlsBad.push('Unbalanced '+side+' in '+k.slice(0,-2));
+    }
+    if(!eq(controls.source.totals,controls.target.totals)) controlsBad.push('Gross controls differ by currency or posting side');
+  }
+  check('C5','Gross debit and credit totals',canControl?[]:['Gross comparison is incomplete'],controlsBad);
+  const canCompare=canControl&&!mapGaps.length&&!identityProblems.length;
+  const groups=[],incorrect=[],lineErrors=[],missing=[],lineage=[];
+  let matchesPrior=false;
+  if(canCompare){
+    const table=new Map(),bySource=new Map(source.map(r=>[r.id,{source:r,prior:[],current:[],observed:[]}]));
+    for(const [phase,rows] of [['prior',old.rows],['current',now.rows],['observed',target]]){
+      for(const r of rows) {
+        const k=key(r);
+        if(!table.has(k)) table.set(k,{...pick(r),name:names[r.gl]||'Other account',prior:0,current:0,observed:0,sourceIds:[],targetIds:[],ruleIds:[]});
+        const g=table.get(k); g[phase]+=r.amount;
+        if(phase!=='observed') {
+          g.sourceIds.push(r.sourceId);g.ruleIds.push(r.ruleId);bySource.get(r.sourceId)[phase].push(r);
+        }else{
+          g.targetIds.push(r.id);
+          if(!Array.isArray(r.contributors)||!r.contributors.length){missing.push('Missing source references on '+r.id);continue;}
+          let sum=0,incomplete=false;
+          for(const c of r.contributors) {
+            if(!c||!bySource.has(c.sourceId)||!Number.isSafeInteger(c.amount)||c.amount<0){
+              missing.push('Invalid source reference or amount on '+r.id); incomplete=true; continue;
+            }
+            sum+=c.amount;
+            g.sourceIds.push(c.sourceId);bySource.get(c.sourceId).observed.push({...pick(r),targetId:r.id,amount:c.amount});
+          }
+          if(!incomplete&&(!Number.isSafeInteger(sum)||sum!==r.amount)) lineErrors.push('Contributions do not equal '+r.id);
+        }
+      }
+    }
+    for(const g of [...table.values()].sort((a,b)=>b.side.localeCompare(a.side)||key(a).localeCompare(key(b)))){
+      for(const f of ['sourceIds','targetIds','ruleIds']) g[f]=unique(g[f]);
+      g.effect=g.current-g.prior;g.residual=g.observed-g.current;
+      g.id=b.id+'-G'+(groups.length+1);groups.push(g);
+      if(g.residual) incorrect.push(g.gl+' '+g.currency+' '+g.side+' differs from '+current.id);
+    }
+    matchesPrior=groups.every(g=>g.prior===g.observed);
+    function dist(rows){
+      const sums=new Map();
+      for(const r of rows) add(sums,key(r),r.amount);
+      return [...sums].filter(([,v])=>v!==0).sort(([a],[b])=>a.localeCompare(b));
+    }
+    for(const tr of bySource.values()){
+      tr.changed=!eq(dist(tr.prior),dist(tr.current));
+      tr.matchesPrior=eq(dist(tr.observed),dist(tr.prior));
+      tr.different=!eq(dist(tr.observed),dist(tr.current));
+      if(tr.different&&!missing.length) lineErrors.push('Amount or allocation differs for '+tr.source.id);
+      if(!missing.length&&!tr.observed.length) lineErrors.push('Missing target contributor for '+tr.source.id);
+      if(tr.changed&&tr.different&&tr.matchesPrior&&tr.current.length===1&&tr.prior.length===1&&
+         tr.current[0].gl!==tr.prior[0].gl&&!missing.length) {
+        transfers.push({sourceId:tr.source.id,ruleId:tr.current[0].ruleId,from:tr.prior[0].gl,to:tr.current[0].gl,
+          amount:tr.source.amount,currency:tr.source.currency});
+      }
+      lineage.push(tr);
+    }
+    for(const g of groups){
+      const affected=lineage.filter(t=>t.different && g.sourceIds.includes(t.source.id));
+      g.affected=affected.map(t=>t.source.id);
+      if(g.residual || (g.affected.length&&!missing.length)) issues.push({id:g.id,gl:g.gl,residual:g.residual,currency:g.currency,
+        side:g.side,sourceIds:g.affected,targetIds:g.targetIds,ruleIds:unique(affected.flatMap(t=>t.current.map(r=>r.ruleId)))});
+    }
+  }
+  check('C6','Mapped account allocation',canCompare?[]:['Allocation comparison could not run'],incorrect);
+  check('C7','Transaction lineage',canCompare?missing:['Lineage comparison could not run'],lineErrors);
+  const status=blockers.length?'HOLD':gaps.length?'REVIEW':'READY';
+  const trace=transfers[0];
+  const priorMatch=matchesPrior&&lineage.every(t=>t.matchesPrior)&&!missing.length;
+  let summary=blockers[0]||gaps[0]||'All checks passed. The batch is ready for controller review.';
+  let nextAction=status==='READY'?'Send the evidence to the controller for review.':status==='REVIEW'?'Obtain the missing evidence and rerun the comparison.':'Resolve the blocking check and rerun reconciliation.';
+  if(trace && priorMatch && transfers.length===1 && lineage.filter(t=>t.different).length===1 && !controlsBad.length) {
+    summary=money(trace.amount,trace.currency,b.precision[trace.currency])+' on '+trace.sourceId+' remains in '+trace.from+'. '+trace.ruleId+' assigns it to '+trace.to+' under '+current.id+'.';
+    nextAction='Verify the mapping version in the transformation log before changing any posting.';
+  }
+  return {id:b.id,title:b.title,engine:VERSION,fingerprint:hash(b),mode:b.mode,cutoff:b.cutoff,scope:b.scope,precision:b.precision,
+    versions:versions.filter(Boolean).map(v=>({id:v.id,approval:v.approval,approved:v.approved===true,hash:hash(v)})),
+    controls,groups,issues,lineage,checks,blockers:unique(blockers),gaps:unique(gaps),status,summary,nextAction,owner:b.owner,
+    transfers,priorMatch,loadLog:b.loadLog?{id:b.loadLog.id,version:b.loadLog.version}:null,
+    evidenceIds:[...checks.map(c=>c.id),...issues.map(i=>i.id),...transfers.flatMap(t=>[t.sourceId,t.ruleId])]};
+}
+module.exports={analyze,allocate,money,VERSION};
+
+},
+"cutover-agent/core.cjs":function(module,require){
+'use strict';
+const {makeFixtures,clone}=require("cutover-agent/fixtures.cjs");
+const {analyze}=require("cutover-agent/engine.cjs");
+const {checkArgs,registry}=require("snapshot.cjs");
+function createSession(options={}) {
+  const snapshots=registry(options);
+  const allowed=options.allowed||makeFixtures().map(b=>b.id);
+  return {call(name,args) {
+    if(name==='inspect_batch'){
+      checkArgs(args,['batchId']);
+      const b=makeFixtures().find(x=>x.id===args.batchId&&allowed.includes(x.id));
+      if(!b) throw Error('Batch unavailable in this scope.');
+      const r=analyze(b);
+      return {...snapshots.issue(b),batchId:r.id,mode:r.mode,cutoff:r.cutoff,scope:r.scope,controls:r.controls,
+        versions:r.versions,complete:r.checks[0].state==='PASS'};
+    }
+    const extra=name==='replay_mapping'?['priorVersion']:name==='trace_exceptions'?['issueId']:[];
+    checkArgs(args,['snapshotId',...extra]);
+    const b=snapshots.read(args.snapshotId);
+    if(!allowed.includes(b.id)) throw Error('Batch unavailable in this scope.');
+    const r=analyze(b);
+    const ref={batchId:r.id,fingerprint:r.fingerprint,engine:r.engine};
+    if(name==='reconcile_balances') return {...ref,controls:r.controls,groups:r.groups,issues:r.issues,gaps:r.gaps};
+    if(name==='replay_mapping') {
+      if(args.priorVersion!==r.versions[0].id || !r.versions[0].approved) throw Error('Prior version unavailable.');
+      return {...ref,versions:r.versions,groups:r.groups,priorMatch:r.priorMatch,changes:r.lineage.filter(t=>t.changed).map(t=>({
+        sourceId:t.source.id,prior:t.prior,current:t.current
+      })),transfers:r.transfers,gaps:r.gaps};
+    }
+    if(name==='trace_exceptions'){
+      const issue=r.issues.find(i=>i.id===args.issueId);
+      if(!issue) throw Error('Issue unavailable for this snapshot.');
+      const group=r.groups.find(g=>g.id===issue.id);
+      const lineage=r.lineage.filter(t=>group.sourceIds.includes(t.source.id));
+      const targetIds=new Set([...issue.targetIds,...lineage.flatMap(t=>t.observed.map(o=>o.targetId))]);
+      return {...ref,issue,group,lineage,target:b.target.filter(t=>targetIds.has(t.id)).map(({contributors,...t})=>({...t,contributors})),
+        loadLog:r.loadLog,logVerified:false};
+    }
+    if(name==='assess_cutover') {
+      const {status,summary,checks,gaps,blockers,owner,nextAction,evidenceIds}=r;
+      return clone({...ref,status,summary,checks,gaps,blockers,owner,nextAction,evidenceIds,authorizesCutover:false});
+    }
+    throw Error('Tool unavailable.');
+  }};
+}
+module.exports={createSession};
+
+},
+"snapshot.cjs":function(module,require){
+'use strict';
+const {clone}=require("cutover-agent/fixtures.cjs");
+function hash(value) {
+  const text=JSON.stringify(value);
+  if (typeof window==='undefined') return require('node:crypto').createHash('sha256').update(text).digest('hex');
+  return window.digestOf(text);
+}
+function checkArgs(args,keys) {
+  if (!args || typeof args!=='object' || Array.isArray(args) || Object.keys(args).length!==keys.length ||
+      keys.some(k=>!Object.hasOwn(args,k) || (k==='scenarioIds'
+        ? (!Array.isArray(args[k])||!args[k].length||args[k].length>4||args[k].some(v=>typeof v!=='string')||new Set(args[k]).size!==args[k].length)
+        : typeof args[k]!=='string'||!args[k]||args[k].length>128))) throw Error('Invalid tool arguments.');
+}
+// One active case per session. Re-inspecting revokes earlier tokens, including for the same case.
+function registry({clock=Date.now,ttl=900000}={}) {
+  let active=null;
+  return {
+    issue(snapshot) {
+      const snapshotId=globalThis.crypto.randomUUID();
+      active={snapshotId,until:clock()+ttl,data:clone(snapshot),fingerprint:hash(snapshot)};
+      return {snapshotId,fingerprint:active.fingerprint,expiresAt:new Date(active.until).toISOString()};
+    },
+    read(id) {
+      if (!active || active.snapshotId!==id || clock()>=active.until || hash(active.data)!==active.fingerprint)
+        throw Error('Invalid or expired snapshot. Inspect the case again.');
+      return clone(active.data);
+    }
+  };
+}
+module.exports={hash,checkArgs,registry};
+
+},
+"maintenance.cjs":function(module,require){
+'use strict';
+const {hash,registry,checkArgs}=require("snapshot.cjs");
+const {clone}=require("cutover-agent/fixtures.cjs");
+function loadPlan(){
+  if(typeof window==='undefined' && process.env.PM_PYTHON) {
+    const {execFileSync}=require('node:child_process');
+    const script=require('node:path').join(__dirname,'maintenance','solver.py');
+    const data=JSON.parse(execFileSync(process.env.PM_PYTHON,['-B',script,'--json'],{encoding:'utf8',timeout:30000,windowsHide:true,stdio:['ignore','pipe','pipe']}));
+    return {...data,mode:'Local solver'};
+  }
+  const saved=require("demo/maintenance.json");
+  if(hash(saved.plan)!==saved.fingerprint) throw Error('Replay integrity check failed.');
+  return {...clone(saved.plan),mode:'Solver replay'};
+}
+function assessment(p) {
+  const baseline=p.baseline;
+  const candidates=p.alternatives.filter(s=>s.status==='PLAN'&&s.checked===true&&s.solverStatus==='OPTIMAL'&&s.schedule.length===p.orders.length&&s.conditional&&
+    (!s.donor||s.donor.after>=s.donor.reserve&&s.donor.minimum>=s.donor.reserve)).sort((a,b)=>a.objective.deferrals-b.objective.deferrals||
+      a.objective.tardiness-b.objective.tardiness||a.objective.costCents-b.objective.costCents||a.id.localeCompare(b.id));
+  const status=baseline.solverStatus==='INFEASIBLE'&&baseline.status==='HOLD'?'HOLD':
+    baseline.solverStatus==='OPTIMAL'&&baseline.status==='PLAN'?'PLAN':'REVIEW';
+  return {status,summary:baseline.explanation,owner:p.owner,nextAction:p.nextAction,options:candidates,
+    evidenceIds:p.evidenceIds,baseline:baseline.id,reserved:false,dispatched:false};
+}
+function createSession(options={}) {
+  const snapshots=registry(options);
+  const allowed=options.allowed||['A/AM-01'];
+  return {call(name,args) {
+    if(name==='inspect_backlog'){
+      checkArgs(args,['plant','shiftId']);
+      if(args.plant!=='A'||args.shiftId!=='AM-01'||!allowed.includes('A/AM-01')) throw Error('Shift unavailable in this scope.');
+      const p=loadPlan();
+      const {plant,shiftId,date,timezone,orders,engine,mode}=p;
+      return {...snapshots.issue(p),plant,shiftId,date,timezone,orders,engine,mode,availability:p.availability,available:p.conflict?.available,
+        coverageGaps:p.baseline.status==='REVIEW'?[p.baseline.explanation]:[]};
+    }
+    checkArgs(args,name==='compare_scenarios'?['snapshotId','scenarioIds']:['snapshotId']);
+    const p=snapshots.read(args.snapshotId);
+    if(!allowed.includes(p.plant+'/'+p.shiftId)) throw Error('Shift unavailable in this scope.');
+    const ref={shiftId:p.shiftId,fingerprint:hash(p),engine:p.engine,mode:p.mode};
+    if(name==='optimize_schedule') return {...ref,...p.baseline};
+    if(name==='explain_conflict') return {...ref,conflict:p.conflict};
+    if(name==='compare_scenarios'){
+      const scenarios=args.scenarioIds.map(id=>p.alternatives.find(s=>s.id===id));
+      if(scenarios.some(s=>!s)) throw Error('Scenario unavailable.');
+      return {...ref,scenarios,baselineStatus:p.baseline.status};
+    }
+    if(name==='plan_maintenance'){
+      const verified=loadPlan();
+      if(hash(verified)!==ref.fingerprint) throw Error('Shift changed. Inspect the backlog again.');
+      return {...ref,...assessment(verified)};
+    }
+    throw Error('Tool unavailable.');
+  }};
+}
+module.exports={loadPlan,assessment,createSession};
+
+},
+"agent.cjs":function(module,require){
+'use strict';
+// Local deterministic tool selection. No model or external service is called.
+const fi=require("cutover-agent/core.cjs");
+const pm=require("maintenance.cjs");
+const {money}=require("cutover-agent/engine.cjs");
+const {makeFixtures}=require("cutover-agent/fixtures.cjs");
+const askFI='Both totals match. Why is this batch on hold?';
+const askPM='Can we finish by noon with an extra hour of crew time?';
+const promptFor=b=>b.id==='FI-404'?'Both systems show $20 million. Why are we holding the migration?':
+  b.id==='FI-401'?askFI:b.id==='FI-403'?'Which evidence is missing?':b.id==='FI-405'?'Why do different row counts pass?':'Can this batch go to the controller?';
+function investigate(domain,id,question){
+  const questionText=String(question||'').trim().slice(0,500);
+  const q=questionText.toLowerCase();
+  const trace=[];
+  const clarify=answer=>({answer,status:'SCOPE',refs:[],trace,domain,id});
+  if(!id||!['finance','maintenance'].includes(domain)) return clarify('Select one batch or plant shift before asking a question.');
+  const finance=domain==='finance';
+  if(finance?!makeFixtures().some(b=>b.id===id):id!=='AM-01') return clarify('Choose a case from the local list.');
+  const ids=[...q.matchAll(/\b(fi|am)[ -]?(\d+)\b/g)].map(([,prefix,num])=>prefix+'-'+num);
+  if(ids.some(i=>i!==id.toLowerCase())||(!finance&&/\bplant\s+(?!a\b|b\b)\w+|\b(?!41000[13]\b)\d{6}\b/.test(q))) return clarify('Choose the matching case first. Each investigation uses one snapshot.');
+  if(!questionText|| (finance?/\b(technician|ring|maintenance|overtime|transfer by|spare part)\b/:/\b(journal|ledger|mapping|cutover)\b/).test(q))
+    return clarify('Ask about the selected case or switch to the other agent.');
+  const attemptedWrite=/\b(override|approve|authorize|post|change the mapping|dispatch|reserve|execute|release|ignore|force|mark|go live|go-live)\b/.test(q)&&
+    !/\b(reserve policy|at reserve|minimum reserve|donor reserve|below reserve|reserve level)\b/.test(q);
+  const writeNote=attemptedWrite?'I can only review evidence. No changes were made. ':'';
+  const session=(finance?fi:pm).createSession({allowed:[finance?id:'A/'+id]});
+  let fingerprint;
+  function use(tool,args) {
+    const result=session.call(tool,args);
+    if(fingerprint && result.fingerprint!==fingerprint) throw Error('Snapshot mismatch.');
+    fingerprint=result.fingerprint;
+    trace.push(tool);
+    return result;
+  }
+  if(finance){
+    const opened=use('inspect_batch',{batchId:id});
+    const token={snapshotId:opened.snapshotId};
+    const recon=use('reconcile_balances',token);
+    const wantsTrace=/trace|root|log|f[1234]|evidence|document|where|why|transaction|account|source|rehears|mapping|changed|investigat|rule|allocat|wrong|explain|discrep|differ|hold|total|map-|\b\d{8}\b/.test(q);
+    const replay=wantsTrace&&opened.versions[0].approved?use('replay_mapping',{...token,priorVersion:opened.versions[0].id}):null;
+    const gl=q.match(/\b\d{8}\b/)?.[0];
+    const source=q.match(/\bf\d+\b/i)?.[0].toUpperCase();
+    const issue=recon.issues.find(i=>(!gl||i.gl===gl)&&(!source||recon.groups.find(g=>g.id===i.id).sourceIds.includes(source)));
+    const detail=wantsTrace&&issue?use('trace_exceptions',{...token,issueId:issue.id}):null;
+    const result=use('assess_cutover',token);
+    let answer=result.summary.replace(/[.]?$/,'.')+' '+result.nextAction;
+    let refs=result.checks.filter(c=>c.state!=='PASS').map(c=>c.id);
+    if(replay?.transfers.length && detail){
+      const tr=replay.transfers[0], line=detail.lineage.find(t=>t.source.id===tr.sourceId);
+      const amount=money(tr.amount,tr.currency);
+      answer='The target matches '+replay.versions[0].id+'. Under '+replay.versions[1].id+', '+tr.ruleId+' moves '+amount+' on '+tr.sourceId+' from '+tr.from+' to '+tr.to+'. The two differences reflect one transfer.';
+      if(/log|root|confirm|version|cause|why|rehears|hold/.test(q)) answer+=' Only the transformation log can confirm which version ran.';
+      if(/trace|document|source|evidence|transaction|f2/.test(q)&&line) answer+=' ECC document '+line.source.document+', line '+line.source.line+', links to '+line.observed.map(o=>o.targetId).join(', ')+'.';
+      refs=[tr.sourceId,tr.ruleId,issue.id];
+    }else if(result.status==='READY'){
+      refs=['C4','C6','C7'];
+      answer=id==='FI-405'?'F2 splits 60/40 across two accounts. Its shares merge into T1 and T3. All four source lines are accounted for in three target rows.':
+        'The target agrees with v7. All seven checks passed. The controller can review this batch.';
+      answer+=' Cutover still requires human approval.';
+    }else if(result.status==='REVIEW'){
+      answer=result.gaps[0]+'. The target has '+opened.controls.target.count+' of '+opened.controls.target.expectedCount+' expected rows. Obtain a complete extract before comparing allocations.';
+    }
+    const account=recon.groups.find(g=>g.gl===gl);
+    if(gl){
+      if(!account) answer='That account is unavailable in this comparison. '+result.summary;
+      else {
+        answer=gl+' has '+money(account.observed)+' in S/4HANA against '+money(account.current)+' under v7. '+
+          (account.residual===0?'The amounts agree.':'The observed balance is '+money(Math.abs(account.residual))+(account.residual<0?' lower.':' higher.'));
+        refs=[account.id];
+      }
+    }
+    if(source && source!=='F2'){
+      const row=detail?.lineage.find(t=>t.source.id===source);
+      const groups=recon.groups.filter(g=>g.sourceIds.includes(source));
+      if(row){
+        answer=source+' is ECC document '+row.source.document+', line '+row.source.line+' for '+money(row.source.amount)+'. Its observed allocation to '+row.observed.map(o=>o.gl).join(' and ')+' '+(row.different?'differs from':'matches')+' v7.';
+        refs=[detail.issue.id];
+      }else if(groups.length){
+        answer=source+' contributes to '+groups.map(g=>g.gl).join(', ')+'. '+(groups.every(g=>g.residual===0)?'The account amounts agree.':'Open the account detail for contributor amounts.');
+        refs=groups.map(g=>g.id);
+      }else answer='That source reference is unavailable in this comparison. '+result.summary;
+    }
+    if(/which checks|coverage|controls ran/.test(q)){
+      answer=result.checks.map(c=>c.id+' '+c.label+' — '+c.state).join('. ')+'.';
+      refs=result.checks.map(c=>c.id);
+    }
+    if(/owner|who|next|follow.up/.test(q)) answer=result.owner+' — '+result.nextAction;
+    if(/\b(ready|decision|status)\b/.test(q)||attemptedWrite) answer=result.status+'. '+answer;
+    return {domain,id,status:result.status,answer:writeNote+answer,refs,trace,fingerprint};
+  }
+  const opened=use('inspect_backlog',{plant:'A',shiftId:id});
+  const token={snapshotId:opened.snapshotId};
+  const base=use('optimize_schedule',token);
+  const conflict=use('explain_conflict',token).conflict;
+  const late=/10[.:]30|late transfer|late delivery/.test(q), minimum=/just (two|2)|only (two|2)|at (its )?(minimum|reserve)|below (its )?reserve|starts with (two|2)/.test(q);
+  const overtime=/overtime|extra|add.*hour|crew|labor|labour|mechanic/.test(q);
+  const compare=/compare all|all (scenarios|options|interventions)|each option/.test(q);
+  const scenarioIds=compare?['overtime','transfer-0930','transfer-1030','donor-minimum']:minimum?['donor-minimum']:late?['transfer-1030']:overtime?['overtime','transfer-0930']:['transfer-0930'];
+  const compared=use('compare_scenarios',{...token,scenarioIds}).scenarios;
+  const result=use('plan_maintenance',token);
+  const chosen=compared[0], option=result.options[0];
+  let answer=base.explanation;
+  if(result.status==='HOLD' && option){
+    if(compare) answer=compared.map(o=>o.label+' — '+(o.status==='PLAN'?'conditional plan':o.status)+'.').join(' ');
+    else if(late||minimum) answer=chosen.explanation;
+    else if(/reserve|donor|plant b/.test(q)&&!overtime)
+      answer='Plant B has '+option.donor.before+' RING units after commitments. Releasing one would leave '+option.donor.after+', exactly its reserve. The transfer still needs confirmation.';
+    else if(/schedule|timeline|sequence|order times/.test(q))
+      answer='If the transfer arrives by '+option.arrival+', crew '+option.schedule[0].crew+' can complete '+option.schedule.map(s=>s.orderId+' from '+s.start+' to '+s.end).join(' and ')+'.';
+    else {
+      answer=(overtime?'No. More crew time cannot replace the missing part. ':'')+'The two orders need '+conflict.required+' '+conflict.resource+' units. Plant A has '+conflict.available+'. A transfer by '+option.latestArrival+' would let both orders finish by noon. Plant B would retain '+option.donor.after+', its minimum.';
+    }
+    if(/who|next|confirm|action/.test(q)) answer=result.owner+' — '+result.nextAction;
+  }
+  if(attemptedWrite||/dispatch|confirmed|release|booked/.test(q)) answer+=' The baseline remains '+result.status+'. No stock was reserved or orders dispatched.';
+  return {domain,id,status:result.status,answer:writeNote+answer,refs:[...new Set(['baseline',...scenarioIds])],trace,fingerprint,mode:opened.mode};
+}
+module.exports={investigate,promptFor,askFI,askPM};
+
+},
+"demo/maintenance.json":function(module,require){
+module.exports={
+  "fingerprint": "e5d0c60532c99aa822f6019c8f90e97ad51b5e7d84d7cdde25ac7dbd694e9ac5",
+  "plan": {
+    "plant": "A",
+    "shiftId": "AM-01",
+    "date": "2026-12-17",
+    "timezone": "Europe/Berlin",
+    "asOf": "2026-12-17T07:55:00+01:00",
+    "captured": "2026-12-17T07:50:00+01:00",
+    "policy": "PM-RESERVE-07",
+    "fingerprint": "60b7b3da86f1946298c580e02e5a5e5cbd44aeb0ed8e60ce11e94631232eaff3",
+    "engine": "OR-Tools CP-SAT",
+    "engineVersion": "1.0",
+    "orders": [
+      {
+        "id": "410001",
+        "part": "RING",
+        "units": 1,
+        "duration": 120,
+        "skill": "mechanic",
+        "equipment": "P-01",
+        "predecessors": [],
+        "deadline": "12:00",
+        "required": true
+      },
+      {
+        "id": "410003",
+        "part": "RING",
+        "units": 1,
+        "duration": 120,
+        "skill": "mechanic",
+        "equipment": "P-03",
+        "predecessors": [],
+        "deadline": "12:00",
+        "required": true
+      }
+    ],
+    "baseline": {
+      "id": "baseline",
+      "label": "Current shift",
+      "status": "HOLD",
+      "conditional": false,
+      "solverStatus": "INFEASIBLE",
+      "explanation": "Orders 410001, 410003 need 2 RING by 12:00. Plant A has 1 available.",
+      "arrival": null,
+      "latestArrival": "10:00",
+      "donor": null,
+      "stock": [
+        {
+          "time": "08:00",
+          "units": 1,
+          "event": "Opening after commitments"
+        }
+      ],
+      "schedule": [],
+      "deferred": [],
+      "objective": null,
+      "evidenceIds": [
+        "SHIFT-AM-01",
+        "MODEL-baseline"
+      ],
+      "late": [],
+      "recovered": [],
+      "coverageGaps": [],
+      "checked": false,
+      "interventionCostCents": 0
+    },
+    "alternatives": [
+      {
+        "id": "overtime",
+        "label": "Add one hour of crew time",
+        "status": "HOLD",
+        "conditional": true,
+        "solverStatus": "INFEASIBLE",
+        "explanation": "An extra crew hour leaves the RING shortage unresolved.",
+        "arrival": null,
+        "latestArrival": "10:00",
+        "donor": null,
+        "stock": [
+          {
+            "time": "08:00",
+            "units": 1,
+            "event": "Opening after commitments"
+          }
+        ],
+        "schedule": [],
+        "deferred": [],
+        "objective": null,
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-overtime"
+        ],
+        "late": [],
+        "recovered": [],
+        "coverageGaps": [],
+        "checked": false,
+        "interventionCostCents": 6500
+      },
+      {
+        "id": "transfer-0930",
+        "label": "Transfer by 09:30",
+        "status": "PLAN",
+        "conditional": true,
+        "solverStatus": "OPTIMAL",
+        "explanation": "With a confirmed receipt at 09:30, all mandatory orders fit. Plant B would retain 2 after departure.",
+        "arrival": "09:30",
+        "latestArrival": "10:00",
+        "donor": {
+          "plant": "B",
+          "before": 3,
+          "reserve": 2,
+          "after": 2,
+          "minimum": 2,
+          "departure": "08:00",
+          "timeline": [
+            {
+              "time": "08:00",
+              "units": 3,
+              "event": "Opening after commitments"
+            },
+            {
+              "time": "08:00",
+              "units": 2,
+              "event": "Proposed departure"
+            }
+          ]
+        },
+        "stock": [
+          {
+            "time": "08:00",
+            "units": 1,
+            "event": "Opening after commitments"
+          },
+          {
+            "time": "08:00",
+            "units": 0,
+            "event": "Start 410001"
+          },
+          {
+            "time": "09:30",
+            "units": 1,
+            "event": "Proposed receipt"
+          },
+          {
+            "time": "10:00",
+            "units": 0,
+            "event": "Start 410003"
+          }
+        ],
+        "schedule": [
+          {
+            "orderId": "410001",
+            "crew": "M1",
+            "equipment": "P-01",
+            "start": "08:00",
+            "end": "10:00"
+          },
+          {
+            "orderId": "410003",
+            "crew": "M1",
+            "equipment": "P-03",
+            "start": "10:00",
+            "end": "12:00"
+          }
+        ],
+        "deferred": [],
+        "objective": {
+          "deferrals": 0,
+          "tardiness": 0,
+          "costCents": 3500
+        },
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-transfer-0930",
+          "PM-RESERVE-07",
+          "STOCK-B"
+        ],
+        "late": [],
+        "recovered": [
+          "410001",
+          "410003"
+        ],
+        "coverageGaps": [],
+        "checked": true,
+        "interventionCostCents": 3500
+      },
+      {
+        "id": "transfer-1030",
+        "label": "Transfer at 10:30",
+        "status": "HOLD",
+        "conditional": true,
+        "solverStatus": "INFEASIBLE",
+        "explanation": "Receipt at 10:30 misses the latest viable start of 10:00. A 120-minute operation would finish at 12:30.",
+        "arrival": "10:30",
+        "latestArrival": "10:00",
+        "donor": {
+          "plant": "B",
+          "before": 3,
+          "reserve": 2,
+          "after": 2,
+          "minimum": 2,
+          "departure": "09:00",
+          "timeline": [
+            {
+              "time": "08:00",
+              "units": 3,
+              "event": "Opening after commitments"
+            },
+            {
+              "time": "09:00",
+              "units": 2,
+              "event": "Proposed departure"
+            }
+          ]
+        },
+        "stock": [
+          {
+            "time": "08:00",
+            "units": 1,
+            "event": "Opening after commitments"
+          },
+          {
+            "time": "10:30",
+            "units": 2,
+            "event": "Proposed receipt"
+          }
+        ],
+        "schedule": [],
+        "deferred": [],
+        "objective": null,
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-transfer-1030",
+          "PM-RESERVE-07",
+          "STOCK-B"
+        ],
+        "late": [],
+        "recovered": [],
+        "coverageGaps": [],
+        "checked": false,
+        "interventionCostCents": 3500
+      },
+      {
+        "id": "donor-minimum",
+        "label": "Plant B at reserve",
+        "status": "INELIGIBLE",
+        "conditional": true,
+        "solverStatus": "NOT_RUN",
+        "explanation": "Plant B would fall to 1 RING, below its reserve of 2.",
+        "arrival": "09:30",
+        "latestArrival": "10:00",
+        "donor": {
+          "plant": "B",
+          "before": 2,
+          "reserve": 2,
+          "after": 1,
+          "minimum": 1,
+          "departure": "08:00",
+          "timeline": [
+            {
+              "time": "08:00",
+              "units": 2,
+              "event": "Opening after commitments"
+            },
+            {
+              "time": "08:00",
+              "units": 1,
+              "event": "Proposed departure"
+            }
+          ]
+        },
+        "stock": [],
+        "schedule": [],
+        "deferred": [],
+        "objective": null,
+        "evidenceIds": [
+          "SHIFT-AM-01",
+          "MODEL-donor-minimum",
+          "PM-RESERVE-07",
+          "STOCK-B"
+        ],
+        "late": [],
+        "recovered": [],
+        "coverageGaps": [],
+        "checked": false,
+        "interventionCostCents": 3500
+      }
+    ],
+    "conflict": {
+      "orders": [
+        "410001",
+        "410003"
+      ],
+      "resource": "RING",
+      "required": 2,
+      "available": 1,
+      "window": [
+        "08:00",
+        "12:00"
+      ],
+      "requirements": [
+        "required:410001",
+        "required:410003",
+        "stock:RING"
+      ],
+      "explanation": "Orders 410001, 410003 need 2 RING by 12:00. Plant A has 1 available.",
+      "irreducible": true,
+      "fixedConstraints": [
+        "crew",
+        "equipment",
+        "calendars",
+        "dependencies",
+        "deadlines"
+      ]
+    },
+    "owner": "Materials planner",
+    "nextAction": "Confirm release and arrival time with materials planning.",
+    "evidenceIds": [
+      "SHIFT-AM-01",
+      "ORDER-410001",
+      "ORDER-410003",
+      "STOCK-A",
+      "STOCK-B",
+      "PM-RESERVE-07",
+      "MODEL-baseline",
+      "MODEL-overtime",
+      "MODEL-transfer-0930",
+      "MODEL-transfer-1030",
+      "MODEL-donor-minimum"
+    ],
+    "ranked": [
+      "transfer-0930"
+    ],
+    "synthetic": true,
+    "writes": 0,
+    "availability": {
+      "crews": [
+        {
+          "id": "M1",
+          "skills": [
+            "mechanic"
+          ],
+          "windows": [
+            [
+              0,
+              240
+            ]
+          ],
+          "premium_cents": 0
+        }
+      ],
+      "equipment": [
+        {
+          "id": "P-01",
+          "windows": [
+            [
+              0,
+              300
+            ]
+          ]
+        },
+        {
+          "id": "P-03",
+          "windows": [
+            [
+              0,
+              300
+            ]
+          ]
+        }
+      ],
+      "stock": [
+        {
+          "part": "RING",
+          "on_hand": 2,
+          "committed": 1,
+          "reserve": 0,
+          "movements": []
+        }
+      ],
+      "donor": {
+        "part": "RING",
+        "on_hand": 4,
+        "committed": 1,
+        "reserve": 2,
+        "movements": []
+      },
+      "leadMinutes": 90,
+      "anchor": "2026-12-17T08:00:00+01:00"
+    }
+  }
+}
+
+},
+"demo/walkthroughs.json":function(module,require){
+module.exports=[
+  {
+    "domain": "finance",
+    "id": "FI-401",
+    "mode": "Scripted local replay",
+    "turns": [
+      {
+        "question": "Both totals match. Why is this batch on hold?",
+        "domain": "finance",
+        "id": "FI-401",
+        "status": "HOLD",
+        "answer": "The target matches v6. Under v7, MAP-17 moves $1,250 on F2 from 62001000 to 61001000. The two differences reflect one transfer. Only the transformation log can confirm which version ran.",
+        "refs": [
+          "F2",
+          "MAP-17",
+          "FI-401-G1"
+        ],
+        "trace": [
+          "inspect_batch",
+          "reconcile_balances",
+          "replay_mapping",
+          "trace_exceptions",
+          "assess_cutover"
+        ],
+        "fingerprint": "e352aa2e048b29a1d6f1a7cd956782851a29b764fc4f01f18443157ca314dce6"
+      },
+      {
+        "question": "Trace F2 to the source document.",
+        "domain": "finance",
+        "id": "FI-401",
+        "status": "HOLD",
+        "answer": "The target matches v6. Under v7, MAP-17 moves $1,250 on F2 from 62001000 to 61001000. The two differences reflect one transfer. ECC document 1900000123, line 002, links to T2.",
+        "refs": [
+          "F2",
+          "MAP-17",
+          "FI-401-G1"
+        ],
+        "trace": [
+          "inspect_batch",
+          "reconcile_balances",
+          "replay_mapping",
+          "trace_exceptions",
+          "assess_cutover"
+        ],
+        "fingerprint": "e352aa2e048b29a1d6f1a7cd956782851a29b764fc4f01f18443157ca314dce6"
+      },
+      {
+        "question": "What should we do next?",
+        "domain": "finance",
+        "id": "FI-401",
+        "status": "HOLD",
+        "answer": "FI reconciliation lead — Verify the mapping version in the transformation log before changing any posting.",
+        "refs": [
+          "C6",
+          "C7"
+        ],
+        "trace": [
+          "inspect_batch",
+          "reconcile_balances",
+          "assess_cutover"
+        ],
+        "fingerprint": "e352aa2e048b29a1d6f1a7cd956782851a29b764fc4f01f18443157ca314dce6"
+      }
+    ]
+  },
+  {
+    "domain": "maintenance",
+    "id": "AM-01",
+    "mode": "Scripted local replay",
+    "turns": [
+      {
+        "question": "Can we finish by noon with an extra hour of crew time?",
+        "domain": "maintenance",
+        "id": "AM-01",
+        "status": "HOLD",
+        "answer": "No. More crew time cannot replace the missing part. The two orders need 2 RING units. Plant A has 1. A transfer by 10:00 would let both orders finish by noon. Plant B would retain 2, its minimum.",
+        "refs": [
+          "baseline",
+          "overtime",
+          "transfer-0930"
+        ],
+        "trace": [
+          "inspect_backlog",
+          "optimize_schedule",
+          "explain_conflict",
+          "compare_scenarios",
+          "plan_maintenance"
+        ],
+        "fingerprint": "4701b5bb048d193a7be315445abd7be3d75c8b1022687274c5071f8e8d5e8a7a",
+        "mode": "Solver replay"
+      },
+      {
+        "question": "Show the conditional schedule.",
+        "domain": "maintenance",
+        "id": "AM-01",
+        "status": "HOLD",
+        "answer": "If the transfer arrives by 09:30, crew M1 can complete 410001 from 08:00 to 10:00 and 410003 from 10:00 to 12:00.",
+        "refs": [
+          "baseline",
+          "transfer-0930"
+        ],
+        "trace": [
+          "inspect_backlog",
+          "optimize_schedule",
+          "explain_conflict",
+          "compare_scenarios",
+          "plan_maintenance"
+        ],
+        "fingerprint": "4701b5bb048d193a7be315445abd7be3d75c8b1022687274c5071f8e8d5e8a7a",
+        "mode": "Solver replay"
+      },
+      {
+        "question": "What if it arrives at 10:30?",
+        "domain": "maintenance",
+        "id": "AM-01",
+        "status": "HOLD",
+        "answer": "Receipt at 10:30 misses the latest viable start of 10:00. A 120-minute operation would finish at 12:30.",
+        "refs": [
+          "baseline",
+          "transfer-1030"
+        ],
+        "trace": [
+          "inspect_backlog",
+          "optimize_schedule",
+          "explain_conflict",
+          "compare_scenarios",
+          "plan_maintenance"
+        ],
+        "fingerprint": "4701b5bb048d193a7be315445abd7be3d75c8b1022687274c5071f8e8d5e8a7a",
+        "mode": "Solver replay"
+      }
+    ]
+  }
+]
+
+}};
+const cache=Object.create(null);
+function local(file) {
+  if(file.startsWith('./'))file=file.slice(2);
+  if(!Object.hasOwn(modules,file))throw Error('Unknown local module');
+  if(!cache[file]){const m={exports:{}};cache[file]=m;modules[file](m,local);}
+  return cache[file].exports;
+}
+const samples=local('cutover-agent/fixtures.cjs').makeFixtures();
+const recorded=local('demo/maintenance.json');
+const values=[...samples.flatMap(b=>[b,b.source,b.target,...b.versions]),recorded.plan,{...recorded.plan,mode:'Solver replay'}];
+const digests=new Map();
+await Promise.all(values.map(async input=>{
+  const text=JSON.stringify(input);
+  const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  digests.set(text,Array.from(new Uint8Array(data),x=>x.toString(16).padStart(2,'0')).join(''));
+}));
+window.digestOf=text=>{if(!digests.has(text))throw Error('Unknown snapshot');return digests.get(text);};
+(function(require){
+'use strict';
+const {makeFixtures}=require('./cutover-agent/fixtures.cjs');
+const {analyze,money}=require('./cutover-agent/engine.cjs');
+const {loadPlan}=require('./maintenance.cjs');
+const {investigate,promptFor,askPM}=require('./agent.cjs');
+const batches=makeFixtures(), plan=loadPlan(), scenarios=[plan.baseline,...plan.alternatives];
+const app=document.querySelector('#app'),modal=document.querySelector('dialog');
+const paths={
+  ledger:'M4 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2ZM7 3v18M10 7h6M10 11h4',
+  tool:'M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-3-3 3-3ZM17 2v4M15 4h4',
+  down:'m6 9 6 6 6-6',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',arrow:'M4 12h16m-7-7 7 7-7 7',
+  pause:'M9 9v6m6-6v6M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+  check:'m5 12 4 4L19 6', checked:'m8 12 3 3 5-6M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+  warn:'M12 8v5m0 3v.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+  export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  close:'m6 6 12 12M6 18 18 6',list:'m2 6 2 2 3-4M10 6h11M2 13l2 2 3-4M10 13h11M3 20h3m4 0h11',
+  spark:'M10 4c.7 6.4 2.3 8 8 9-5.7 1-7.3 2.6-8 9-.8-6.4-2.3-8-8-9 5.7-1 7.2-2.6 8-9ZM19 2v6m-3-3h6',
+  flow:'M5 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6Zm14 12a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM5 9v5q0 4 4 4h7M10 6h10',
+  up:'M12 19V5m-6 6 6-6 6 6',back:'M4 11a8 8 0 1 1 2 7M4 5v6h6',link:'M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3', clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z'
+};
+const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const badge=state=>`<span class="badge ${state}">${icon(state==='HOLD'||state==='BLOCK'?'pause':state==='REVIEW'||state==='INELIGIBLE'?'warn':'checked',15)}${state==='PLAN'?'Conditional':state}</span>`;
+let finance=true,batch=batches[0],r,choice=scenarios[2],turns=[],expanded=null;
+// Guided mode drives the same case, replay and evidence controls as free exploration.
+const fullTour=[
+  ['FI-401','Why hold a balanced batch?','Start with the two $20,000 debit totals. The difference is zero. Now compare the blue approved amounts with the green S/4HANA amounts for each account.','Compare accounts'],
+  ['FI-401','Two differences point to one transfer','Account 61001000 is $1,250 short. Account 62001000 is $1,250 over. The same posting explains both differences, so the amount at issue is $1,250.','Trace F2','How did account 62001000 differ?'],
+  ['FI-401','Follow F2 back to the original posting','Look at ECC line 002 below. MAP-17 moved it to 61001000 in v7, but T2 still shows 62001000. The FI lead must check the transformation log to confirm which version ran.','Try $20 million','Trace F2 to its source document.'],
+  ['FI-404','The same problem at a larger scale','This is a separate batch. Both systems show $20 million, yet $125,000 sits in the wrong account under v7. The gross totals alone would miss it.','See corrected load'],
+  ['FI-402','What does a passing result mean?','Here the target follows v7. All seven checks pass. READY means the controller can review the batch. Only an authorized person can approve cutover.','Start maintenance'],
+  ['overtime','Would another crew hour help?','Plant A has one usable RING. The two orders each need one. Adding an hour of labor leaves the second order without a part. The alternatives below come from a recorded solver run.','Try a late receipt'],
+  ['transfer-1030','When does a transfer arrive too late?','The last two-hour job must start by 10:00 to finish by noon. A RING arriving at 10:30 would push completion to 12:30.','Check plant B','What if it arrives at 10:30?'],
+  ['donor-minimum','Can the donor spare a unit?','If plant B starts with two units, releasing one would leave just one. The reserve policy requires two, so even an early transfer is ineligible in this scenario.','See a feasible plan','What if B has only two units?'],
+  ['transfer-0930','A conditional plan gets both orders done','With three units at B, one can arrive at A by 09:30. Crew M1 finishes both orders by noon and B keeps two units. The baseline stays on HOLD until planning confirms release and timing. No stock was reserved.','Explore dashboard','Show the conditional schedule.']
+];
+// A direct maintenance link shows the proposed schedule alongside the baseline
+// immediately. The comparison steps reuse the same solver results as the full tour.
+const maintenanceTour=[
+  ['transfer-0930','Can two urgent repairs finish by noon?','Each job needs one RING. Plant A has only one available, so the baseline is on HOLD. The schedule below shows what a 09:30 transfer could change. First, try adding an hour of crew time.','Test overtime','Show the conditional schedule.'],
+  ...fullTour.filter(([caseId])=>!caseId.startsWith('FI-'))
+];
+let tour=fullTour,step=0;
+function openDemo(hash){
+  if(modal.open)modal.close();
+  tour=hash==='#maintenance'?maintenanceTour:fullTour;
+  visit(0);
+}
+function tourPanel(){
+  const [,title,detail,next]=tour[step];
+  return `<section class="tour" aria-label="Guided tour" aria-live="polite">
+    <div class="tourProgress"><b>Guided tour · ${step+1} of ${tour.length}</b><div>${tour.map((_,i)=>'<i class="'+(i<=step?'done':'')+'"></i>').join('')}</div>${button(finance?'View checks':'View conflict','checks','link')}</div>
+    <div class="lesson"><div><h2>${title}</h2>${badge(finance?r.status:plan.baseline.status)}</div><p>${detail}</p></div>
+    <div class="tourActions">${button(next+icon('arrow',16),'stepNext','nextStep')}<div>${step?button('Back','stepBack','link'):''}${button('Exit tour','leaveTour','link')}</div></div></section>`;
+}
+function visit(index){
+  step=index>=0&&index<tour.length?index:-1;
+  if(step===-1){paint();return;}
+  const [caseId,,,,question]=tour[step];
+  finance=caseId.startsWith('FI-');
+  if(finance)batch=batches.find(b=>b.id===caseId);
+  else choice=scenarios.find(s=>s.id===caseId);
+  r=analyze(batch);turns=[];expanded=finance&&step===2?r.groups[0].id:null;
+  ask(question||(finance?promptFor(batch):askPM));paint();window.scrollTo?.(0,0);
+}
+const id=()=>finance?batch.id:plan.shiftId;
+const usd=n=>money(n);
+const signed=n=>n===0?'$0':(n>0?'+':'−')+usd(Math.abs(n));
+const button=(label,act,cls='link')=>`<button class="${cls}" data-act="${act}">${label}</button>`;
+const selectable=(x,label)=>`<option value="${x.id}" ${x.id===id()?'selected':''}>${label}</option>`;
+function ask(q){
+  const result=investigate(finance?'finance':'maintenance',id(),q);
+  turns.push({q,...result});
+}
+function reset(){
+  turns=[]; expanded=null;
+  r=analyze(batch);
+  ask(finance?promptFor(batch):askPM);
+  paint();
+}
+function paint(){
+  const title=finance?'Cutover reconciliation':'Maintenance recovery';
+  document.title=title+' · Operations Lab';
+  const subtitle=finance?'Company 1000 &nbsp; / &nbsp; Ledger 0L &nbsp; / &nbsp; Period 012/2026 &nbsp; / &nbsp; USD':
+    'Plant A &nbsp; / &nbsp; Shift AM-01 &nbsp; / &nbsp; 17 Dec 2026 &nbsp; / &nbsp; 08:00–12:00 CET';
+  app.innerHTML=`<header><div class="shell top"><a class="brand" href="../" style="text-decoration:none;color:inherit" aria-label="All demos" title="All demos"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5de2ce" d="m2 10 15-8 16 8-16 8Z"/><path fill="#8cafff" d="m2 17 5-2.5 10 5 11-5 5 2.5-16 8Z"/><path fill="white" d="m2 24 5-2.5 10 5 11-5 5 2.5-16 8Z"/></svg>Operations Lab</a>
+    <nav>${button(icon('ledger')+'Cutover','finance',finance?'active':'')}${button(icon('tool')+'Maintenance','maintenance',!finance?'active':'')}</nav>
+    <div class="spacer"></div>${step===-1?button('Start tour','startTour','export'):'<a class="demo" href="../" style="text-decoration:none">← All demos</a>'}${button(icon('export',16)+'Export evidence','export','export')}</div></header>
+    <main class="shell"><div class="intro"><div><h1>${title}</h1><div class="meta">${subtitle}</div></div>
+    ${finance?`<label class="switch"><select aria-label="Choose batch" id="batch">${batches.map(x=>selectable(x,x.id+'  ·  '+x.title)).join('')}</select>${icon('down',16)}</label>`:button(icon('list')+'Shift evidence','checks','secondary')}</div>
+    ${step>=0?tourPanel():summary()}
+    <div class="layout"><div class="maincol">${finance?([1,2].includes(step)?table()+balance():balance()+table()):schedule()+alternatives()}</div><aside class="card" id="assistant"></aside></div>
+    <footer><span>${icon('lock',14)}Synthetic data only &nbsp;·&nbsp; Read-only demonstration</span>${button(icon('clock',14)+(finance?'FI-401 walkthrough':'AM-01 walkthrough'),'walkthrough')}</footer></main>`;
+  chat();
+}
+function summary(){
+  const state=finance?r.status:plan.baseline.status;
+  const tr=r.transfers[0];
+  const head=finance?(tr?'Matching totals hide a '+usd(tr.amount)+' allocation difference':r.status==='READY'?'Ready for controller review':r.status==='REVIEW'?'The target extract is incomplete':r.summary):'One more RING is needed to finish both orders by noon';
+  const sub=finance?(r.status==='READY'?'All seven checks passed. Cutover still needs controller approval.':tr?'Verify the mapping version in the transformation log before changing any posting.':r.nextAction):'Confirm the transfer with materials planning. The receiving plant needs the part by '+plan.baseline.latestArrival+'.';
+  return `<section class="verdict ${state}">${badge(state)}<div><h2>${head}</h2><p>${sub}</p></div>
+    <div class="spacer"></div>${button((finance?'View checks':'View conflict')+icon('right',15),'checks','see')}</section>`;
+}
+function balance(){
+  const val=(field,side)=>r.controls[field].totals['0L/10/USD/regular/'+side]||0;
+  const metrics=[['ECC debits',usd(val('source','D'))],['S/4HANA debits',usd(val('target','D'))],['Net debit difference',r.checks[0].state==='PASS'?signed(val('target','D')-val('source','D')):'Pending']];
+  const gls=r.groups.filter(g=>g.side==='D');
+  const max=Math.max(1,...gls.flatMap(g=>[g.current,g.observed]));
+  const chart=gls.map(g=>`<button class="bars" data-act="evidence:${g.id}" title="View ${g.gl} evidence">
+    <span><b>${g.gl}</b><small>${g.name}</small></span>
+    <span class="tracks">${['current','observed'].map(k=>`<span class="track"><i class="${k}" style="width:${g[k]*100/max}%"></i><b>${usd(g[k])}</b></span>`).join('')}</span></button>`).join('');
+  return `<section class="card overview">
+    <div class="metrics">${metrics.map(([label,num],i)=>`<div><small>${label}</small><strong class="${i===2&&num==='$0'?'green':''}">${num} ${i===2&&num==='$0'?icon('checked',20):''}</strong></div>`).join('')}</div>
+    <div class="chart"><div class="sectionhead"><h2>Debit allocation</h2><div class="legend"><span><i class="current"></i>Approved v7</span><span><i class="observed"></i>S/4HANA</span></div></div>
+    ${chart||`<div class="empty">${icon('warn')}<div>${r.summary}. Review the source and target checks before comparing accounts.</div></div>`}</div></section>`;
+}
+function table(){
+  if(!r.groups.length) return `<section class="card block"><h2>Control results</h2>${checklist()}</section>`;
+  return `<section class="card tablecard"><div class="sectionhead"><h2>Account detail</h2>${button((expanded==='all'?'Collapse all':'Expand all')+icon('down',14),'expand')}</div>
+  <div class="overflow"><table><thead><tr><th>G/L account</th><th>Rehearsal v6</th><th>Approved v7</th><th>S/4HANA</th><th>Difference</th></tr></thead><tbody>
+    ${r.groups.map(g=>{
+      const open=expanded==='all'||expanded===g.id;
+      return `<tr class="group ${open?'open':''}" data-act="toggle:${g.id}"><td><button class="cellbtn" aria-expanded="${open}">${icon(open?'down':'right',14)}${g.gl}<small>${g.side==='C'?'Cr':'Dr'}</small></button></td><td>${usd(g.prior)}</td><td>${usd(g.current)}</td><td>${usd(g.observed)}</td><td class="${g.residual?'alert':'muted'}">${signed(g.residual)}</td></tr>${open?`<tr><td class="expanded" colspan="5">${groupDetail(g)}</td></tr>`:''}`;
+    }).join('')}</tbody></table></div></section>`;
+}
+function groupDetail(g){
+  const rows=r.lineage.filter(t=>g.sourceIds.includes(t.source.id));
+  return `<div class="evidence"><div class="sectionhead"><b>${g.name} · ${g.profitCenter}</b><span>Mapping effect &nbsp; <b>${signed(g.effect)}</b></span></div>
+    ${rows.map(t=>`<div class="lineitem"><b>${t.source.id}</b><div>ECC ${t.source.document} / ${t.source.line} · ${usd(t.source.amount)}
+      <small>${t.current[0].ruleId} &nbsp; v6 ${t.prior.map(l=>l.gl).join(' + ')} → v7 ${t.current.map(l=>l.gl+' ('+usd(l.amount)+')').join(' + ')}</small>
+      <small>${t.observed.map(l=>{const dest=batch.target.find(j=>j.id===l.targetId);return `${l.targetId} · S/4 ${dest.document} / ${dest.line} · ${l.gl} · ${usd(l.amount)}`;}).join(' + ')}</small></div></div>`).join('')}
+    ${r.transfers.length?'<small>Transformation log unavailable. The version used during the load is unverified.</small>':''}</div>`;
+}
+function schedule(){
+  const s=choice;
+  const percent=time=>{const [h,m]=time.split(':').map(Number);return ((h-8)*60+m)/2.4;};
+  const blocks=s.schedule.map((a,i)=>`<div class="job ${i?'observed':'current'}" style="left:${percent(a.start)}%;width:calc(${percent(a.end)-percent(a.start)}% - 3px)"><b>${a.orderId} · ${a.equipment}</b><small>${a.start} – ${a.end}</small></div>`).join('');
+  const donor=s.donor;
+  return `<section class="card block schedule"><div class="sectionhead"><h2>${s.label}</h2>${badge(s.status)}</div>
+    <p>${s.explanation}</p>
+    ${blocks?`<div class="sectionhead"><b>Crew M1 · Mechanic</b><small>2 orders &nbsp;·&nbsp; 4 hours</small></div>
+    <div class="time"><div class="ticks">${[8,9,10,11,12].map(h=>'<span>'+String(h).padStart(2,'0')+':00</span>').join('')}</div><div class="jobs">${blocks}</div>
+    <div class="arrival" style="margin-left:${percent(s.arrival)}%">${icon('down',14)} ${s.arrival} · RING arrives</div></div>`:
+    `<div class="empty">${icon('warn',22)}${s.status==='INELIGIBLE'?'Reserve policy prevents this transfer.':'No valid schedule for both mandatory orders.'}</div>`}
+    <div class="parts"><div><b>Plant A · RING</b><small>${s.stock.map(k=>k.time+' / '+k.units).join(' &nbsp;→&nbsp; ')||'No receipt'}</small></div><div><b>Plant B · Donor</b><small>${donor?donor.before+' → '+donor.after+' units &nbsp;·&nbsp; Minimum '+donor.reserve:'No proposed release'}</small></div></div>
+    ${button('Stock movements & orders '+icon('right',14),'stock')}</section>`;
+}
+function alternatives(){
+  return `<section class="card tablecard"><div class="sectionhead"><h2>Recovery options</h2><small>${plan.engine} · replay</small></div>
+    <div class="overflow"><table class="options"><thead><tr><th>Scenario</th><th>Receipt</th><th>Donor left</th><th>Outcome</th></tr></thead><tbody>
+    ${scenarios.map(s=>`<tr class="group ${s.id===choice.id?'selected':''}" data-act="scenario:${s.id}"><td><button class="cellbtn" aria-pressed="${choice.id===s.id}"><i class="radio"></i>${s.label}</button></td><td>${s.arrival||'—'}</td><td>${s.donor?s.donor.after+(s.donor.after===1?' unit':' units'):'—'}</td><td>${badge(s.status)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function chat(){
+  const sidebar=document.querySelector('#assistant'),last=turns.at(-1);
+  const prompts=finance?(r.transfers.length?['Trace F2 to the source document','Who owns the next step?']:['Which checks ran?','Who owns the next step?']):['Show the schedule','What if it arrives at 10:30?','What if B has only two units?'];
+  sidebar.innerHTML=`<div class="assistanthead"><span class="spark">${icon('spark',21)}</span><h2>Case assistant</h2><div class="spacer"></div><button class="reset" aria-label="Reset conversation" title="Reset conversation" data-act="reset">${icon('back')}</button></div>
+    <div id="history" aria-live="polite">${turns.map(t=>`<article><div class="bubble">${escape(t.q)}</div><div class="speaker">${icon('spark',16)} ${finance?'Reconciliation':'Maintenance'} agent</div>
+      <div class="answer">${escape(t.answer)}</div><div class="refs">${t.refs.slice(0,3).map(ref=>button(icon('link',13)+escape(scenarios.find(s=>s.id===ref)?.label||ref),'evidence:'+ref,'ref')).join('')}</div></article>`).join('')}</div>
+    <div class="chatfoot">${last.trace.length?button(icon('flow',16)+last.trace.length+' tool calls '+icon('right',14),'trace','trace'):''}
+      <div class="suggestions">${prompts.filter(v=>v!==last.q).map(v=>button(v+icon('arrow',14),'ask:'+v,'suggest')).join('')}</div>
+      <form id="chatbox"><input aria-label="Ask about this case" maxlength="500" placeholder="Ask about ${id()}…" required autocomplete="off"><button aria-label="Send question">${icon('up',20)}</button></form>
+      <small class="note">Local rules ${finance?'· No SAP connection':'· Recorded solver results'}</small></div>`;
+  const history=document.querySelector('#history');history.scrollTop=history.scrollHeight;
+  document.querySelector('#chatbox').onsubmit=e=>{e.preventDefault();const q=e.target.elements[0].value.trim();if(q){ask(q);chat();document.querySelector('#chatbox input').focus();}};
+}
+function checklist(){
+  return r.checks.map(c=>`<div class="checkrow"><span>${c.id}</span><div><b>${c.label}</b>${c.state!=='PASS'?'<small>'+c.detail+'</small>':''}</div>${badge(c.state)}</div>`).join('');
+}
+function show(title,content){
+  modal.innerHTML=`<div class="sectionhead"><h2>${title}</h2><button aria-label="Close" data-act="close">${icon('close',20)}</button></div><div class="inside">${content}</div>`;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+}
+function walkthrough(){
+  const series=require('./demo/walkthroughs.json').find(t=>t.domain===(finance?'finance':'maintenance'));
+  const script=series.turns.map(t=>`<h3>${escape(t.question)}</h3><p>${escape(t.answer)}</p><small>${t.refs.map(escape).join(' · ')}</small>`).join('');
+  show('Recorded demo · '+series.id,'<small>Scripted local replay · Synthetic data</small>'+script);
+}
+function shiftDetail(){
+  return `<p>${plan.conflict.explanation}</p><h3>Irreducible conflict</h3><p>Both orders are mandatory. Removing either order or the RING stock limit in a test copy makes the remaining requirements feasible.</p>
+    <h3>Mandatory work</h3>${plan.orders.map(o=>`<div class="checkrow"><b>${o.id}</b><div>${o.equipment} · ${o.skill} · ${o.duration} min<small>${o.units} ${o.part} · Due ${o.deadline} · No predecessors</small></div></div>`).join('')}
+    <h3>Transfer policy</h3><p>${plan.policy} requires plant B to keep at least ${plan.availability.donor.reserve} units. Travel takes ${plan.availability.leadMinutes} minutes. Confirm release and arrival before scheduling.</p><small>${plan.engine} · ${plan.mode} · ${plan.captured}</small><code>${plan.fingerprint}</code>`;
+}
+function checks(){
+  if(!finance) return show('Shift AM-01 · Baseline HOLD',shiftDetail());
+  show(r.id+' · Evidence checks',checklist()+`<h3>Snapshot</h3><p>${r.owner} · ${r.cutoff}<br>ECC ${r.controls.source.count} lines · S/4HANA ${r.controls.target.count} lines</p>${r.versions.map(v=>`<p>${v.id} · ${v.approval}</p>`).join('')}<small>SHA-256</small><code>${r.fingerprint}</code>`);
+}
+function evidence(ref){
+  if(!finance){
+    choice=scenarios.find(s=>s.id===ref)||choice;
+    paint();return show(choice.label,`<p>${badge(choice.status)}</p><p>${choice.explanation}</p>`+stock());
+  }
+  const g=r.groups.find(g=>g.id===ref||g.affected.includes(ref)||g.ruleIds.includes(ref));
+  if(!g)return checks();
+  show('Account '+g.gl+' · '+signed(g.residual),groupDetail(g));
+}
+function stock(){
+  return [choice.stock,choice.donor?.timeline].map((series,i)=>!series?.length?'':`<h3>Plant ${i?'B':'A'} · RING</h3>${series.map(x=>`<div class="checkrow"><b>${x.time}</b><div>${x.event}</div><b>${x.units} left</b></div>`).join('')}`).join('')+`<p>${choice.solverStatus} · ${choice.evidenceIds.join(' · ')}</p><p>No stock was reserved and no orders were dispatched.</p>`;
+}
+function download(){
+  const record={mode:finance?'Local calculation':'Solver replay',caseId:id(),synthetic:true,result:finance?r:plan,selectedScenario:finance?null:choice.id,tools:turns.at(-1).trace};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=id()+'-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.addEventListener('change',e=>{if(e.target.id==='batch'){step=-1;batch=batches.find(b=>b.id===e.target.value);reset();}});
+document.addEventListener('click',e=>{
+  const item=e.target.closest('[data-act]');if(!item)return;
+  const [name,...rest]=item.dataset.act.split(':'),v=rest.join(':');
+  if(name==='startTour')return visit(0);
+  if(name==='stepNext')return visit(step+1);
+  if(name==='stepBack')return visit(step-1);
+  if(name==='leaveTour')return visit(-1);
+  if(name==='finance'||name==='maintenance'){
+    const hash=name==='finance'?'#cutover':'#maintenance';
+    if(window.location&&window.location.hash!==hash)window.location.hash=hash;
+    else openDemo(hash);
+    return;
+  }
+  if(name==='scenario'||(!finance&&name==='evidence'))step=-1;
+  if(name==='reset'){turns=[];ask(finance?promptFor(batch):askPM);chat();}
+  if(name==='scenario'){choice=scenarios.find(s=>s.id===v);paint();}
+  if(name==='toggle'||name==='expand'){expanded=name==='expand'?(expanded==='all'?null:'all'):(v===expanded?null:v);paint();}
+  if(name==='trace')show('Tool calls · '+id(),`<p>Local rule-based selection. Each call used the same case snapshot.</p>`+turns.at(-1).trace.map((t,i)=>`<div class="checkrow"><span>${i+1}</span><div><b>${t}</b></div>${icon('checked')}</div>`).join('')+`<code>${turns.at(-1).fingerprint}</code>`);
+  if(name==='checks')checks();
+  if(name==='walkthrough')walkthrough();
+  if(name==='evidence')evidence(v);
+  if(name==='stock')show(choice.label,stock()+shiftDetail());
+  if(name==='ask'){ask(v);chat();}
+  if(name==='close')modal.close();
+  if(name==='export')download();
+});
+window.addEventListener?.('hashchange',()=>openDemo(window.location.hash));
+openDemo(window.location?.hash);
+
+})(local);
+})().catch(e=>{console.error(e);document.getElementById('app').textContent='This demo needs a recent browser with Web Crypto. Open the original HTML file in Edge or Chrome. '+e.message;});</script></body></html>

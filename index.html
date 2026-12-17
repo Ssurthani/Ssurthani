@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive projects by Sai Vignesh Surthani. Try SAP finance, plant maintenance, supply chain optimization and web development examples in your browser.">
+<title>Project demos · Sai Vignesh Surthani</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172c42;background:#f4f7fa;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #40b5a7;outline-offset:4px}
+header{background:#102941;color:white}
+.wrap{margin:auto;width:min(92%,1160px)}
+.top,.id,nav,.topic,.actions,.filter,.info{display:flex;align-items:center}.top,.actions,.info{justify-content:space-between}
+.top{min-height:72px;gap:16px}.id{gap:11px;font-weight:600;letter-spacing:-.3px;font-size:17px}.mark{display:grid;place-content:center;background:#8de4d6;border-radius:11px;color:#0b3646;width:36px;height:36px;letter-spacing:-1px;font-weight:700;font-size:16px}
+nav{gap:24px;font-size:14px;color:#d8e7f8}nav a:hover{text-decoration:underline}
+.intro{padding:38px 0 34px}h1,h2,p{margin:0}h1{font-size:clamp(35px,4vw,52px);line-height:1.12;letter-spacing:-1.8px;font-weight:650}
+.intro p{color:#c8d8e8;font-size:16px;max-width:710px;margin-top:13px;line-height:1.65}
+.info{padding:23px 0;gap:14px;flex-wrap:wrap}.info small{font-size:13px;color:#567083}
+.filter{gap:6px;flex-wrap:wrap}
+button{border:1px solid transparent;border-radius:30px;background:none;color:#3f586e;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer;padding:9px 15px}
+button:hover{background:#e3edf3}button[aria-pressed="true"]{background:#16466b;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+article{display:flex;flex-direction:column;background:white;border:1px solid #dce5ed;border-radius:17px;position:relative;padding:25px;box-shadow:0 2px 4px #0c254904;transition:box-shadow .15s,border-color .15s}
+article:hover{box-shadow:0 7px 19px #153c6011;border-color:#a8bfda}
+article[hidden]{display:none}.topic{gap:12px;font-size:12px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:#567085}
+.glyph{width:42px;height:42px;display:grid;place-content:center;border-radius:12px;color:#225baf;background:#e8f1ff}.c1 .glyph{color:#007565;background:#dcf5ef}.c2 .glyph{color:#6849ad;background:#f0eafe}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.55px;margin:19px 0 8px}
+.open:after{content:"";position:absolute;inset:0;border-radius:17px}
+article p{color:#455e75;font-size:15px;margin-bottom:20px}
+.tag{margin-top:auto;font-size:13px;color:#536f84}
+.actions{margin-top:17px;border-top:1px solid #e7edf1;padding-top:15px;font-size:14px;font-weight:600;color:#185cbb}
+.actions span{font-size:18px;margin-left:4px}.actions a{position:relative}.actions a:hover{text-decoration:underline}.actions .code{font-size:13px;color:#52697e;font-weight:500}
+footer{margin:30px auto;color:#536b80;font-size:13px;line-height:1.75}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{padding:27px 0}}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:14px}.top{min-height:62px}.id{font-size:14px;gap:8px}nav{font-size:13px}nav a+a{display:none}.intro p{font-size:15px}.intro{padding:22px 0 28px}.info{padding:16px 0;gap:10px}.filter{gap:1px}button{font-size:13px;padding:9px 10px}article{padding:21px}.mark{width:31px;height:31px}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><div class="id"><span class="mark" aria-hidden="true">SS</span>Sai Vignesh Surthani</div><nav><a href="https://github.com/Ssurthani">GitHub ↗</a><a href="https://www.linkedin.com/in/saivigneshsurthani">LinkedIn ↗</a></nav></div>
+<div class="intro"><h1>Interactive projects</h1><p>Investigate an SAP migration, recover a maintenance schedule or test a business workflow. Each demo runs in your browser with sample data and no sign-in.</p></div></div></header>
+<main class="wrap"><div class="info"><div class="filter" role="group" aria-label="Filter projects"><button aria-pressed="true" data-scope="All">All projects</button><button aria-pressed="false" data-scope="SAP">SAP</button><button aria-pressed="false" data-scope="Analytics">Analytics</button></div><small id="counter" aria-live="polite">5 demos</small></div>
+<div class="grid"><article data-type="SAP" class="c0">
+<div class="topic"><span class="glyph"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M9 5v15M13 14h5m-5 3h3"/></svg></span>Finance</div>
+<h2><a class="open" href="./operations/#cutover">Cutover reconciliation</a></h2>
+<p>Both trial balances agree. Can you find the $1,250 posting that landed in the wrong account?</p><div class="tag">SAP CAP · Fiori · MCP</div>
+<div class="actions"><a href="./operations/#cutover" aria-label="Open Cutover reconciliation demo">Try demo <span aria-hidden="true">→</span></a><a class="code" href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/cutover-agent" aria-label="View Cutover reconciliation source on GitHub">Source ↗</a></div>
+</article>
+<article data-type="SAP" class="c1">
+<div class="topic"><span class="glyph"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 3v6m12-6v6M4 11h7v3H4zm9 5h7v3h-7z"/></svg></span>Plant operations</div>
+<h2><a class="open" href="./operations/#maintenance">Maintenance recovery</a></h2>
+<p>Would another hour of labor help? Compare delivery times and check the donor plant’s inventory.</p><div class="tag">Python · OR-Tools · MCP</div>
+<div class="actions"><a href="./operations/#maintenance" aria-label="Open Maintenance recovery demo">Try demo <span aria-hidden="true">→</span></a><a class="code" href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-operations-lab/maintenance" aria-label="View Maintenance recovery source on GitHub">Source ↗</a></div>
+</article>
+<article data-type="SAP" class="c2">
+<div class="topic"><span class="glyph"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v6H4zM9 10v7h5M14 14h7v6h-7zM16 7h5m-2-2 2 2-2 2"/></svg></span>Order management</div>
+<h2><a class="open" href="./order-to-cash/">Order-to-cash copilot</a></h2>
+<p>Three invoices fail to post. Inspect the policy and transaction evidence to decide who should investigate.</p><div class="tag">Python · BM25 retrieval</div>
+<div class="actions"><a href="./order-to-cash/" aria-label="Open Order-to-cash copilot demo">Try demo <span aria-hidden="true">→</span></a><a class="code" href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/sap-ai-core-copilot" aria-label="View Order-to-cash copilot source on GitHub">Source ↗</a></div>
+</article>
+<article data-type="Analytics" class="c0">
+<div class="topic"><span class="glyph"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-3m5 3V9m5 7v-5m5 5V5M4 9l6-5 5 3 5-5"/></svg></span>Supply planning</div>
+<h2><a class="open" href="./supply-risk/">Supply chain risk optimizer</a></h2>
+<p>How should a buyer spend $1,200 on freight? Adjust the budget and compare which orders to expedite.</p><div class="tag">Python · Logistic regression</div>
+<div class="actions"><a href="./supply-risk/" aria-label="Open Supply chain risk optimizer demo">Try demo <span aria-hidden="true">→</span></a><a class="code" href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/supply-risk-forecast" aria-label="View Supply chain risk optimizer source on GitHub">Source ↗</a></div>
+</article>
+<article data-type="SAP" class="c1">
+<div class="topic"><span class="glyph"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v5H9zM8 14l3 3 5-6"/></svg></span>Procurement</div>
+<h2><a class="open" href="./purchase-approvals/">Purchase approvals</a></h2>
+<p>Switch between manager and finance roles. Try approving your own purchase and see which control stops you.</p><div class="tag">SAPUI5 · JavaScript</div>
+<div class="actions"><a href="./purchase-approvals/" aria-label="Open Purchase approvals demo">Try demo <span aria-hidden="true">→</span></a><a class="code" href="https://github.com/Ssurthani/Ssurthani/tree/main/projects/ui5-purchase-approvals" aria-label="View Purchase approvals source on GitHub">Source ↗</a></div>
+</article></div>
+<footer>These independent prototypes use synthetic data. Some replay saved model results or simulate server responses. No demo changes a live business system.</footer></main>
+<script>
+const all=[...document.querySelectorAll('article')],filters=[...document.querySelectorAll('button')];
+filters.forEach(b=>b.onclick=()=>{
+ const show=b.dataset.scope;
+ filters.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ all.forEach(a=>a.hidden=show!=='All'&&a.dataset.type!==show);
+ const n=all.filter(a=>!a.hidden).length;
+ document.querySelector('#counter').textContent=n+(n===1?' demo':' demos');
+});
+</script></body></html>

@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="70" height="32" viewBox="0 0 70 32" role="img" aria-label="SQL">
-<title>SQL</title>
-<rect width="70" height="32" rx="1" fill="#215473"/>
-<g transform="translate(9 8) scale(.9)" fill="none" stroke="#ffffff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="9" cy="4" rx="7" ry="3"/><path d="M2 4v10a7 3 0 0 0 14 0V4M2 9a7 3 0 0 0 14 0"/></g>
-<text x="32" y="20" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="12" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#ffffff">SQL</text></svg>

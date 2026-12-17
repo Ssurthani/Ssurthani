@@ -1,7 +1,0 @@
-node_modules/
-.env
-*.sqlite
-*.db
-.cdsrc-private.json
-default-env.json
-gen/
