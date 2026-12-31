@@ -4,7 +4,7 @@
 
 <p align="center"><em>I’m interested in how technology shapes business strategy and changes the way people work.</em></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/unc-charlotte.svg" alt="UNC Charlotte" height="28"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/ai-robotics.svg" alt="AI &amp; Robotics" height="28"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/gpa-3-79-4-0.svg" alt="GPA 3.79/4.0" height="28"> <a href="https://www.linkedin.com/in/saivigneshsurthani"><img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/linkedin.svg" alt="LinkedIn" height="28"></a></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/unc-charlotte.svg" alt="UNC Charlotte" height="28"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/ai-robotics.svg" alt="AI &amp; Robotics" height="28"> <img src="https://raw.githubusercontent.com/Ssurthani/Ssurthani/main/assets/gpa-3-79-4-0.svg" alt="GPA 3.79/4.0" height="28"></p>
 
 ---
 
@@ -17,7 +17,7 @@
 - 🤖 If a task starts in an email, moves to a spreadsheet, and ends in a business app, I’m already thinking about how I’d build an **AI agent** to handle the steps in between.
 - 🤝 As an officer at **180 Degrees Consulting**, I worked with nonprofit leaders to define priorities, scope projects, and weigh strategic options through financial modeling and scenario analysis.
 - 🌎 As **Treasurer of the Telugu Student Association**, I worked with the executive board to balance funding priorities, plan events, and keep members informed.
-- 💬 I’m open to collaborating on **applied AI, enterprise software, and business transformation**. [Connect on LinkedIn](https://www.linkedin.com/in/saivigneshsurthani).
+- 💬 I’m open to collaborating on **applied AI, enterprise software, and business transformation**.
 
 ## 🎯 Skills & Focus Areas
 
@@ -199,4 +199,4 @@ For one freight invoice, three of four eligible postings point to the same accou
 
 ---
 
-<p align="center"><a href="https://www.linkedin.com/in/saivigneshsurthani">LinkedIn</a> &nbsp; • &nbsp; <a href="https://github.com/Ssurthani?tab=repositories">All repositories</a></p>
+<p align="center"><a href="https://github.com/Ssurthani?tab=repositories">All repositories</a></p>
